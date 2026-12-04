@@ -165,7 +165,7 @@ See also [setup-cross-toolchain-action](https://github.com/taiki-e/setup-cross-t
 
 | libc | GCC | Clang | C++ | test | host |
 | ---- | --- | ----- | --- | ---- | ---- |
-| freebsd [1] | N/A | host | ✓ (libc++) |  | [1] |
+| freebsd [1] | N/A | host | ✓ (libc++) | | [1] |
 
 [1] See target list below for details<br>
 
@@ -187,7 +187,7 @@ See also [setup-cross-toolchain-action](https://github.com/taiki-e/setup-cross-t
 
 | libc | GCC | Clang | C++ | test | host |
 | ---- | --- | ----- | --- | ---- | ---- |
-| netbsd [1] | 7.5.0 | host | ✓ (libstdc++) |  | x86_64 Linux (glibc 2.27+) |
+| netbsd [1] | 7.5.0 | host | ✓ (libstdc++) | | x86_64 Linux (glibc 2.27+) |
 
 [1] See target list below for details<br>
 
@@ -212,7 +212,7 @@ See also [setup-cross-toolchain-action](https://github.com/taiki-e/setup-cross-t
 
 | libc | GCC | Clang | C++ | test | host |
 | ---- | --- | ----- | --- | ---- | ---- |
-| openbsd [1] | N/A | host | ✓ (libc++) [2] |  | [1] |
+| openbsd [1] | N/A | host | ✓ (libc++) [2] | | [1] |
 
 [1] See target list below for details<br>
 [2] Except for aarch64-unknown-openbsd and sparc64-unknown-openbsd<br>
@@ -235,7 +235,7 @@ See also [setup-cross-toolchain-action](https://github.com/taiki-e/setup-cross-t
 
 | libc | GCC | Clang | C++ | test | host |
 | ---- | --- | ----- | --- | ---- | ---- |
-| dragonfly 6.4.2 | N/A | host (requires 13+) | ✓ (libstdc++) |  | Linux (any arch, any libc) |
+| dragonfly 6.4.2 | N/A | host (requires 13+) | ✓ (libstdc++) | | Linux (any arch, any libc) |
 
 ([Dockerfile](docker/dragonfly.Dockerfile))
 
@@ -247,7 +247,7 @@ See also [setup-cross-toolchain-action](https://github.com/taiki-e/setup-cross-t
 
 | libc | GCC | Clang | C++ | test | host |
 | ---- | --- | ----- | --- | ---- | ---- |
-| solaris 2.10 | 8.5.0 |  | ✓ (libstdc++) |  | x86_64 Linux (any libc) |
+| solaris 2.10 | 8.5.0 | | ✓ (libstdc++) | | x86_64 Linux (any libc) |
 
 ([Dockerfile](docker/solaris.Dockerfile))
 
@@ -260,7 +260,7 @@ See also [setup-cross-toolchain-action](https://github.com/taiki-e/setup-cross-t
 
 | libc | GCC | Clang | C++ | test | host |
 | ---- | --- | ----- | --- | ---- | ---- |
-| solaris 2.10 | 8.5.0 | host | ✓ (libstdc++) |  | x86_64 Linux (any libc) |
+| solaris 2.10 | 8.5.0 | host | ✓ (libstdc++) | | x86_64 Linux (any libc) |
 
 ([Dockerfile](docker/illumos.Dockerfile))
 
@@ -272,7 +272,7 @@ See also [setup-cross-toolchain-action](https://github.com/taiki-e/setup-cross-t
 
 | libc | GCC | Clang | C++ | test | host |
 | ---- | --- | ----- | --- | ---- | ---- |
-| redox 0.8.0 | 13.2.0 | host | ✓ (libstdc++) |  | x86_64 Linux (glibc 2.35+) |
+| redox 0.8.0 | 13.2.0 | host | ✓ (libstdc++) | | x86_64 Linux (glibc 2.35+) |
 
 ([Dockerfile](docker/redox.Dockerfile))
 
@@ -307,7 +307,7 @@ clang version and wasi-libc hash can be found here: https://github.com/WebAssemb
 
 | libc | GCC | Clang | C++ | test | host |
 | ---- | --- | ----- | --- | ---- | ---- |
-| emscripten 3.1.68 | N/A |  | ✓ (libc++) | ✓ (node) | x86_64/aarch64 Linux (glibc 2.27+) |
+| emscripten 3.1.68 | N/A | | ✓ (libc++) | ✓ (node) | x86_64/aarch64 Linux (glibc 2.27+) |
 
 ([Dockerfile](docker/emscripten.Dockerfile))
 
@@ -356,7 +356,7 @@ Clang version: https://github.com/mstorsjo/llvm-mingw/releases/tag/20240619
 
 | libc | GCC | Clang | C++ | run | host |
 | ---- | --- | ----- | --- | ---- | ---- |
-| newlib 4.1.0 | [1] |  | ✓ (libstdc++) | [1] | [1] |
+| newlib 4.1.0 | [1] | | ✓ (libstdc++) | [1] | [1] |
 
 [1] See target list below for details<br>
 

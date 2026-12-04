@@ -16,7 +16,6 @@ cskyv
 CURDIR
 CXXSTDLIB
 dilos
-distro
 earmv
 EHABI
 elfv
@@ -67,7 +66,6 @@ libvtv
 libx
 linaro
 lintian
-Loongson
 lstdc
 mabi
 macppc
