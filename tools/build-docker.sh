@@ -78,6 +78,7 @@ export BUILDKIT_STEP_LOG_MAX_SIZE=10485760
 
 owner="${OWNER:-taiki-e}"
 repository="ghcr.io/${owner}/rust-cross-toolchain"
+revision=$(git rev-parse HEAD)
 arch="${HOST_ARCH:-"$(uname -m)"}"
 case "${arch}" in
   x86_64 | x86-64 | x64 | amd64)
@@ -123,7 +124,10 @@ build() {
 
   local dockerfile="docker/${base}.Dockerfile"
   local build_args=(
-    --label "org.opencontainers.image.source=https://github.com/taiki-e/rust-cross-toolchain"
+    # https://specs.opencontainers.org/image-spec/annotations/
+    --label "org.opencontainers.image.source=https://github.com/${owner}/rust-cross-toolchain"
+    --label "org.opencontainers.image.revision=${revision}"
+    --label "org.opencontainers.image.documentation=https://github.com/${owner}/rust-cross-toolchain/blob/${revision}/README.md"
     --file "${dockerfile}" docker/
     --platform "${platform}"
     --build-arg "RUST_TARGET=${target}"

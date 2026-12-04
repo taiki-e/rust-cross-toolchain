@@ -76,7 +76,8 @@ build() {
 
   local dockerfile="docker/base/${base}.Dockerfile"
   local build_args=(
-    --label "org.opencontainers.image.source=https://github.com/taiki-e/rust-cross-toolchain"
+    --label "org.opencontainers.image.source=https://github.com/${owner}/rust-cross-toolchain"
+    --label "org.opencontainers.image.revision=$(git rev-parse HEAD)"
     --file "${dockerfile}" docker/base
     --platform "${platform}"
     --build-arg "RUST_TARGET=${target}"
