@@ -59,9 +59,9 @@ ARG LINUX_VERSION
 # https://conf.musl.cc/plain_20210301_10-2-1.txt
 # See also cc-rs for target flags: https://github.com/rust-lang/cc-rs/blob/1.0.73/src/lib.rs#L1649
 # Use GCC 8 for powerpcspe GCC 9 removed support for this target: https://gcc.gnu.org/gcc-8/changes.html
-# Use binutils 2.40 for riscv because linker error "unknown z ISA extension `zmmul'" with LLVM 19
+# Use binutils 2.42 for riscv because zmmul support for LLVM 19 and the TLS relocation fix for static PIE: https://sourceware.org/pipermail/binutils-cvs/2023-May/062001.html
 # Use GCC 13 for riscv because linker error "relocation R_RISCV_JAL against `__udivsi3' which may bind externally can not be used when making a shared object; recompile with -fPIC"
-# Use musl 1.2.5 for riscv32/loongarch64 because support for them has been added in 1.2.5: https://github.com/bminor/musl/blob/v1.2.5/WHATSNEW#L2411-L2413
+# Use musl 1.2.5 for riscv32/loongarch64 because support for them has been added in 1.2.5: https://git.musl-libc.org/cgit/musl/tree/WHATSNEW?h=v1.2.5#n2411
 RUN <<EOF
 cc_target=$(</CC_TARGET)
 case "${RUST_TARGET}" in
@@ -70,7 +70,7 @@ case "${RUST_TARGET}" in
         gcc_config=' --enable-obsolete'
         ;;
     riscv*)
-        BINUTILS_VERSION=2.40
+        BINUTILS_VERSION=2.42
         GCC_VERSION=13.3.0
         ;;
 esac
