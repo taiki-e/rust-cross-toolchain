@@ -122,21 +122,9 @@ case "${target}" in
       netbsd_versions=("${NETBSD_VERSION}")
     else
       # NB: When updating this, the reminder to update tools/build-docker.sh.
-      netbsd_versions=("9.4" "10.1")
+      netbsd_versions=("10.2" "11.1")
     fi
     for netbsd_version in "${netbsd_versions[@]}"; do
-      case "${target}" in
-        aarch64-*)
-          case "${netbsd_version}" in
-            8.*) continue ;;
-          esac
-          ;;
-        aarch64_be-*)
-          case "${netbsd_version}" in
-            [8-9].*) continue ;;
-          esac
-          ;;
-      esac
       build "netbsd" "${target}" "${netbsd_version%%.*}" \
         --build-arg "NETBSD_VERSION=${netbsd_version}"
     done

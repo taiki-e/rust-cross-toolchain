@@ -179,18 +179,10 @@ for target in "${targets[@]}"; do
         netbsd_versions=("${NETBSD_VERSION}")
       else
         # NB: When updating this, the reminder to update tools/build-docker.sh.
-        netbsd_versions=("9" "10")
+        netbsd_versions=("10" "11")
       fi
-      default_netbsd_version=9
+      default_netbsd_version=10
       for netbsd_version in "${netbsd_versions[@]}"; do
-        case "${target}" in
-          aarch64_be-*)
-            default_netbsd_version=10
-            case "${netbsd_version}" in
-              9) continue ;;
-            esac
-            ;;
-        esac
         docker_manifest "${target}" "${netbsd_version%%.*}" "${default_netbsd_version}"
       done
       ;;

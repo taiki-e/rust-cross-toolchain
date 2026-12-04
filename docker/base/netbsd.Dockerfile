@@ -58,9 +58,14 @@ case "${RUST_TARGET}" in
 esac
 ext=tar.xz
 case "${RUST_TARGET}" in
-    sparc64-* | x86_64*)
+    x86_64*)
         case "${NETBSD_VERSION}" in
             [1-8].*) ext=tgz ;;
+        esac
+        ;;
+    sparc64-*)
+        case "${NETBSD_VERSION}" in
+            [1-8].* | 11.*) ext=tgz ;;
         esac
         ;;
     aarch64-* | aarch64_be-*)

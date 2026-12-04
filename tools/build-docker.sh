@@ -266,21 +266,14 @@ for target in "${targets[@]}"; do
         # Supported releases: https://www.netbsd.org/releases
         # NetBSD 7 was EoL on 2020-06-30.
         # NetBSD 8 was EoL on 2024-04-28.
+        # NetBSD 9 was EoL on 2026-08-31.
         # https://www.netbsd.org/releases/formal.html
         # https://endoflife.date/netbsd
         # NB: When updating this, the reminder to update docker/base/build-docker.sh, tools/docker-manifest.sh, and README.md.
-        netbsd_versions=("9" "10")
+        netbsd_versions=("10" "11")
       fi
-      default_netbsd_version=9
+      default_netbsd_version=10
       for netbsd_version in "${netbsd_versions[@]}"; do
-        case "${target}" in
-          aarch64_be-*)
-            default_netbsd_version=10
-            case "${netbsd_version}" in
-              9) continue ;;
-            esac
-            ;;
-        esac
         build "netbsd" "${target}" "${netbsd_version%%.*}" "${default_netbsd_version}" \
           --build-arg "NETBSD_VERSION=${netbsd_version}"
       done
