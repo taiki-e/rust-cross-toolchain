@@ -50,18 +50,26 @@ known_target_group=(
   espidf
   fuchsia
   haiku
+  helenos
   hermit
   horizon
   hurd
+  hyperlight
   l4re
   lynxos178
   managarm
+  motor
   nto
   nuttx
+  ps3
   psp
   psx
+  qnx
+  qtee
+  qurt
   redox
   rtems
+  serenity
   sgx
   solid_asp3
   teeos
@@ -106,6 +114,7 @@ done
 target_list_file=tools/target-list-generated
 cat >|"${target_list_file}" <<EOF
 #!/bin/false
+# SPDX-License-Identifier: Apache-2.0 OR MIT
 # shellcheck shell=bash # not executable
 # shellcheck disable=SC2034
 

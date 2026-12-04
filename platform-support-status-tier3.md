@@ -7,30 +7,31 @@ It is not intended for manual editing.
 
 See [platform-support-status.md](platform-support-status.md) for Tier 1 & Tier 2 platforms.
 
-- [ ] aarch64-apple-tvos
-- [ ] aarch64-apple-tvos-sim
-- [ ] aarch64-apple-visionos
-- [ ] aarch64-apple-visionos-sim
-- [ ] aarch64-apple-watchos
-- [ ] aarch64-apple-watchos-sim
 - [ ] aarch64-kmc-solid_asp3
 - [ ] aarch64-nintendo-switch-freestanding
-- [x] aarch64-unknown-freebsd
+- [ ] aarch64-oe-linux-gnu
+- [ ] aarch64-unknown-helenos
 - [ ] aarch64-unknown-hermit
+- [ ] aarch64-unknown-hyperlight
 - [ ] aarch64-unknown-illumos
+- [ ] aarch64-unknown-l4re-uclibc
 - [ ] aarch64-unknown-linux-gnu_ilp32
+- [ ] aarch64-unknown-linux-pauthtest
 - [ ] aarch64-unknown-managarm-mlibc
 - [x] aarch64-unknown-netbsd
 - [ ] aarch64-unknown-nto-qnx700
 - [ ] aarch64-unknown-nto-qnx710
 - [ ] aarch64-unknown-nto-qnx710_iosock
-- [ ] aarch64-unknown-nto-qnx800
 - [ ] aarch64-unknown-nuttx
 - [x] aarch64-unknown-openbsd
+- [ ] aarch64-unknown-qnx
+- [ ] aarch64-unknown-qtee
 - [ ] aarch64-unknown-redox
+- [ ] aarch64-unknown-serenity
 - [ ] aarch64-unknown-teeos
 - [ ] aarch64-unknown-trusty
 - [ ] aarch64-uwp-windows-msvc
+- [ ] aarch64-vega-linux-gnu
 - [ ] aarch64-wrs-vxworks
 - [ ] aarch64_be-unknown-hermit
 - [x] aarch64_be-unknown-linux-gnu
@@ -38,19 +39,27 @@ See [platform-support-status.md](platform-support-status.md) for Tier 1 & Tier 2
 - [x] aarch64_be-unknown-linux-musl
 - [x] aarch64_be-unknown-netbsd
 - [ ] aarch64_be-unknown-none-softfloat
+- [ ] aarch64v8r-unknown-none
+- [ ] aarch64v8r-unknown-none-softfloat
 - [ ] amdgcn-amd-amdhsa
 - [ ] arm64_32-apple-watchos
 - [ ] arm64e-apple-darwin
 - [ ] arm64e-apple-ios
 - [ ] arm64e-apple-tvos
+- [ ] arm64ec-pc-windows-gnullvm
 - [x] armeb-unknown-linux-gnueabi
+- [x] armebv7r-none-eabi
+- [x] armebv7r-none-eabihf
 - [ ] armv4t-none-eabi
 - [ ] armv4t-unknown-linux-gnueabi
 - [x] armv5te-none-eabi
 - [x] armv5te-unknown-linux-uclibceabi
+- [ ] armv6-none-eabi
+- [ ] armv6-none-eabihf
 - [ ] armv6-unknown-freebsd
 - [x] armv6-unknown-netbsd-eabihf
 - [ ] armv6k-nintendo-3ds
+- [ ] armv7-oe-linux-gnueabihf
 - [ ] armv7-rtems-eabihf
 - [ ] armv7-sony-vita-newlibeabihf
 - [ ] armv7-unknown-freebsd
@@ -58,16 +67,14 @@ See [platform-support-status.md](platform-support-status.md) for Tier 1 & Tier 2
 - [x] armv7-unknown-linux-uclibceabihf
 - [x] armv7-unknown-netbsd-eabihf
 - [ ] armv7-unknown-trusty
+- [ ] armv7-vega-linux-gnueabihf
 - [ ] armv7-wrs-vxworks-eabihf
 - [ ] armv7a-kmc-solid_asp3-eabi
 - [ ] armv7a-kmc-solid_asp3-eabihf
-- [x] armv7a-none-eabihf
 - [ ] armv7a-nuttx-eabi
 - [ ] armv7a-nuttx-eabihf
-- [ ] armv7a-vex-v5
 - [ ] armv7k-apple-watchos
 - [ ] armv7s-apple-ios
-- [ ] armv8r-none-eabihf
 - [ ] avr-none
 - [ ] bpfeb-unknown-none
 - [ ] bpfel-unknown-none
@@ -75,22 +82,24 @@ See [platform-support-status.md](platform-support-status.md) for Tier 1 & Tier 2
 - [x] csky-unknown-linux-gnuabiv2hf
 - [x] hexagon-unknown-linux-musl
 - [ ] hexagon-unknown-none-elf
+- [ ] hexagon-unknown-qurt
 - [ ] i386-apple-ios
 - [x] i586-unknown-netbsd
 - [ ] i586-unknown-redox
 - [ ] i686-apple-darwin
+- [ ] i686-oe-linux-gnu
 - [ ] i686-pc-nto-qnx700
 - [ ] i686-unknown-haiku
+- [ ] i686-unknown-helenos
 - [ ] i686-unknown-hurd-gnu
 - [x] i686-unknown-netbsd
+- [ ] i686-unknown-none
 - [x] i686-unknown-openbsd
 - [ ] i686-uwp-windows-gnu
 - [ ] i686-uwp-windows-msvc
 - [ ] i686-win7-windows-gnu
 - [ ] i686-win7-windows-msvc
 - [ ] i686-wrs-vxworks
-- [ ] loongarch32-unknown-none
-- [ ] loongarch32-unknown-none-softfloat
 - [ ] loongarch64-unknown-linux-ohos
 - [ ] m68k-unknown-linux-gnu
 - [ ] m68k-unknown-none-elf
@@ -117,6 +126,7 @@ See [platform-support-status.md](platform-support-status.md) for Tier 1 & Tier 2
 - [x] mipsisa64r6el-unknown-linux-gnuabi64
 - [ ] msp430-none-elf
 - [x] powerpc-unknown-freebsd
+- [ ] powerpc-unknown-helenos
 - [x] powerpc-unknown-linux-gnuspe
 - [x] powerpc-unknown-linux-musl
 - [x] powerpc-unknown-linux-muslspe
@@ -125,10 +135,13 @@ See [platform-support-status.md](platform-support-status.md) for Tier 1 & Tier 2
 - [ ] powerpc-wrs-vxworks
 - [ ] powerpc-wrs-vxworks-spe
 - [ ] powerpc64-ibm-aix
+- [ ] powerpc64-oe-linux-gnu
+- [ ] powerpc64-sony-ps3
 - [x] powerpc64-unknown-freebsd
-- [ ] powerpc64-unknown-linux-musl
+- [ ] powerpc64-unknown-linux-gnuelfv2
 - [x] powerpc64-unknown-openbsd
 - [ ] powerpc64-wrs-vxworks
+- [ ] powerpc64le-oe-linux-gnu
 - [x] powerpc64le-unknown-freebsd
 - [ ] riscv32-wrs-vxworks
 - [ ] riscv32e-unknown-none-elf
@@ -145,9 +158,10 @@ See [platform-support-status.md](platform-support-status.md) for Tier 1 & Tier 2
 - [ ] riscv32imafc-unknown-nuttx-elf
 - [ ] riscv32imc-esp-espidf
 - [ ] riscv32imc-unknown-nuttx-elf
+- [ ] riscv32imfc-unknown-none-elf
 - [x] riscv64-linux-android
+- [ ] riscv64-oe-linux-gnu
 - [ ] riscv64-wrs-vxworks
-- [ ] riscv64a23-unknown-linux-gnu
 - [x] riscv64gc-unknown-freebsd
 - [ ] riscv64gc-unknown-fuchsia
 - [ ] riscv64gc-unknown-hermit
@@ -155,19 +169,25 @@ See [platform-support-status.md](platform-support-status.md) for Tier 1 & Tier 2
 - [ ] riscv64gc-unknown-netbsd
 - [ ] riscv64gc-unknown-nuttx-elf
 - [x] riscv64gc-unknown-openbsd
+- [ ] riscv64gc-unknown-redox
+- [ ] riscv64im-unknown-none-elf
 - [ ] riscv64imac-unknown-nuttx-elf
 - [x] s390x-unknown-linux-musl
+- [ ] s390x-unknown-none-softfloat
 - [ ] sparc-unknown-linux-gnu
 - [ ] sparc-unknown-none-elf
+- [ ] sparc64-unknown-helenos
 - [x] sparc64-unknown-netbsd
 - [x] sparc64-unknown-openbsd
 - [ ] thumbv4t-none-eabi
 - [x] thumbv5te-none-eabi
+- [ ] thumbv6-none-eabi
 - [ ] thumbv6m-nuttx-eabi
 - [ ] thumbv7a-nuttx-eabi
 - [ ] thumbv7a-nuttx-eabihf
 - [ ] thumbv7a-pc-windows-msvc
 - [ ] thumbv7a-uwp-windows-msvc
+- [ ] thumbv7a-vex-v5
 - [ ] thumbv7em-nuttx-eabi
 - [ ] thumbv7em-nuttx-eabihf
 - [ ] thumbv7m-nuttx-eabi
@@ -175,27 +195,35 @@ See [platform-support-status.md](platform-support-status.md) for Tier 1 & Tier 2
 - [ ] thumbv8m.base-nuttx-eabi
 - [ ] thumbv8m.main-nuttx-eabi
 - [ ] thumbv8m.main-nuttx-eabihf
+- [ ] wasm32-none-component
 - [ ] wasm32-wali-linux-musl
+- [ ] wasm64-unknown-emscripten
 - [ ] wasm64-unknown-unknown
 - [ ] x86_64-apple-tvos
 - [ ] x86_64-apple-watchos-sim
 - [ ] x86_64-lynx-lynxos178
+- [ ] x86_64-oe-linux-gnu
 - [ ] x86_64-pc-cygwin
 - [ ] x86_64-pc-nto-qnx710
 - [ ] x86_64-pc-nto-qnx710_iosock
-- [ ] x86_64-pc-nto-qnx800
+- [ ] x86_64-pc-qnx
 - [ ] x86_64-unikraft-linux-musl
 - [x] x86_64-unknown-dragonfly
 - [ ] x86_64-unknown-haiku
+- [ ] x86_64-unknown-helenos
 - [ ] x86_64-unknown-hermit
 - [ ] x86_64-unknown-hurd-gnu
+- [ ] x86_64-unknown-hyperlight
 - [ ] x86_64-unknown-l4re-uclibc
 - [ ] x86_64-unknown-linux-none
 - [ ] x86_64-unknown-managarm-mlibc
+- [ ] x86_64-unknown-motor
 - [x] x86_64-unknown-openbsd
+- [ ] x86_64-unknown-serenity
 - [ ] x86_64-unknown-trusty
 - [ ] x86_64-uwp-windows-gnu
 - [ ] x86_64-uwp-windows-msvc
+- [ ] x86_64-vega-linux-gnu
 - [ ] x86_64-win7-windows-gnu
 - [ ] x86_64-win7-windows-msvc
 - [ ] x86_64-wrs-vxworks

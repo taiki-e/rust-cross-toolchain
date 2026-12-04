@@ -7,8 +7,10 @@
 
 # Linux (glibc)
 linux_gnu_targets=(
+  # aarch64-oe-linux-gnu # tier3
   aarch64-unknown-linux-gnu
   # aarch64-unknown-linux-gnu_ilp32 # tier3
+  # aarch64-vega-linux-gnu # tier3
   aarch64_be-unknown-linux-gnu # tier3
   # aarch64_be-unknown-linux-gnu_ilp32 # tier3
   arm-unknown-linux-gnueabi
@@ -16,14 +18,17 @@ linux_gnu_targets=(
   armeb-unknown-linux-gnueabi # tier3
   # armv4t-unknown-linux-gnueabi # tier3, need to build armv4 libraries
   armv5te-unknown-linux-gnueabi
+  # armv7-oe-linux-gnueabihf # tier3
   armv7-unknown-linux-gnueabi
   armv7-unknown-linux-gnueabihf
+  # armv7-vega-linux-gnueabihf # tier3
   csky-unknown-linux-gnuabiv2   # tier3
   csky-unknown-linux-gnuabiv2hf # tier3
   i586-unknown-linux-gnu
+  # i686-oe-linux-gnu # tier3
   i686-unknown-linux-gnu
   loongarch64-unknown-linux-gnu
-  # m68k-unknown-linux-gnu # tier3, build fail: https://github.com/rust-lang/rust/issues/89498
+  # m68k-unknown-linux-gnu # tier3, build fail: https://github.com/rust-lang/rust/issues/89498, maybe fixed in LLVM 20 https://github.com/llvm/llvm-project/issues/107939
   mips-unknown-linux-gnu               # tier3
   mips64-unknown-linux-gnuabi64        # tier3
   mips64el-unknown-linux-gnuabi64      # tier3
@@ -34,21 +39,31 @@ linux_gnu_targets=(
   mipsisa64r6el-unknown-linux-gnuabi64 # tier3
   powerpc-unknown-linux-gnu
   powerpc-unknown-linux-gnuspe # tier3
+  # powerpc64-oe-linux-gnu # tier3
   powerpc64-unknown-linux-gnu
+  # powerpc64-unknown-linux-gnuelfv2 # tier3
+  # powerpc64le-oe-linux-gnu # tier3
   powerpc64le-unknown-linux-gnu
   riscv32gc-unknown-linux-gnu # tier3
-  # riscv64a23-unknown-linux-gnu # tier3, TODO
+  # riscv64-oe-linux-gnu # tier3
+  # riscv64a23-unknown-linux-gnu # TODO https://github.com/rust-lang/rust/pull/145076
   riscv64gc-unknown-linux-gnu
   s390x-unknown-linux-gnu
-  # sparc-unknown-linux-gnu # tier3, TODO: relocations in generic ELF (EM: 18)
+  # sparc-unknown-linux-gnu # tier3, TODO: relocations in generic ELF (EM: 18) fixed in https://github.com/rust-lang/rust/pull/153537?
   sparc64-unknown-linux-gnu
   thumbv7neon-unknown-linux-gnueabihf
+  # x86_64-oe-linux-gnu # tier3
   x86_64-unknown-linux-gnu
+  # x86_64-unknown-linux-gnuasan
+  # x86_64-unknown-linux-gnumsan
+  # x86_64-unknown-linux-gnutsan
   x86_64-unknown-linux-gnux32
+  # x86_64-vega-linux-gnu # tier3
 )
 # Linux (musl)
 linux_musl_targets=(
   aarch64-unknown-linux-musl
+  # aarch64-unknown-linux-pauthtest # tier3
   aarch64_be-unknown-linux-musl # tier3
   arm-unknown-linux-musleabi
   arm-unknown-linux-musleabihf
@@ -126,27 +141,27 @@ ios_targets=(
 )
 # tvOS
 tvos_targets=(
-  # aarch64-apple-tvos # tier3
-  # aarch64-apple-tvos-sim # tier3
+  # aarch64-apple-tvos
+  # aarch64-apple-tvos-sim
   # arm64e-apple-tvos # tier3
   # x86_64-apple-tvos # tier3
 )
 # watchOS
 watchos_targets=(
-  # aarch64-apple-watchos # tier3
-  # aarch64-apple-watchos-sim # tier3
+  # aarch64-apple-watchos
+  # aarch64-apple-watchos-sim
   # arm64_32-apple-watchos # tier3
   # armv7k-apple-watchos # tier3
   # x86_64-apple-watchos-sim # tier3
 )
 # visionOS
 visionos_targets=(
-  # aarch64-apple-visionos # tier3
-  # aarch64-apple-visionos-sim # tier3
+  # aarch64-apple-visionos
+  # aarch64-apple-visionos-sim
 )
 # FreeBSD
 freebsd_targets=(
-  aarch64-unknown-freebsd # tier3
+  aarch64-unknown-freebsd
   # armv6-unknown-freebsd # tier3, as of 14.1, base.txz for armv{6,7} is not distributed.
   # armv7-unknown-freebsd # tier3, as of 14.1, base.txz for armv{6,7} is not distributed.
   i686-unknown-freebsd
@@ -212,6 +227,7 @@ windows_msvc_targets=(
 # Windows (MinGW)
 windows_gnu_targets=(
   aarch64-pc-windows-gnullvm
+  # arm64ec-pc-windows-gnullvm # tier3, TODO
   i686-pc-windows-gnu
   i686-pc-windows-gnullvm
   # i686-uwp-windows-gnu # tier3
@@ -226,13 +242,15 @@ wasi_targets=(
   wasm32-wasip1
   wasm32-wasip1-threads
   wasm32-wasip2
+  # wasm32-wasip3 # TODO
 )
 # Emscripten
 emscripten_targets=(
   wasm32-unknown-emscripten
+  # wasm64-unknown-emscripten # tier3, TODO
 )
 # WebAssembly (unknown OS)
-wasm_targets=(
+wasm_unknown_targets=(
   # wasm32-unknown-unknown
   # wasm64-unknown-unknown # tier3
 )
@@ -273,6 +291,14 @@ haiku_targets=(
   # i686-unknown-haiku # tier3
   # x86_64-unknown-haiku # tier3
 )
+# HelenOS
+helenos_targets=(
+  # aarch64-unknown-helenos # tier3
+  # i686-unknown-helenos # tier3
+  # powerpc-unknown-helenos # tier3
+  # sparc64-unknown-helenos # tier3
+  # x86_64-unknown-helenos # tier3
+)
 # Hermit
 hermit_targets=(
   # aarch64-unknown-hermit # tier3
@@ -290,8 +316,15 @@ hurd_targets=(
   # i686-unknown-hurd-gnu # tier3
   # x86_64-unknown-hurd-gnu # tier3
 )
+# Hyperlight
+hyperlight_targets=(
+  # aarch64-unknown-hyperlight # tier3
+  # x86_64-unknown-hyperlight  # tier3
+)
 # L4Re
 l4re_targets=(
+  # TODO: https://l4re.org/download/snapshots/toolchain/
+  # aarch64-unknown-l4re-uclibc # tier3
   # x86_64-unknown-l4re-uclibc # tier3
 )
 lynxos178_targets=(
@@ -302,16 +335,17 @@ managarm_targets=(
   # riscv64gc-unknown-managarm-mlibc # tier3
   # x86_64-unknown-managarm-mlibc # tier3
 )
+motor_targets=(
+  # x86_64-unknown-motor # tier3
+)
 # QNX Neutrino
 nto_targets=(
   # aarch64-unknown-nto-qnx700 # tier3
   # aarch64-unknown-nto-qnx710 # tier3
   # aarch64-unknown-nto-qnx710_iosock # tier3
-  # aarch64-unknown-nto-qnx800 # tier3
-  # i586-pc-nto-qnx700 # tier3
+  # i686-pc-nto-qnx700 # tier3
   # x86_64-pc-nto-qnx710 # tier3
   # x86_64-pc-nto-qnx710_iosock # tier3
-  # x86_64-pc-nto-qnx800 # tier3
 )
 nuttx_targets=(
   # TODO: https://github.com/rust-lang/rust/blob/1.84.0/src/doc/rustc/src/platform-support/nuttx.md#building-the-target
@@ -333,6 +367,9 @@ nuttx_targets=(
   # thumbv8m.main-nuttx-eabi # tier3
   # thumbv8m.main-nuttx-eabihf # tier3
 )
+ps3_targets=(
+  # powerpc64-sony-ps3 # tier3
+)
 # Sony PlayStation Portable (PSP)
 psp_targets=(
   # mipsel-sony-psp # tier3
@@ -341,15 +378,31 @@ psp_targets=(
 psx_targets=(
   # mipsel-sony-psx # tier3
 )
+# QNX
+qnx_targets=(
+  # aarch64-unknown-qnx # tier3
+  # x86_64-pc-qnx # tier3
+)
+qtee_targets=(
+  # aarch64-unknown-qtee # tier3
+)
+qurt_targets=(
+  # hexagon-unknown-qurt # tier3
+)
 # Redox
 redox_targets=(
   # aarch64-unknown-redox # tier3
   # i586-unknown-redox # tier3
+  # riscv64gc-unknown-redox # tier3
   x86_64-unknown-redox
 )
 # RTEMS
 rtems_targets=(
   # armv7-rtems-eabihf # tier3
+)
+serenity_targets=(
+  # aarch64-unknown-serenity # tier3
+  # x86_64-unknown-serenity # tier3
 )
 # SGX
 sgx_targets=(
@@ -376,7 +429,7 @@ uefi_targets=(
   # x86_64-unknown-uefi
 )
 vexos_targets=(
-  # armv7a-vex-v5 # tier3
+  # thumbv7a-vex-v5 # tier3
 )
 vita_targets=(
   # armv7-sony-vita-newlibeabihf # tier3
@@ -403,22 +456,27 @@ zkvm_targets=(
 none_targets=(
   aarch64-unknown-none
   aarch64-unknown-none-softfloat
-  # aarch64_be-unknown-none-softfloat # tier3, TODO
-  armebv7r-none-eabi
-  armebv7r-none-eabihf
+  # aarch64_be-unknown-none-softfloat # tier3, TODO https://github.com/rust-lang/rust/pull/144962
+  # aarch64v8r-unknown-none # tier3, TODO
+  # aarch64v8r-unknown-none-softfloat # tier3, TODO
+  armebv7r-none-eabi   # tier3
+  armebv7r-none-eabihf # tier3
   # armv4t-none-eabi # tier3
   armv5te-none-eabi # tier3
+  # armv6-none-eabi # tier3, TODO
+  # armv6-none-eabihf # tier3, TODO
   armv7a-none-eabi
-  armv7a-none-eabihf # tier3
+  armv7a-none-eabihf
   armv7r-none-eabi
   armv7r-none-eabihf
-  # armv8r-none-eabihf # tier3
+  # armv8r-none-eabihf
   # avr-none # tier3
   # bpfeb-unknown-none # tier3
   # bpfel-unknown-none # tier3
   # hexagon-unknown-none-elf # tier3
-  # loongarch32-unknown-none # tier3
-  # loongarch32-unknown-none-softfloat # tier3
+  # i686-unknown-none # tier3
+  # loongarch32-unknown-none
+  # loongarch32-unknown-none-softfloat
   # loongarch64-unknown-none
   # loongarch64-unknown-none-softfloat
   # m68k-unknown-none-elf # tier3
@@ -435,18 +493,28 @@ none_targets=(
   riscv32imac-unknown-none-elf
   # riscv32imafc-unknown-none-elf # TODO: mis-matched ISA version 2.0 for 'i' extension, the output version is 2.1
   riscv32imc-unknown-none-elf
+  # riscv32imfc-unknown-none-elf # tier3, TODO
   riscv64gc-unknown-none-elf
+  # riscv64im-unknown-none-elf # tier3, TODO
   riscv64imac-unknown-none-elf
+  # s390x-unknown-none-softfloat # tier3
   # sparc-unknown-none-elf # tier3
   # thumbv4t-none-eabi # tier3
   thumbv5te-none-eabi # tier3
+  # thumbv6-none-eabi # tier3, TODO
   thumbv6m-none-eabi
+  # thumbv7a-none-eabi, TODO
+  # thumbv7a-none-eabihf, TODO
   thumbv7em-none-eabi
   thumbv7em-none-eabihf
   thumbv7m-none-eabi
+  # thumbv7r-none-eabi # TODO
+  # thumbv7r-none-eabihf # TODO
   thumbv8m.base-none-eabi
   thumbv8m.main-none-eabi
   thumbv8m.main-none-eabihf
+  # thumbv8r-none-eabihf # TODO
+  # wasm32-none-component # tier3
   # wasm32v1-none
   # x86_64-unknown-none
   # xtensa-esp32-none-elf # tier3
@@ -475,7 +543,7 @@ targets=(
   ${windows_gnu_targets[@]+"${windows_gnu_targets[@]}"}
   ${wasi_targets[@]+"${wasi_targets[@]}"}
   ${emscripten_targets[@]+"${emscripten_targets[@]}"}
-  ${wasm_targets[@]+"${wasm_targets[@]}"}
+  ${wasm_unknown_targets[@]+"${wasm_unknown_targets[@]}"}
   ${aix_targets[@]+"${aix_targets[@]}"}
   ${amdhsa_targets[@]+"${amdhsa_targets[@]}"}
   ${cuda_targets[@]+"${cuda_targets[@]}"}
@@ -483,17 +551,26 @@ targets=(
   ${espidf_targets[@]+"${espidf_targets[@]}"}
   ${fuchsia_targets[@]+"${fuchsia_targets[@]}"}
   ${haiku_targets[@]+"${haiku_targets[@]}"}
+  ${helenos_targets[@]+"${helenos_targets[@]}"}
   ${hermit_targets[@]+"${hermit_targets[@]}"}
   ${horizon_targets[@]+"${horizon_targets[@]}"}
   ${hurd_targets[@]+"${hurd_targets[@]}"}
+  ${hyperlight_targets[@]+"${hyperlight_targets[@]}"}
   ${l4re_targets[@]+"${l4re_targets[@]}"}
   ${lynxos178_targets[@]+"${lynxos178_targets[@]}"}
+  ${managarm_targets[@]+"${managarm_targets[@]}"}
+  ${motor_targets[@]+"${motor_targets[@]}"}
   ${nto_targets[@]+"${nto_targets[@]}"}
   ${nuttx_targets[@]+"${nuttx_targets[@]}"}
+  ${ps3_targets[@]+"${ps3_targets[@]}"}
   ${psp_targets[@]+"${psp_targets[@]}"}
   ${psx_targets[@]+"${psx_targets[@]}"}
+  ${qnx_targets[@]+"${qnx_targets[@]}"}
+  ${qtee_targets[@]+"${qtee_targets[@]}"}
+  ${qurt_targets[@]+"${qurt_targets[@]}"}
   ${redox_targets[@]+"${redox_targets[@]}"}
   ${rtems_targets[@]+"${rtems_targets[@]}"}
+  ${serenity_targets[@]+"${serenity_targets[@]}"}
   ${sgx_targets[@]+"${sgx_targets[@]}"}
   ${solid_asp3_targets[@]+"${solid_asp3_targets[@]}"}
   ${teeos_targets[@]+"${teeos_targets[@]}"}

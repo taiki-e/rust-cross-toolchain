@@ -11,9 +11,16 @@ See [platform-support-status-tier3.md](platform-support-status-tier3.md) for Tie
 - [ ] aarch64-apple-ios
 - [ ] aarch64-apple-ios-macabi
 - [ ] aarch64-apple-ios-sim
+- [ ] aarch64-apple-tvos
+- [ ] aarch64-apple-tvos-sim
+- [ ] aarch64-apple-visionos
+- [ ] aarch64-apple-visionos-sim
+- [ ] aarch64-apple-watchos
+- [ ] aarch64-apple-watchos-sim
 - [x] aarch64-linux-android
 - [x] aarch64-pc-windows-gnullvm
 - [ ] aarch64-pc-windows-msvc
+- [x] aarch64-unknown-freebsd
 - [ ] aarch64-unknown-fuchsia
 - [x] aarch64-unknown-linux-gnu
 - [x] aarch64-unknown-linux-musl
@@ -27,8 +34,6 @@ See [platform-support-status-tier3.md](platform-support-status-tier3.md) for Tie
 - [x] arm-unknown-linux-musleabi
 - [x] arm-unknown-linux-musleabihf
 - [ ] arm64ec-pc-windows-msvc
-- [x] armebv7r-none-eabi
-- [x] armebv7r-none-eabihf
 - [x] armv5te-unknown-linux-gnueabi
 - [x] armv5te-unknown-linux-musleabi
 - [x] armv7-linux-androideabi
@@ -38,8 +43,10 @@ See [platform-support-status-tier3.md](platform-support-status-tier3.md) for Tie
 - [x] armv7-unknown-linux-musleabihf
 - [ ] armv7-unknown-linux-ohos
 - [x] armv7a-none-eabi
+- [x] armv7a-none-eabihf
 - [x] armv7r-none-eabi
 - [x] armv7r-none-eabihf
+- [ ] armv8r-none-eabihf
 - [x] i586-unknown-linux-gnu
 - [x] i586-unknown-linux-musl
 - [x] i686-linux-android
@@ -50,6 +57,8 @@ See [platform-support-status-tier3.md](platform-support-status-tier3.md) for Tie
 - [x] i686-unknown-linux-gnu
 - [x] i686-unknown-linux-musl
 - [ ] i686-unknown-uefi
+- [ ] loongarch32-unknown-none
+- [ ] loongarch32-unknown-none-softfloat
 - [x] loongarch64-unknown-linux-gnu
 - [ ] loongarch64-unknown-linux-musl
 - [ ] loongarch64-unknown-none
@@ -57,6 +66,7 @@ See [platform-support-status-tier3.md](platform-support-status-tier3.md) for Tie
 - [ ] nvptx64-nvidia-cuda
 - [x] powerpc-unknown-linux-gnu
 - [x] powerpc64-unknown-linux-gnu
+- [ ] powerpc64-unknown-linux-musl
 - [x] powerpc64le-unknown-linux-gnu
 - [x] powerpc64le-unknown-linux-musl
 - [x] riscv32i-unknown-none-elf
@@ -64,6 +74,7 @@ See [platform-support-status-tier3.md](platform-support-status-tier3.md) for Tie
 - [x] riscv32imac-unknown-none-elf
 - [ ] riscv32imafc-unknown-none-elf
 - [x] riscv32imc-unknown-none-elf
+- [ ] riscv64a23-unknown-linux-gnu
 - [x] riscv64gc-unknown-linux-gnu
 - [x] riscv64gc-unknown-linux-musl
 - [x] riscv64gc-unknown-none-elf
@@ -72,19 +83,25 @@ See [platform-support-status-tier3.md](platform-support-status-tier3.md) for Tie
 - [x] sparc64-unknown-linux-gnu
 - [ ] sparcv9-sun-solaris
 - [x] thumbv6m-none-eabi
+- [ ] thumbv7a-none-eabi
+- [ ] thumbv7a-none-eabihf
 - [x] thumbv7em-none-eabi
 - [x] thumbv7em-none-eabihf
 - [x] thumbv7m-none-eabi
 - [x] thumbv7neon-linux-androideabi
 - [x] thumbv7neon-unknown-linux-gnueabihf
+- [ ] thumbv7r-none-eabi
+- [ ] thumbv7r-none-eabihf
 - [x] thumbv8m.base-none-eabi
 - [x] thumbv8m.main-none-eabi
 - [x] thumbv8m.main-none-eabihf
+- [ ] thumbv8r-none-eabihf
 - [x] wasm32-unknown-emscripten
 - [ ] wasm32-unknown-unknown
 - [x] wasm32-wasip1
 - [x] wasm32-wasip1-threads
 - [x] wasm32-wasip2
+- [ ] wasm32-wasip3
 - [ ] wasm32v1-none
 - [ ] x86_64-apple-darwin
 - [ ] x86_64-apple-ios
@@ -99,6 +116,9 @@ See [platform-support-status-tier3.md](platform-support-status-tier3.md) for Tie
 - [ ] x86_64-unknown-fuchsia
 - [x] x86_64-unknown-illumos
 - [x] x86_64-unknown-linux-gnu
+- [ ] x86_64-unknown-linux-gnuasan
+- [ ] x86_64-unknown-linux-gnumsan
+- [ ] x86_64-unknown-linux-gnutsan
 - [x] x86_64-unknown-linux-gnux32
 - [x] x86_64-unknown-linux-musl
 - [ ] x86_64-unknown-linux-ohos
