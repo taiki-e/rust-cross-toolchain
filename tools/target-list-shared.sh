@@ -46,7 +46,7 @@ linux_gnu_targets=(
   powerpc64le-unknown-linux-gnu
   riscv32gc-unknown-linux-gnu # tier3
   # riscv64-oe-linux-gnu # tier3
-  # riscv64a23-unknown-linux-gnu # TODO https://github.com/rust-lang/rust/pull/145076
+  riscv64a23-unknown-linux-gnu
   riscv64gc-unknown-linux-gnu
   s390x-unknown-linux-gnu
   # sparc-unknown-linux-gnu # tier3, TODO: relocations in generic ELF (EM: 18) fixed in https://github.com/rust-lang/rust/pull/153537?

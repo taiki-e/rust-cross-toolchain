@@ -138,7 +138,10 @@ esac
 case "${RUST_TARGET}" in
   arm*hf | thumb*hf) cc_target=arm-linux-gnueabihf ;;
   arm* | thumb*) cc_target=arm-linux-gnueabi ;;
-  riscv??gc-*) cc_target="${RUST_TARGET/gc-unknown/}" ;;
+  riscv*)
+    cc_target="${RUST_TARGET/gc-unknown/}"
+    cc_target="${cc_target/a23-unknown/}"
+    ;;
   sparc-*)
     cc_target=sparc-linux-gnu
     apt_target=sparc64-linux-gnu

@@ -74,7 +74,7 @@ See [platform-support-status-tier3.md](platform-support-status-tier3.md) for Tie
 - [x] riscv32imac-unknown-none-elf
 - [ ] riscv32imafc-unknown-none-elf
 - [x] riscv32imc-unknown-none-elf
-- [ ] riscv64a23-unknown-linux-gnu
+- [x] riscv64a23-unknown-linux-gnu
 - [x] riscv64gc-unknown-linux-gnu
 - [x] riscv64gc-unknown-linux-musl
 - [x] riscv64gc-unknown-none-elf

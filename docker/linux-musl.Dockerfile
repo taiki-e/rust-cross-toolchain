@@ -46,7 +46,10 @@ case "${RUST_TARGET}" in
     # https://github.com/rust-lang/rust/blob/1.84.0/compiler/rustc_target/src/spec/targets/mipsel_unknown_linux_musl.rs#L6
     mips-*) cc_target=mips-linux-muslsf ;;
     mipsel-*) cc_target=mipsel-linux-muslsf ;;
-    riscv??gc-*) cc_target="${RUST_TARGET/gc-unknown/}" ;;
+    riscv*)
+        cc_target="${RUST_TARGET/gc-unknown/}"
+        cc_target="${cc_target/a23-unknown/}"
+        ;;
     *) cc_target="${RUST_TARGET/-unknown/}" ;;
 esac
 printf '%s\n' "${cc_target}" >/CC_TARGET
