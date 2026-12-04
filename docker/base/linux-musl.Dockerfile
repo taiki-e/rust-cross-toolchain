@@ -11,12 +11,10 @@
 
 ARG UBUNTU_VERSION=20.04
 
-# Use the fork that contains a patch to fix CVE-2020-28928 for musl 1.1 and add some hashes for riscv.
-# https://github.com/taiki-e/musl-cross-make/tree/dev
-ARG MUSL_CROSS_MAKE_REV=966bee4397acebc00dcb63754c0594ae91d08e9a
-# Available versions: https://github.com/taiki-e/musl-cross-make/tree/dev/hashes
-# Default: https://github.com/taiki-e/musl-cross-make/tree/dev/Makefile
-ARG BINUTILS_VERSION=2.33.1
+ARG MUSL_CROSS_MAKE_REV=5e8042e63de29f8473fc3b0b831a587ba284e1a8
+# Available versions: https://github.com/richfelker/musl-cross-make/tree/master/hashes
+# Default: https://github.com/richfelker/musl-cross-make/tree/master/Makefile
+ARG BINUTILS_VERSION=2.44
 ARG GCC_VERSION=9.4.0
 ARG MUSL_VERSION
 ARG LINUX_VERSION=headers-4.19.88-2
@@ -59,7 +57,6 @@ ARG LINUX_VERSION
 # https://conf.musl.cc/plain_20210301_10-2-1.txt
 # See also cc-rs for target flags: https://github.com/rust-lang/cc-rs/blob/1.0.73/src/lib.rs#L1649
 # Use GCC 8 for powerpcspe GCC 9 removed support for this target: https://gcc.gnu.org/gcc-8/changes.html
-# Use binutils 2.42 for riscv because zmmul support for LLVM 19 and the TLS relocation fix for static PIE: https://sourceware.org/pipermail/binutils-cvs/2023-May/062001.html
 # Use GCC 13 for riscv because linker error "relocation R_RISCV_JAL against `__udivsi3' which may bind externally can not be used when making a shared object; recompile with -fPIC"
 # Use musl 1.2.5 for riscv32/loongarch64 because support for them has been added in 1.2.5: https://git.musl-libc.org/cgit/musl/tree/WHATSNEW?h=v1.2.5#n2411
 RUN <<EOF
@@ -70,15 +67,9 @@ case "${RUST_TARGET}" in
         gcc_config=' --enable-obsolete'
         ;;
     riscv*)
-        BINUTILS_VERSION=2.42
         GCC_VERSION=13.3.0
         ;;
 esac
-if [[ "${MUSL_VERSION}" == "1.2.3" ]]; then
-    case "${RUST_TARGET}" in
-        riscv32* | loongarch64-*) MUSL_VERSION=1.2.5 ;;
-    esac
-fi
 export CFLAGS="-fPIC -g1 ${CFLAGS:-}"
 cd -- musl-cross-make
 cat >./config.mak <<EOF2

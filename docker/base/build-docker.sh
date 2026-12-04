@@ -109,8 +109,7 @@ case "${target}" in
     else
       # NB: When updating this, the reminder to update tools/build-docker.sh.
       musl_versions=(
-        # "1.1.24"
-        "1.2.3"
+        "1.2.5"
       )
     fi
     for musl_version in "${musl_versions[@]}"; do
