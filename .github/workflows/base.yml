@@ -113,8 +113,9 @@ jobs:
           - target: x86_64-unknown-netbsd
 
           # Solaris
-          - target: sparcv9-sun-solaris
-          - target: x86_64-pc-solaris
+          # TODO: Failed to fetch https://apt.dilos.org/dilos/dists/dilos2/InRelease  403  Forbidden [IP: 116.202.240.188 443]
+          # - target: sparcv9-sun-solaris
+          # - target: x86_64-pc-solaris
 
           # illumos
           - target: x86_64-unknown-illumos
