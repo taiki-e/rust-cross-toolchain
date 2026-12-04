@@ -35,7 +35,7 @@ RUN <<EOF
 case "${RUST_TARGET}" in
     x86_64*) dpkg_arch=solaris-i386 ;;
     sparcv9-*) dpkg_arch=solaris-sparc ;;
-    *) printf >&2 '%s\n' "unrecognized target '${RUST_TARGET}'" && exit 1 ;;
+    *) printf >&2 'unrecognized target %s\n' "'${RUST_TARGET}'" && exit 1 ;;
 esac
 apt-key adv --batch --yes --keyserver keyserver.ubuntu.com --recv-keys 74DA7924C5513486
 printf 'deb https://apt.dilos.org/dilos dilos2 main\n' >/etc/apt/sources.list.d/dilos.list
@@ -68,7 +68,7 @@ set +x
 # shellcheck disable=SC2044
 for lib in $(find . -name '*.so.*'); do
     target="${lib%.so.*}.so"
-    ln -s -- "${lib##*/}" "${target}" || printf '%s\n' "warning: silenced error symlinking ${lib}"
+    ln -s -- "${lib##*/}" "${target}" || printf 'warning: silenced error symlinking %s\n' "${lib}"
 done
 EOF
 # Remove Solaris 11 functions that are optionally used by libbacktrace.
@@ -86,7 +86,7 @@ RUN <<EOF
 case "${RUST_TARGET}" in
     x86_64*) lib_arch=amd64 ;;
     sparcv9-*) lib_arch=sparcv9 ;;
-    *) printf >&2 '%s\n' "unrecognized target '${RUST_TARGET}'" && exit 1 ;;
+    *) printf >&2 'unrecognized target %s\n' "'${RUST_TARGET}'" && exit 1 ;;
 esac
 mkdir -p -- /sysroot/{usr,lib}
 mv -- usr/include /sysroot/usr/include
@@ -141,7 +141,7 @@ set +C
     --prefix="${TOOLCHAIN_DIR}" \
     --target="$(</CC_TARGET)" \
     --with-sysroot="${SYSROOT_DIR}" \
-    --with-debug-prefix-map="$(pwd)"= \
+    --with-debug-prefix-map="${PWD}"= \
     --with-gnu-as \
     --with-gnu-ld \
     --disable-bootstrap \

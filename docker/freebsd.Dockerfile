@@ -36,7 +36,7 @@ case "${RUST_TARGET}" in
     powerpc*) freebsd_arch=powerpc/"${RUST_TARGET%%-*}" ;;
     riscv64*) freebsd_arch=riscv/riscv64 ;;
     x86_64*) freebsd_arch=amd64/amd64 ;;
-    *) printf >&2 '%s\n' "unrecognized target '${RUST_TARGET}'" && exit 1 ;;
+    *) printf >&2 'unrecognized target %s\n' "'${RUST_TARGET}'" && exit 1 ;;
 esac
 curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://download.freebsd.org/ftp/releases/${freebsd_arch}/${FREEBSD_VERSION}-RELEASE/base.txz" \
     | tar xJf - -C /sysroot ./lib ./usr/include ./usr/lib ./bin/freebsd-version
@@ -105,7 +105,7 @@ ARG RUST_TARGET
 ARG FREEBSD_VERSION
 COPY --from=builder /"${RUST_TARGET}"/. /usr/local/
 RUN /test/test.sh clang
-RUN touch -- /DONE
+RUN printf '' >/DONE
 
 FROM test-base AS test
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]

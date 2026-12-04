@@ -59,11 +59,11 @@ __build() {
   shift
 
   if [[ -n "${PUSH_TO_GHCR:-}" ]]; then
-    x docker buildx build --provenance=false --push "$@" || (printf '%s\n' "info: build log saved at ${log_dir}/build-docker-${time}.log" && exit 1)
+    x docker buildx build --provenance=false --push "$@" || (printf 'info: build log saved at %s\n' "${log_dir}/build-docker-${time}.log" && exit 1)
     x docker pull "${tag}"
     x docker history "${tag}"
   else
-    x docker buildx build --provenance=false --load "$@" || (printf '%s\n' "info: build log saved at ${log_dir}/build-docker-${time}.log" && exit 1)
+    x docker buildx build --provenance=false --load "$@" || (printf 'info: build log saved at %s\n' "${log_dir}/build-docker-${time}.log" && exit 1)
     x docker history "${tag}"
   fi
 }
@@ -94,7 +94,7 @@ build() {
 
   mkdir -p -- "${log_dir}"
   __build "${tag}" "${build_args[@]}" "$@" 2>&1 | tee -- "${log_dir}/build-docker-${time}.log"
-  printf '%s\n' "info: build log saved at ${log_dir}/build-docker-${time}.log"
+  printf 'info: build log saved at %s\n' "${log_dir}/build-docker-${time}.log"
 }
 
 case "${target}" in

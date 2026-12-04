@@ -54,7 +54,7 @@ case "${RUST_TARGET}" in
     sparc-*) netbsd_arch=sparc ;;
     sparc64-*) netbsd_arch=sparc64 ;;
     x86_64*) netbsd_arch=amd64 ;;
-    *) printf >&2 '%s\n' "unrecognized target '${RUST_TARGET}'" && exit 1 ;;
+    *) printf >&2 'unrecognized target %s\n' "'${RUST_TARGET}'" && exit 1 ;;
 esac
 ext=tar.xz
 case "${RUST_TARGET}" in
@@ -129,7 +129,7 @@ case "${RUST_TARGET}" in
     sparc-*) args=(-m sparc) ;;
     sparc64-*) args=(-m sparc64) ;;
     x86_64*) args=(-m amd64) ;;
-    *) printf >&2 '%s\n' "unrecognized target '${RUST_TARGET}'" && exit 1 ;;
+    *) printf >&2 'unrecognized target %s\n' "'${RUST_TARGET}'" && exit 1 ;;
 esac
 MKUNPRIVED=yes TOOLDIR="${TOOLCHAIN_DIR}" \
     MKSHARE=no MKDOC=no MKHTML=no MKINFO=no MKKMOD=no MKLINT=no MKMAN=no MKNLS=no MKPROFILE=no \

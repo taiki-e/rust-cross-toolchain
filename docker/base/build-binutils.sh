@@ -20,7 +20,7 @@ set +C
   --prefix="${TOOLCHAIN_DIR}" \
   --target="${CC_TARGET}" \
   --with-sysroot="${SYSROOT_DIR}" \
-  --with-debug-prefix-map="$(pwd)"= \
+  --with-debug-prefix-map="${PWD}"= \
   --disable-nls \
   &>build.log || (tail <build.log -5000 && exit 1)
 make -j"$(nproc)" &>build.log || (tail <build.log -5000 && exit 1)

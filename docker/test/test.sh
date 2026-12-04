@@ -33,10 +33,10 @@ assert_file_info() {
   local pat="$1"
   shift
   for bin in "$@"; do
-    printf '%s' "info: checking file info pattern '${pat}' in ${bin} ..."
+    printf 'info: %s' "checking file info pattern '${pat}' in ${bin} ..."
     if ! { file "${bin}" || true; } | grep -Eq "(\\s|\\(|,|^)${pat}(\\s|\\)|,|$)"; then
       printf 'failed\n'
-      printf '%s\n' "error: expected '${pat}' in ${bin}, actually:"
+      printf 'error: %s\n' "expected '${pat}' in ${bin}, actually:"
       printf '=======================================\n'
       x file "${bin}" || true
       printf '=======================================\n'
@@ -49,10 +49,10 @@ assert_not_file_info() {
   local pat="$1"
   shift
   for bin in "$@"; do
-    printf '%s' "info: checking file info pattern (not) '${pat}' in ${bin} ..."
+    printf 'info: %s' "checking file info pattern (not) '${pat}' in ${bin} ..."
     if ! { file "${bin}" || true; } | grep -Eqv "${pat}"; then
       printf 'failed\n'
-      printf '%s\n' "error: unexpected '${pat}' in ${bin}:"
+      printf 'error: %s\n' "unexpected '${pat}' in ${bin}:"
       printf '=======================================\n'
       x file "${bin}" || true
       printf '=======================================\n'
@@ -65,10 +65,10 @@ assert_file_header() {
   local pat="$1"
   shift
   for bin in "$@"; do
-    printf '%s' "info: checking file header pattern '${pat}' in ${bin} ..."
+    printf 'info: %s' "checking file header pattern '${pat}' in ${bin} ..."
     if ! { readelf --file-header "${bin}" || true; } | grep -Eq "(\\s|\\(|,|^)${pat}(\\s|\\)|,|$)"; then
       printf 'failed\n'
-      printf '%s\n' "error: expected '${pat}' in ${bin}, actually:"
+      printf 'error: %s\n' "expected '${pat}' in ${bin}, actually:"
       printf '=======================================\n'
       x readelf --file-header "${bin}" || true
       printf '=======================================\n'
@@ -81,10 +81,10 @@ assert_not_file_header() {
   local pat="$1"
   shift
   for bin in "$@"; do
-    printf '%s' "info: checking file header pattern (not) '${pat}' in ${bin} ..."
+    printf 'info: %s' "checking file header pattern (not) '${pat}' in ${bin} ..."
     if ! { readelf --file-header "${bin}" || true; } | grep -Eqv "${pat}"; then
       printf 'failed\n'
-      printf '%s\n' "error: unexpected '${pat}' in ${bin}:"
+      printf 'error: %s\n' "unexpected '${pat}' in ${bin}:"
       printf '=======================================\n'
       x readelf --file-header "${bin}" || true
       printf '=======================================\n'
@@ -97,10 +97,10 @@ assert_arch_specific() {
   local pat="$1"
   shift
   for bin in "$@"; do
-    printf '%s' "info: checking arch specific pattern '${pat}' in ${bin} ..."
+    printf 'info: %s' "checking arch specific pattern '${pat}' in ${bin} ..."
     if ! { readelf --arch-specific "${bin}" || true; } | grep -Eq "(\\s|\\(|,|^)${pat}(\\s|\\)|,|$)"; then
       printf 'failed\n'
-      printf '%s\n' "error: expected '${pat}' in ${bin}, actually:"
+      printf 'error: %s\n' "expected '${pat}' in ${bin}, actually:"
       printf '=======================================\n'
       x readelf --arch-specific "${bin}" || true
       printf '=======================================\n'
@@ -113,10 +113,10 @@ assert_not_arch_specific() {
   local pat="$1"
   shift
   for bin in "$@"; do
-    printf '%s' "info: checking arch specific pattern (not) '${pat}' in ${bin} ..."
+    printf 'info: %s' "checking arch specific pattern (not) '${pat}' in ${bin} ..."
     if ! { readelf --arch-specific "${bin}" || true; } | grep -Eqv "${pat}"; then
       printf 'failed\n'
-      printf '%s\n' "error: unexpected '${pat}' in ${bin}:"
+      printf 'error: %s\n' "unexpected '${pat}' in ${bin}:"
       printf '=======================================\n'
       x readelf --arch-specific "${bin}" || true
       printf '=======================================\n'
@@ -311,7 +311,7 @@ if [[ -z "${no_std}" ]]; then
     runner="${RUST_TARGET}-runner"
   fi
   if [[ -z "${runner}" ]]; then
-    printf >&2 '%s\n' "info: test for target '${RUST_TARGET}' is not supported yet"
+    printf >&2 'info: %s\n' "test for target '${RUST_TARGET}' is not supported yet"
   else
     case "${dpkg_arch##*-}" in
       amd64)
@@ -327,7 +327,7 @@ if [[ -z "${no_std}" ]]; then
             esac
             if [[ ! -e /WINEBOOT ]]; then
               x "${wineboot}" &>/dev/null
-              touch -- /WINEBOOT
+              printf '' >/WINEBOOT
             fi
             ;;
         esac
@@ -346,7 +346,7 @@ if [[ -z "${no_std}" ]]; then
           # TODO(powerpc-unknown-linux-musl)
           # TODO(riscv32gc-unknown-linux-musl)
           # TODO(s390x,thumbv7neon,mips): libunwind build issue since around 2022-12-16: https://github.com/taiki-e/rust-cross-toolchain/commit/7913d98f9c73ffb83f46ab83019bdc3358503d8a
-          aarch64_be-* | powerpc-* | riscv32* | s390x-* | thumbv7neon-* | mips*) ;;
+          aarch64_be-* | powerpc-* | riscv32* | s390x* | thumbv7neon-* | mips*) ;;
           *)
             rm -rf -- "${target_libdir}"
             mkdir -p -- "${self_contained}"
@@ -364,7 +364,7 @@ if [[ -z "${no_std}" ]]; then
             rm -rf -- /tmp/build-std
             mkdir -p -- /tmp/build-std/src
             pushd -- /tmp/build-std >/dev/null
-            touch -- src/lib.rs
+            printf '' >src/lib.rs
             cat >Cargo.toml <<EOF
 [package]
 name = "build-std"
@@ -417,7 +417,7 @@ EOF
   esac
   if [[ -z "${no_cc_bin}" ]]; then
     x "${target_cc}" -o c.out hello.c
-    bin="$(pwd)"/c.out
+    bin="${PWD}"/c.out
     case "${RUST_TARGET}" in
       arm* | thumb* | mips-unknown-linux-uclibc | mipsel-unknown-linux-uclibc) ;;
       *) cp -- "${bin}" "${out_dir}" ;;
@@ -434,7 +434,7 @@ EOF
     esac
     if [[ -z "${no_cc_bin}" ]]; then
       x "${target_cxx}" -o cpp.out hello.cpp
-      bin="$(pwd)"/cpp.out
+      bin="${PWD}"/cpp.out
       case "${RUST_TARGET}" in
         arm* | thumb* | mips-unknown-linux-uclibc | mipsel-unknown-linux-uclibc) ;;
         *) cp -- "${bin}" "${out_dir}" ;;
@@ -458,7 +458,7 @@ EOF
         # TODO(riscv32-unknown-linux-musl)
         # TODO(s390x-unknown-linux-musl)
         # TODO(thumbv7neon,mips): libunwind build issue since around 2022-12-16: https://github.com/taiki-e/rust-cross-toolchain/commit/7913d98f9c73ffb83f46ab83019bdc3358503d8a
-        aarch64_be-* | hexagon-* | powerpc-* | riscv32* | s390x-* | thumbv7neon-* | mips*) ;;
+        aarch64_be-* | hexagon-* | powerpc-* | riscv32* | s390x* | thumbv7neon-* | mips*) ;;
         *)
           self_contained=''
           case "${RUST_TARGET}" in
@@ -468,7 +468,7 @@ EOF
           RUSTFLAGS="${RUSTFLAGS:-} -C target-feature=+crt-static${self_contained}" \
             run_cargo build --no-default-features
           bin="${out_dir}/rust-test-no-cpp-static${exe}"
-          cp -- "$(pwd)/target/${RUST_TARGET}/${build_mode}/rust-test${exe}" "${bin}"
+          cp -- "${PWD}/target/${RUST_TARGET}/${build_mode}/rust-test${exe}" "${bin}"
           if [[ -n "${runner}" ]]; then
             x "${runner}" "${bin}" | tee -- run.log
             if ! grep -Eq '^Hello Rust!' run.log; then
@@ -496,25 +496,25 @@ EOF
       ;;
   esac
   run_cargo build || (tail -n +1 "target/${RUST_TARGET}/${build_mode}"/build/rust-test-*/out/build/CMakeFiles/*.log && exit 1)
-  x ls -- "$(pwd)/target/${RUST_TARGET}/${build_mode}"
+  x ls -- "${PWD}/target/${RUST_TARGET}/${build_mode}"
   if [[ -z "${no_rust_c}" ]]; then
-    x ls -- "$(pwd)/target/${RUST_TARGET}/${build_mode}"/build/rust-test-*/out
+    x ls -- "${PWD}/target/${RUST_TARGET}/${build_mode}"/build/rust-test-*/out
     if [[ -z "${no_cmake}" ]]; then
-      x ls -- "$(pwd)/target/${RUST_TARGET}/${build_mode}"/build/rust-test-*/out/build/CMakeFiles/hello_cmake.dir
+      x ls -- "${PWD}/target/${RUST_TARGET}/${build_mode}"/build/rust-test-*/out/build/CMakeFiles/hello_cmake.dir
     fi
   fi
-  cp -- "$(pwd)/target/${RUST_TARGET}/${build_mode}"/rust*test"${exe}" "${out_dir}"
+  cp -- "${PWD}/target/${RUST_TARGET}/${build_mode}"/rust*test"${exe}" "${out_dir}"
   if [[ -z "${no_rust_c}" ]]; then
-    cp -- "$(pwd)/target/${RUST_TARGET}/${build_mode}"/build/rust-test-*/out/hello_c.o "${out_dir}"
+    cp -- "${PWD}/target/${RUST_TARGET}/${build_mode}"/build/rust-test-*/out/hello_c.o "${out_dir}"
     if [[ -z "${no_rust_cpp}" ]]; then
-      cp -- "$(pwd)/target/${RUST_TARGET}/${build_mode}"/build/rust-test-*/out/hello_cpp.o "${out_dir}"
+      cp -- "${PWD}/target/${RUST_TARGET}/${build_mode}"/build/rust-test-*/out/hello_cpp.o "${out_dir}"
     fi
     if [[ -z "${no_cmake}" ]]; then
-      cp -- "$(pwd)/target/${RUST_TARGET}/${build_mode}"/build/rust-test-*/out/build/CMakeFiles/hello_cmake.dir/hello_cmake.obj "${out_dir}" \
-        || cp -- "$(pwd)/target/${RUST_TARGET}/${build_mode}"/build/rust-test-*/out/build/CMakeFiles/hello_cmake.dir/hello_cmake.o "${out_dir}"
+      cp -- "${PWD}/target/${RUST_TARGET}/${build_mode}"/build/rust-test-*/out/build/CMakeFiles/hello_cmake.dir/hello_cmake.obj "${out_dir}" \
+        || cp -- "${PWD}/target/${RUST_TARGET}/${build_mode}"/build/rust-test-*/out/build/CMakeFiles/hello_cmake.dir/hello_cmake.o "${out_dir}"
     fi
   fi
-  bin="$(pwd)/target/${RUST_TARGET}/${build_mode}/rust${rust_bin_separator}test${exe}"
+  bin="${PWD}/target/${RUST_TARGET}/${build_mode}/rust${rust_bin_separator}test${exe}"
   if [[ -n "${runner}" ]] && [[ -x "${bin}" ]]; then
     x "${runner}" "${bin}" | tee -- run.log
     if ! grep -Eq '^Hello Rust!' run.log; then
@@ -625,10 +625,10 @@ else
       else
         RUSTFLAGS="${target_rustflags}" \
           run_cargo "${cargo_args[@]}" --features cpp
-        [[ -e "${out_dir}/no-std-qemu-test-${linker}-c.o" ]] || cp -- "$(pwd)/target/${RUST_TARGET}/${build_mode}"/build/no-std-qemu-test-*/out/int_c.o "${out_dir}/no-std-qemu-test-${linker}-c.o"
-        [[ -e "${out_dir}/no-std-qemu-test-${linker}-cpp.o" ]] || cp -- "$(pwd)/target/${RUST_TARGET}/${build_mode}"/build/no-std-qemu-test-*/out/int_cpp.o "${out_dir}/no-std-qemu-test-${linker}-cpp.o"
+        [[ -e "${out_dir}/no-std-qemu-test-${linker}-c.o" ]] || cp -- "${PWD}/target/${RUST_TARGET}/${build_mode}"/build/no-std-qemu-test-*/out/int_c.o "${out_dir}/no-std-qemu-test-${linker}-c.o"
+        [[ -e "${out_dir}/no-std-qemu-test-${linker}-cpp.o" ]] || cp -- "${PWD}/target/${RUST_TARGET}/${build_mode}"/build/no-std-qemu-test-*/out/int_cpp.o "${out_dir}/no-std-qemu-test-${linker}-cpp.o"
       fi
-      bin="$(pwd)/target/${RUST_TARGET}/${build_mode}"/no-std-qemu-test
+      bin="${PWD}/target/${RUST_TARGET}/${build_mode}"/no-std-qemu-test
       cp -- "${bin}" "${out_dir}/no-std-qemu-test-${linker}-${_runner}"
       if [[ "${_runner}" == "qemu-user" ]]; then
         # TODO(none,cortex-m)
@@ -684,7 +684,7 @@ case "${RUST_TARGET}" in
         file_info_pat+=('ELF 64-bit LSB')
         file_header_pat+=('Class:\s+ELF64' 'little endian')
         ;;
-      aarch64_be-* | mips64-* | mipsisa64r6-* | powerpc64-* | sparc64-* | sparcv9-* | s390x-*)
+      aarch64_be-* | mips64-* | mipsisa64r6-* | powerpc64-* | sparc64-* | sparcv9-* | s390x*)
         file_info_pat+=('ELF 64-bit MSB')
         file_header_pat+=('Class:\s+ELF64' 'big endian')
         ;;
@@ -897,7 +897,7 @@ case "${RUST_TARGET}" in
           *) bail "unrecognized target '${RUST_TARGET}'" ;;
         esac
         ;;
-      s390x-*)
+      s390x*)
         file_info_pat+=('IBM S/390')
         file_header_pat+=('Machine:\s+IBM S/390')
         ;;
@@ -961,7 +961,7 @@ case "${RUST_TARGET}" in
           powerpc64le-*) ldso='/lib64/ld64\.so\.2' ;;
           riscv32*) ldso='/lib/ld-linux-riscv32-ilp32d\.so\.1' ;;
           riscv64*) ldso='/lib/ld-linux-riscv64-lp64d\.so\.1' ;;
-          s390x-*) ldso='/lib/ld64\.so\.1' ;;
+          s390x*) ldso='/lib/ld64\.so\.1' ;;
           sparc-*) ldso='/lib/ld-linux\.so\.2' ;;
           sparc64-*) ldso='/lib64/ld-linux\.so\.2' ;;
           x86_64*x32) ldso='/libx32/ld-linux-x32\.so\.2' ;;
@@ -993,7 +993,7 @@ case "${RUST_TARGET}" in
           powerpc64le-*) ldso_arch=powerpc64le ;;
           riscv32*) ldso_arch=riscv32 ;;
           riscv64*) ldso_arch=riscv64 ;;
-          s390x-*) ldso_arch=s390x ;;
+          s390x*) ldso_arch=s390x ;;
           x86_64*) ldso_arch=x86_64 ;;
           *) bail "unrecognized target '${RUST_TARGET}'" ;;
         esac

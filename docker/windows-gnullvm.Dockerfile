@@ -22,7 +22,7 @@ dpkg_arch=$(dpkg --print-architecture)
 case "${dpkg_arch##*-}" in
     amd64) arch=x86_64 ;;
     arm64) arch=aarch64 ;;
-    *) printf >&2 '%s\n' "unsupported architecture '${dpkg_arch}'" && exit 1 ;;
+    *) printf >&2 'unsupported architecture %s\n' "'${dpkg_arch}'" && exit 1 ;;
 esac
 curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://github.com/mstorsjo/llvm-mingw/releases/download/${TOOLCHAIN_VERSION}/llvm-mingw-${TOOLCHAIN_VERSION}-ucrt-ubuntu-20.04-${arch}.tar.xz" \
     | tar xJf - --strip-components 1 -C /toolchain
@@ -67,7 +67,7 @@ case "${dpkg_arch##*-}" in
         # TODO: do not skip if actual host is arm64
         exit 0
         ;;
-    *) printf >&2 '%s\n' "unsupported architecture '${dpkg_arch}'" && exit 1 ;;
+    *) printf >&2 'unsupported architecture %s\n' "'${dpkg_arch}'" && exit 1 ;;
 esac
 # Install the latest wine: https://wiki.winehq.org/Ubuntu
 codename=$(grep -E '^VERSION_CODENAME=' /etc/os-release | cut -d= -f2)
@@ -107,7 +107,7 @@ ARG DEBIAN_FRONTEND=noninteractive
 ARG RUST_TARGET
 COPY --from=builder /"${RUST_TARGET}"/. /usr/local/
 RUN /test/test.sh clang
-RUN touch -- /DONE
+RUN printf '' >/DONE
 
 FROM test-base AS test
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]

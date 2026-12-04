@@ -55,7 +55,7 @@ case "${dpkg_arch##*-}" in
         # TODO: do not skip if actual host is arm64
         exit 0
         ;;
-    *) printf >&2 '%s\n' "unsupported architecture '${dpkg_arch}'" && exit 1 ;;
+    *) printf >&2 'unsupported architecture %s\n' "'${dpkg_arch}'" && exit 1 ;;
 esac
 # Install the latest wine: https://wiki.winehq.org/Ubuntu
 codename=$(grep -E '^VERSION_CODENAME=' /etc/os-release | cut -d= -f2)
@@ -86,7 +86,7 @@ COPY --from=builder /"${RUST_TARGET}"/. /usr/local/
 RUN /test/test.sh gcc
 # TODO cannot find -lgcc: No such file or directory
 # RUN /test/test.sh clang
-RUN touch -- /DONE
+RUN printf '' >/DONE
 
 FROM test-base AS test
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]

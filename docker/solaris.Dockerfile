@@ -43,7 +43,7 @@ COPY --from=builder /"${RUST_TARGET}"/. /usr/local/
 RUN /test/test.sh gcc
 # TODO: unrecognized option '-C' from ld
 # RUN /test/test.sh clang
-RUN touch -- /DONE
+RUN printf '' >/DONE
 
 FROM test-base AS test
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]

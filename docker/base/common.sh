@@ -54,14 +54,14 @@ for bin_dir in "${TOOLCHAIN_DIR}/bin" "${TOOLCHAIN_DIR}/${RUST_TARGET}/bin"; do
         case "${RUST_TARGET}" in
           hexagon-unknown-linux-musl) ;;
           *-linux-musl* | *-solaris* | *-illumos*)
-            printf '%s' "${file_info}"
+            printf '%s\n' "${file_info}"
             bail "binaries must be statically linked: ${path}"
             ;;
           *-freebsd* | *-openbsd*)
             case "${path}" in
               *clang | *clang++) ;; # symlink to host Clang
               *)
-                printf '%s' "${file_info}"
+                printf '%s\n' "${file_info}"
                 bail "binaries must be statically linked: ${path}"
                 ;;
             esac

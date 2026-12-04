@@ -28,7 +28,7 @@ case "${RUST_TARGET}" in
     arm*) arch=armv5-eabi ;;
     mips-*) arch=mips32 ;;
     mipsel-*) arch=mips32el ;;
-    *) printf >&2 '%s\n' "unrecognized target '${RUST_TARGET}'" && exit 1 ;;
+    *) printf >&2 'unrecognized target %s\n' "'${RUST_TARGET}'" && exit 1 ;;
 esac
 curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://toolchains.bootlin.com/downloads/releases/toolchains/${arch}/tarballs/${arch}--uclibc--bleeding-edge-${TOOLCHAIN_VERSION}.tar.bz2" \
     | tar xjf - --strip-components 1 -C /toolchain
@@ -50,7 +50,7 @@ case "${RUST_TARGET}" in
     arm*) cc_target=arm-buildroot-linux-uclibcgnueabi ;;
     mips-*) cc_target=mips-buildroot-linux-uclibc ;;
     mipsel-*) cc_target=mipsel-buildroot-linux-uclibc ;;
-    *) printf >&2 '%s\n' "unrecognized target '${RUST_TARGET}'" && exit 1 ;;
+    *) printf >&2 'unrecognized target %s\n' "'${RUST_TARGET}'" && exit 1 ;;
 esac
 printf '%s\n' "${cc_target}" >/CC_TARGET
 EOF
@@ -95,7 +95,7 @@ ARG RUST_TARGET
 COPY --from=builder /"${RUST_TARGET}"/. /usr/local/
 RUN /test/test.sh gcc
 RUN /test/test.sh clang
-RUN touch -- /DONE
+RUN printf '' >/DONE
 
 FROM test-base AS test
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]

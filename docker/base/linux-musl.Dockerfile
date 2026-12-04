@@ -145,9 +145,9 @@ case "${RUST_TARGET}" in
     powerpc64le-*) ldso_arch=powerpc64le ;;
     riscv32*) ldso_arch=riscv32 ;;
     riscv64*) ldso_arch=riscv64 ;;
-    s390x-*) ldso_arch=s390x ;;
+    s390x*) ldso_arch=s390x ;;
     x86_64*) ldso_arch=x86_64 ;;
-    *) printf >&2 '%s\n' "unrecognized target '${RUST_TARGET}'" && exit 1 ;;
+    *) printf >&2 'unrecognized target %s\n' "'${RUST_TARGET}'" && exit 1 ;;
 esac
 cd -- "${SYSROOT_DIR}/lib"
 # shellcheck disable=SC2010

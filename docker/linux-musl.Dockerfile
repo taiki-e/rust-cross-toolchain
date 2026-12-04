@@ -67,7 +67,7 @@ case "${RUST_TARGET}" in
             CXXFLAGS="-I\"\${toolchain_dir}\"/${RUST_TARGET}/include/c++/${gcc_version} -I\"\${toolchain_dir}\"/${RUST_TARGET}/include/c++/${gcc_version}/${RUST_TARGET}" \
             /tmp/clang-cross.sh
         ;;
-    aarch64-* | mips64-* | mips64el-* | powerpc64-* | powerpc64le-* | s390x-* | x86_64*)
+    aarch64-* | mips64-* | mips64el-* | powerpc64-* | powerpc64le-* | s390x* | x86_64*)
         /tmp/clang-cross.sh
         ;;
     *)
@@ -102,7 +102,7 @@ case "${RUST_TARGET}" in
 esac
 EOF
 RUN /test/test.sh clang
-RUN touch -- /DONE
+RUN printf '' >/DONE
 
 FROM test-base AS test
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]

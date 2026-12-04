@@ -129,7 +129,7 @@ case "${RUST_TARGET}" in
     *) /test/test.sh clang ;;
 esac
 EOF
-RUN touch -- /DONE
+RUN printf '' >/DONE
 
 FROM test-base AS test
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]

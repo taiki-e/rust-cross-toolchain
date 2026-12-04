@@ -86,7 +86,7 @@ set +C
     --prefix="${TOOLCHAIN_DIR}" \
     --target="$(</CC_TARGET)" \
     --with-sysroot="${SYSROOT_DIR}" \
-    --with-debug-prefix-map="$(pwd)"= \
+    --with-debug-prefix-map="${PWD}"= \
     --with-gnu-as \
     --with-gnu-ld \
     --disable-bootstrap \

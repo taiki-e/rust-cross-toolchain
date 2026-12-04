@@ -17,7 +17,7 @@ dpkg_arch=$(dpkg --print-architecture)
 case "${dpkg_arch##*-}" in
     amd64) host_arch=x86_64 ;;
     arm64) host_arch=aarch64 ;;
-    *) printf >&2 '%s\n' "unsupported architecture '${dpkg_arch}'" && exit 1 ;;
+    *) printf >&2 'unsupported architecture %s\n' "'${dpkg_arch}'" && exit 1 ;;
 esac
 curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://developer.arm.com/-/media/Files/downloads/gnu-a/${ARM_GCC_VERSION}/binrel/gcc-arm-${ARM_GCC_VERSION}-${host_arch}-${cc_target}.tar.xz" \
     | tar xJf - --strip-components 1 -C /toolchain
@@ -37,7 +37,7 @@ dpkg_arch=$(dpkg --print-architecture)
 case "${dpkg_arch##*-}" in
     amd64) host_arch=x86_64 ;;
     arm64) host_arch=aarch64 ;;
-    *) printf >&2 '%s\n' "unsupported architecture '${dpkg_arch}'" && exit 1 ;;
+    *) printf >&2 'unsupported architecture %s\n' "'${dpkg_arch}'" && exit 1 ;;
 esac
 curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://developer.arm.com/-/media/Files/downloads/gnu-rm/${ARM_GCC_VERSION}/gcc-${cc_target}-${ARM_GCC_VERSION}-${host_arch}-linux.tar.bz2" \
     | tar xjf - --strip-components 1 -C /toolchain

@@ -44,7 +44,7 @@ ENV PATH="${EMSDK}:${EMSDK}/upstream/emscripten:${EMSDK}/node/${NODE_VERSION}_64
 # Note: `/"${RUST_TARGET}"/. /usr/local/` doesn't work
 COPY --from=builder /"${RUST_TARGET}" /usr/local/"${RUST_TARGET}"
 RUN /test/test.sh emcc
-RUN touch -- /DONE
+RUN printf '' >/DONE
 
 FROM test-base AS test
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]

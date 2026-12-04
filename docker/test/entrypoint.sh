@@ -68,7 +68,7 @@ mkdir -p -- "${toolchain_dir}/bin" "${dev_tools_dir}"
 # that depend on the toolchain position, at runtime.
 env_path="${dev_tools_dir}/${cc}-env"
 entrypoint_path="${dev_tools_dir}/${cc}-entrypoint.sh"
-touch -- "${env_path}"
+printf '' >"${env_path}"
 cat >"${entrypoint_path}" <<EOF
 #!/bin/sh
 set -eu
@@ -392,7 +392,7 @@ case "${RUST_TARGET}" in
         ;;
       riscv32*) qemu_arch=riscv32 ;;
       riscv64*) qemu_arch=riscv64 ;;
-      s390x-*) qemu_arch=s390x ;;
+      s390x*) qemu_arch=s390x ;;
       sparc-*) qemu_arch=sparc32plus ;;
       sparc64-* | sparcv9-*) qemu_arch=sparc64 ;;
       x86_64*)

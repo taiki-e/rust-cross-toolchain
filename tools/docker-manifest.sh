@@ -43,7 +43,7 @@ USAGE:
 EOF
   exit 1
 fi
-# shellcheck disable=SC1091
+# shellcheck source-path=SCRIPTDIR/..
 . tools/target-list-shared.sh
 dry_run=''
 if [[ $# -gt 0 ]]; then

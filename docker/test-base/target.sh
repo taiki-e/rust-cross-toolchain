@@ -31,7 +31,7 @@ export PATH="${HOME}/.cargo/bin:${PATH}"
 if rustup target list | cut -d' ' -f1 | grep -Eq "^${RUST_TARGET}$"; then
   retry rustup target add "${RUST_TARGET}"
 else
-  touch -- /BUILD_STD
+  printf '' >/BUILD_STD
 fi
 
 # https://github.com/rust-lang/rust/blob/HEAD/library/Cargo.lock
@@ -57,7 +57,7 @@ for patch in /test-base/patches/*.diff; do
     rm -rf -- /tmp/fetch
     mkdir -p -- /tmp/fetch/src
     pushd -- /tmp/fetch >/dev/null
-    touch -- src/lib.rs
+    printf '' >src/lib.rs
     cat >Cargo.toml <<EOF
 [package]
 name = "fetch-deps"

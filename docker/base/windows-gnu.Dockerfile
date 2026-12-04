@@ -36,7 +36,7 @@ RUN --mount=type=bind,source=./windows-gnu-gcc-mingw-i686.diff,target=/tmp/windo
 case "${RUST_TARGET}" in
     x86_64*) exit 0 ;;
     i686-*) ;;
-    *) printf >&2 '%s\n' "unrecognized target '${RUST_TARGET}'" && exit 1 ;;
+    *) printf >&2 'unrecognized target %s\n' "'${RUST_TARGET}'" && exit 1 ;;
 esac
 mkdir -p -- /tmp/gcc-mingw-src
 cd -- /tmp/gcc-mingw-src
