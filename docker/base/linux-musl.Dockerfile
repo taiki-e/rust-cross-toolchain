@@ -103,8 +103,8 @@ case "${RUST_TARGET}" in
     arm-*hf) common_config="--with-arch=armv6 --with-fpu=vfp --with-float=hard --with-mode=arm" ;;
     arm-*) common_config="--with-arch=armv6 --with-float=soft --with-mode=arm" ;;
     armv5te-*) common_config="--with-arch=armv5te --with-float=soft --with-mode=arm" ;;
-    armv7-*hf) common_config="--with-arch=armv7-a --with-fpu=vfpv3-d16 --with-float=hard --with-mode=thumb" ;;
-    armv7-*) common_config="--with-arch=armv7-a --with-float=softfp --with-mode=thumb" ;;
+    armv7-*hf) common_config="--with-arch=armv7-a --with-fpu=vfpv3-d16 --with-float=hard --with-mode=arm" ;;
+    armv7-*) common_config="--with-arch=armv7-a --with-float=softfp --with-mode=arm" ;;
     mips-*) common_config="--with-arch=mips32r2" ;;
     mips64-*) common_config="--with-arch=mips64r2" ;;
     mips64el-*) common_config="--with-arch=mips64r2" ;;
