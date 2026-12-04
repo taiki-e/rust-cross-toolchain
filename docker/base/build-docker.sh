@@ -14,6 +14,16 @@ x() {
     "$@"
   )
 }
+retry() {
+  for i in {1..10}; do
+    if "$@"; then
+      return 0
+    else
+      sleep "${i}"
+    fi
+  done
+  "$@"
+}
 bail() {
   printf >&2 'error: %s\n' "$*"
   exit 1
@@ -60,7 +70,7 @@ __build() {
 
   if [[ -n "${PUSH_TO_GHCR:-}" ]]; then
     x docker buildx build --provenance=false --push "$@" || (printf 'info: build log saved at %s\n' "${log_dir}/build-docker-${time}.log" && exit 1)
-    x docker pull "${tag}"
+    x retry docker pull "${tag}"
     x docker history "${tag}"
   else
     x docker buildx build --provenance=false --load "$@" || (printf 'info: build log saved at %s\n' "${log_dir}/build-docker-${time}.log" && exit 1)
