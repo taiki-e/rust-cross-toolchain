@@ -28,7 +28,7 @@ export CARGO_NET_RETRY=10
 export RUSTUP_MAX_RETRIES=10
 export PATH="${HOME}/.cargo/bin:${PATH}"
 
-if rustup target list | cut -d' ' -f1 | grep -Eq "^${RUST_TARGET}$"; then
+if rustup target list | cut -d' ' -f1 | grep -Fxq -- "${RUST_TARGET}"; then
   retry rustup target add "${RUST_TARGET}"
 else
   printf '' >/BUILD_STD

@@ -292,7 +292,7 @@ build_std=()
 if [[ -f /BUILD_STD ]]; then
   if [[ -n "${no_std}" ]]; then
     build_std=(-Z build-std="core,alloc")
-  elif rustc --print cfg --target "${RUST_TARGET}" | grep -Eq '^panic="abort"'; then
+  elif rustc --print cfg --target "${RUST_TARGET}" | grep -Fxq 'panic="abort"'; then
     build_std=(-Z build-std="std,panic_abort")
   else
     build_std=(-Z build-std)
