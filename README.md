@@ -174,13 +174,13 @@ See also [setup-cross-toolchain-action](https://github.com/taiki-e/setup-cross-t
 
 | target | version | host |
 | ------ | ------- | ---- |
-| `aarch64-unknown-freebsd` (tier3) | 13.5 (default), 14.3 | Linux (any arch, any libc) |
-| `i686-unknown-freebsd` | 13.5 (default), 14.3 | Linux (any arch, any libc) |
-| `powerpc-unknown-freebsd` (tier3) | 13.5 (default), 14.3 | Linux (any arch, any libc) |
-| `powerpc64-unknown-freebsd` (tier3) | 13.5 (default), 14.3 | Linux (any arch, any libc) |
-| `powerpc64le-unknown-freebsd` (tier3) | 13.5 (default), 14.3 | Linux (any arch, any libc) |
-| `riscv64gc-unknown-freebsd` (tier3) | 13.5 (default), 14.3 | x86_64/aarch64 Linux (any libc) |
-| `x86_64-unknown-freebsd` | 13.5 (default), 14.3 | Linux (any arch, any libc) |
+| `aarch64-unknown-freebsd` | 14.5 (default), 15.1 | Linux (any arch, any libc) |
+| `i686-unknown-freebsd` | 14.5 (default), 15.1 | Linux (any arch, any libc) |
+| `powerpc-unknown-freebsd` (tier3) | 14.5 (default), 15.1 | Linux (any arch, any libc) |
+| `powerpc64-unknown-freebsd` (tier3) | 14.5 (default), 15.1 | Linux (any arch, any libc) |
+| `powerpc64le-unknown-freebsd` (tier3) | 14.5 (default), 15.1 | Linux (any arch, any libc) |
+| `riscv64gc-unknown-freebsd` (tier3) | 14.5 (default), 15.1 | Linux (any arch, any libc) |
+| `x86_64-unknown-freebsd` | 14.5 (default), 15.1 | Linux (any arch, any libc) |
 
 ### NetBSD
 

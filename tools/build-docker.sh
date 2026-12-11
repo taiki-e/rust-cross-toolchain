@@ -252,12 +252,13 @@ for target in "${targets[@]}"; do
         # Supported releases: https://www.freebsd.org/security/#sup
         # FreeBSD 11 was EoL on 2021-09-30.
         # FreeBSD 12 was EoL on 2023-12-31.
+        # FreeBSD 13 was EoL on 2026-04-30.
         # https://www.freebsd.org/security/unsupported
         # https://endoflife.date/freebsd
         # NB: When updating this, the reminder to update tools/docker-manifest.sh and README.md.
-        freebsd_versions=("13.5" "14.3")
+        freebsd_versions=("14.5" "15.1")
       fi
-      default_freebsd_version=13
+      default_freebsd_version=14
       for freebsd_version in "${freebsd_versions[@]}"; do
         build "freebsd" "${target}" "${freebsd_version%%.*}" "${default_freebsd_version}" \
           --build-arg "FREEBSD_VERSION=${freebsd_version}"

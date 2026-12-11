@@ -167,9 +167,9 @@ for target in "${targets[@]}"; do
         freebsd_versions=("${FREEBSD_VERSION}")
       else
         # NB: When updating this, the reminder to update tools/build-docker.sh.
-        freebsd_versions=("13.5" "14.3")
+        freebsd_versions=("14.5" "15.1")
       fi
-      default_freebsd_version=13
+      default_freebsd_version=14
       for freebsd_version in "${freebsd_versions[@]}"; do
         docker_manifest "${target}" "${freebsd_version%%.*}" "${default_freebsd_version}"
       done
