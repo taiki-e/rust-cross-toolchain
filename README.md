@@ -164,9 +164,10 @@ See also [setup-cross-toolchain-action](https://github.com/taiki-e/setup-cross-t
 
 | libc | GCC | Clang | C++ | test | host |
 | ---- | --- | ----- | --- | ---- | ---- |
-| freebsd [1] | N/A | host | ✓ (libc++) | | [1] |
+| freebsd [1] | N/A | host [2] | ✓ (libc++) | | [1] |
 
 [1] See target list below for details<br>
+[2] FreeBSD 14.5 libc++ requires Clang 19+.
 
 ([Dockerfile](docker/freebsd.Dockerfile))
 
@@ -174,13 +175,13 @@ See also [setup-cross-toolchain-action](https://github.com/taiki-e/setup-cross-t
 
 | target | version | host |
 | ------ | ------- | ---- |
-| `aarch64-unknown-freebsd` (tier3) | 13.5 (default), 14.3 | Linux (any arch, any libc) |
-| `i686-unknown-freebsd` | 13.5 (default), 14.3 | Linux (any arch, any libc) |
-| `powerpc-unknown-freebsd` (tier3) | 13.5 (default), 14.3 | Linux (any arch, any libc) |
-| `powerpc64-unknown-freebsd` (tier3) | 13.5 (default), 14.3 | Linux (any arch, any libc) |
-| `powerpc64le-unknown-freebsd` (tier3) | 13.5 (default), 14.3 | Linux (any arch, any libc) |
-| `riscv64gc-unknown-freebsd` (tier3) | 13.5 (default), 14.3 | x86_64/aarch64 Linux (any libc) |
-| `x86_64-unknown-freebsd` | 13.5 (default), 14.3 | Linux (any arch, any libc) |
+| `aarch64-unknown-freebsd` | 14.5 (default), 15.1 | Linux (any arch, any libc) |
+| `i686-unknown-freebsd` | 14.5 | Linux (any arch, any libc) |
+| `powerpc-unknown-freebsd` (tier3) | 14.5 | Linux (any arch, any libc) |
+| `powerpc64-unknown-freebsd` (tier3) | 14.5 (default), 15.1 | Linux (any arch, any libc) |
+| `powerpc64le-unknown-freebsd` (tier3) | 14.5 (default), 15.1 | Linux (any arch, any libc) |
+| `riscv64gc-unknown-freebsd` (tier3) | 14.5 (default), 15.1 | Linux (any arch, any libc) |
+| `x86_64-unknown-freebsd` | 14.5 (default), 15.1 | Linux (any arch, any libc) |
 
 ### NetBSD
 

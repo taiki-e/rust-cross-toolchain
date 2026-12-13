@@ -167,9 +167,13 @@ for target in "${targets[@]}"; do
         freebsd_versions=("${FREEBSD_VERSION}")
       else
         # NB: When updating this, the reminder to update tools/build-docker.sh.
-        freebsd_versions=("13.5" "14.3")
+        freebsd_versions=("14.5")
+        case "${target}" in
+          i?86-* | powerpc-*) ;; # FreeBSD 15 dropped 32-bit targets other than armv7.
+          *) freebsd_versions+=("15.1") ;;
+        esac
       fi
-      default_freebsd_version=13
+      default_freebsd_version=14
       for freebsd_version in "${freebsd_versions[@]}"; do
         docker_manifest "${target}" "${freebsd_version%%.*}" "${default_freebsd_version}"
       done
