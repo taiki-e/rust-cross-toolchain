@@ -19,6 +19,7 @@ dilos
 earmv
 EHABI
 elfv
+endswith
 evbarm
 evbmips
 evbppc
@@ -104,9 +105,11 @@ octeon
 opencontainers
 opensbi
 PCREL
+pkgid
 powerpcspe
 raspi
 rcrt
+rmeta
 rtti
 Scrt
 secureplt
@@ -115,6 +118,7 @@ sharesrc
 sjlj
 softfp
 solarish
+startswith
 stdarch
 stdlib
 strnlen
