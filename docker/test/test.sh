@@ -1111,13 +1111,11 @@ case "${RUST_TARGET}" in
 esac
 for bin in "${out_dir}"/*; do
   if [[ "${bin}" == *"-static${exe}" ]]; then
-    case "${RUST_TARGET}" in
-      x86_64-unknown-linux-musl) ;;
-      *) assert_file_info "statically linked" "${bin}" ;;
-    esac
-    assert_not_file_info "interpreter" "${bin}"
-    if grep -Fq NEEDED < <(readelf -d "${bin}" || true); then
-      bail
+    # Older versions of file(1) report static PIEs as dynamically linked.
+    assert_file_header 'Type:\s+(EXEC|DYN)' "${bin}"
+    headers=$(readelf --program-headers --dynamic "${bin}")
+    if grep -Eq '^\s*INTERP\s|\(NEEDED\)' <<<"${headers}"; then
+      bail "expected a statically linked executable: ${bin}"
     fi
   fi
   for pat in "${file_info_pat[@]}"; do
