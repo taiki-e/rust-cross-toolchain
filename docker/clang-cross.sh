@@ -21,6 +21,8 @@ case "${RUST_TARGET}" in
   # --target without an OS version.
   # https://github.com/rust-lang/rust/blob/1.84.0/src/ci/docker/scripts/freebsd-toolchain.sh#L70-L75
   *-freebsd* | *-openbsd*) common_flags_last+=" --target=${cc_target}" ;;
+  # Override cc-rs 1.0.83's --target=riscv64a23-unknown-linux-gnu, which Clang doesn't recognize.
+  riscv64a23-*) common_flags_last+=" --target=${cc_target}" ;;
   *) common_flags+=" --target=${cc_target}" ;;
 esac
 

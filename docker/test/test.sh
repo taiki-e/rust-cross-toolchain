@@ -896,7 +896,7 @@ case "${RUST_TARGET}" in
         case "${RUST_TARGET}" in
           riscv*i-* | riscv*im-*) file_header_pat+=('Flags:\s+0x0') ;;
           riscv*imac-* | riscv*imc-*) file_header_pat+=('Flags:\s+0x1, RVC, soft-float ABI') ;;
-          riscv*gc-* | riscv64*-android) file_header_pat+=('Flags:\s+0x5, RVC, double-float ABI') ;;
+          riscv*gc-* | riscv64a23-* | riscv64*-android) file_header_pat+=('Flags:\s+0x5, RVC, double-float ABI') ;;
           *) bail "unrecognized target '${RUST_TARGET}'" ;;
         esac
         ;;

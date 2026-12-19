@@ -161,7 +161,7 @@ case "${RUST_TARGET}" in
   powerpc-*) lib_arch=powerpc ;;
   powerpc64-*) lib_arch=ppc64 ;;
   powerpc64le-*) lib_arch=ppc64el ;;
-  riscv??gc-*) lib_arch="${RUST_TARGET%gc-unknown*}" ;;
+  riscv*) lib_arch="${cc_target%%-*}" ;;
   sparc-*) lib_arch=sparc64 ;;
   x86_64*x32) lib_arch=x32 ;;
   x86_64*) lib_arch=amd64 ;;
