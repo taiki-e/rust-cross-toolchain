@@ -602,7 +602,7 @@ else
             # TODO: As of QEMU 8.2, qemu-system-arm doesn't support Cortex-R machine.
             # TODO: mps3-an536 added in QEMU 9.0 is Cortex-R52 board (Armv8-R AArch32)
             armv7r* | armebv7r*) continue ;;
-            thumbv6m* | thumbv7m* | thumbv7em* | thumbv8m* | aarch64* | arm64* | riscv*)
+            armv5te* | thumbv5te* | thumbv6m* | thumbv7m* | thumbv7em* | thumbv8m* | aarch64* | arm64* | riscv*)
               _linker=link.x
               target_rustflags+=" -C link-arg=-T${_linker}"
               ;;
