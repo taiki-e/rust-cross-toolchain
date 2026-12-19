@@ -298,6 +298,9 @@ if [[ -f /BUILD_STD ]]; then
     build_std=(-Z build-std)
   fi
   case "${RUST_TARGET}" in
+    # LLVM enables D32 and NEON for this target's armv7 triple despite +vfp3d16.
+    # https://github.com/rust-lang/rust/pull/160911
+    armv7-unknown-linux-uclibceabihf) export RUSTFLAGS="${RUSTFLAGS} -C target-feature=-d32" ;;
     hexagon-unknown-linux-musl)
       export RUSTFLAGS="${RUSTFLAGS:-} -C link-args=-lclang_rt.builtins-hexagon"
       build_std+=(-Z build-std-features="panic-unwind,llvm-libunwind")
