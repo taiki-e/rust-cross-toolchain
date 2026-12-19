@@ -57,14 +57,14 @@ case "${RUST_TARGET}" in
     ;;
   armeb-unknown-linux-gnueabi | armeb-unknown-linux-gnueabihf)
     # Toolchains for armeb-linux-gnueabi{,hf} is not available in APT.
-    # https://releases.linaro.org/components/toolchain/binaries
+    # https://developer.arm.com/Downloads/-/Legacy%20Linaro%20GNU%20Toolchains
     cc_target="${RUST_TARGET/-unknown/}"
     toolchain_date=2019.12
     gcc_version=7.5.0
     printf '%s\n' "${cc_target}" >/CC_TARGET
     printf '%s\n' "${cc_target}" >/APT_TARGET
     printf '%s\n' "${gcc_version}" >/GCC_VERSION
-    curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://releases.linaro.org/components/toolchain/binaries/${gcc_version%.*}-${toolchain_date}/${cc_target}/gcc-linaro-${gcc_version}-${toolchain_date}-x86_64_${cc_target}.tar.xz" \
+    curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://developer.arm.com/-/cdn-downloads/permalink/legacy-linaro-gnu-toolchains/${gcc_version%.*}-${toolchain_date}/gcc-linaro-${gcc_version}-${toolchain_date}-x86_64_${cc_target}.tar.xz" \
       | tar xJf - --strip-components 1 -C "${TOOLCHAIN_DIR}"
     exit 0
     ;;
