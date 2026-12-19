@@ -88,7 +88,7 @@ case "${RUST_TARGET}" in
 esac
 EOF
 
-FROM ghcr.io/taiki-e/build-base:ubuntu-"${UBUNTU_VERSION}" AS test-base
+FROM ghcr.io/taiki-e/build-base:ubuntu-26.04 AS test-base
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
 ARG DEBIAN_FRONTEND=noninteractive
 RUN --mount=type=bind,source=./test-base.sh,target=/tmp/test-base.sh \

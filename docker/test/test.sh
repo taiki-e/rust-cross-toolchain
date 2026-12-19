@@ -827,7 +827,7 @@ case "${RUST_TARGET}" in
         file_header_pat+=('Machine:\s+QUALCOMM DSP6 Processor')
         ;;
       i?86-*)
-        file_info_pat+=('Intel 80386')
+        file_info_pat+=('Intel (80386|i386)')
         file_header_pat+=('Machine:\s+Intel 80386')
         ;;
       loongarch64-*)
