@@ -40,6 +40,7 @@ known_target_group=(
   windows_gnu
   # WASM
   wasi
+  web
   emscripten
   wasm_unknown
   # Other

@@ -197,6 +197,7 @@ See [platform-support-status.md](platform-support-status.md) for Tier 1 & Tier 2
 - [ ] thumbv8m.main-nuttx-eabihf
 - [ ] wasm32-none-component
 - [ ] wasm32-wali-linux-musl
+- [ ] wasm32-webp2
 - [ ] wasm64-unknown-emscripten
 - [ ] wasm64-unknown-unknown
 - [ ] x86_64-apple-tvos

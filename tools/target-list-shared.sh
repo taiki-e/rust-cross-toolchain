@@ -244,6 +244,9 @@ wasi_targets=(
   wasm32-wasip2
   # wasm32-wasip3 # TODO
 )
+web_targets=(
+  # wasm32-webp2 # tier3, TODO
+)
 # Emscripten
 emscripten_targets=(
   wasm32-unknown-emscripten
@@ -542,6 +545,7 @@ targets=(
   ${windows_msvc_targets[@]+"${windows_msvc_targets[@]}"}
   ${windows_gnu_targets[@]+"${windows_gnu_targets[@]}"}
   ${wasi_targets[@]+"${wasi_targets[@]}"}
+  ${web_targets[@]+"${web_targets[@]}"}
   ${emscripten_targets[@]+"${emscripten_targets[@]}"}
   ${wasm_unknown_targets[@]+"${wasm_unknown_targets[@]}"}
   ${aix_targets[@]+"${aix_targets[@]}"}
