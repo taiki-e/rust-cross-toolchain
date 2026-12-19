@@ -8,9 +8,11 @@ ARG UBUNTU_VERSION=20.04
 
 # https://github.com/WebAssembly/wasi-sdk/releases
 # NB: When updating this, the reminder to update wasi-sdk version in README.md.
-ARG WASI_SDK_VERSION=27.0
+ARG WASI_SDK_VERSION=34.0
 # https://github.com/bytecodealliance/wasmtime/releases
-ARG WASMTIME_VERSION=36.0.2
+ARG WASMTIME_VERSION=51.0.2
+# Use maintained pre-47 version on wasi-threads: https://github.com/bytecodealliance/wasmtime/pull/13558
+ARG WASI_THREADS_WASMTIME_VERSION=36.0.24
 
 FROM ghcr.io/taiki-e/downloader AS wasi-sdk
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
@@ -54,7 +56,12 @@ ARG DEBIAN_FRONTEND=noninteractive
 RUN --mount=type=bind,source=./test-base.sh,target=/tmp/test-base.sh \
     /tmp/test-base.sh
 ARG WASMTIME_VERSION
+ARG WASI_THREADS_WASMTIME_VERSION
+ARG RUST_TARGET
 RUN <<EOF
+if [[ "${RUST_TARGET}" == 'wasm32-wasip1-threads' ]]; then
+    WASMTIME_VERSION="${WASI_THREADS_WASMTIME_VERSION}"
+fi
 dpkg_arch=$(dpkg --print-architecture)
 case "${dpkg_arch##*-}" in
     amd64) wasmtime_arch=x86_64 ;;
@@ -64,7 +71,6 @@ esac
 curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://github.com/bytecodealliance/wasmtime/releases/download/v${WASMTIME_VERSION}/wasmtime-v${WASMTIME_VERSION}-${wasmtime_arch}-linux.tar.xz" \
     | tar xJf - --strip-components 1 -C /usr/local/bin "wasmtime-v${WASMTIME_VERSION}-${wasmtime_arch}-linux/wasmtime"
 EOF
-ARG RUST_TARGET
 RUN --mount=type=bind,source=./test-base,target=/test-base \
     /test-base/target.sh
 COPY /test /test
