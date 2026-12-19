@@ -1,26 +1,36 @@
 # syntax=docker/dockerfile:1
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 
-ARG RUST_TARGET
 # NB: When updating this, the reminder to update GCC/Mingw version in README.md.
-ARG UBUNTU_VERSION=22.04
-ARG TOOLCHAIN_TAG=dev
-ARG HOST_ARCH=amd64
-
-FROM ghcr.io/taiki-e/rust-cross-toolchain:"${RUST_TARGET}-base${TOOLCHAIN_TAG:+"-${TOOLCHAIN_TAG}"}-${HOST_ARCH}" AS toolchain
+ARG UBUNTU_VERSION=24.04
 
 FROM ghcr.io/taiki-e/build-base:ubuntu-"${UBUNTU_VERSION}" AS builder
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
 ARG DEBIAN_FRONTEND=noninteractive
 ARG RUST_TARGET
 ARG TOOLCHAIN_DIR="/${RUST_TARGET}"
-ARG SYSROOT_DIR="${TOOLCHAIN_DIR}/${RUST_TARGET}"
-COPY --from=toolchain "${TOOLCHAIN_DIR}" "${TOOLCHAIN_DIR}"
-
+# Ubuntu 24.04's i686 GCC already uses DWARF2 exceptions.
 RUN <<EOF
-cc_target="${RUST_TARGET%%-*}-w64-mingw32"
-printf '%s\n' "${cc_target}" >/CC_TARGET
+arch="${RUST_TARGET%%-*}"
+mkdir -p -- "${TOOLCHAIN_DIR}" "${TOOLCHAIN_DIR}-deb"
+cd -- "${TOOLCHAIN_DIR}-deb"
+apt-get -o Acquire::Retries=10 -qq update
+# shellcheck disable=SC2046
+apt-get -o Acquire::Retries=10 -o Dpkg::Use-Pty=0 download $(apt-cache depends --recurse --no-recommends --no-suggests --no-conflicts --no-breaks --no-replaces --no-enhances \
+    "g++-mingw-w64-${arch/_/-}" \
+    "gfortran-mingw-w64-${arch/_/-}" \
+    | grep -E '^\w' \
+    | grep -F mingw)
+for deb in *.deb; do
+    dpkg -x "${deb}" /tmp/toolchain
+done
+mv -- /tmp/toolchain/usr/* "${TOOLCHAIN_DIR}"
+printf '%s\n' "${arch}-w64-mingw32" >/CC_TARGET
 EOF
+
+RUN --mount=type=bind,source=./base/common.sh,target=/tmp/common.sh \
+    /tmp/common.sh
+
 RUN <<EOF
 set +x
 cd -- "${TOOLCHAIN_DIR}/bin"
@@ -106,5 +116,5 @@ SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
 ARG DEBIAN_FRONTEND=noninteractive
 ARG RUST_TARGET
 COPY --from=test /"${RUST_TARGET}" /"${RUST_TARGET}"
-COPY --from=toolchain /"${RUST_TARGET}-deb" /"${RUST_TARGET}-deb"
+COPY --from=builder /"${RUST_TARGET}-deb" /"${RUST_TARGET}-deb"
 ENV PATH="/${RUST_TARGET}/bin:$PATH"

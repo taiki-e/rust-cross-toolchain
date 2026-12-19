@@ -141,7 +141,6 @@ case "${target}" in
     ;;
   *-solaris*) build "solaris" "${target}" ;;
   *-illumos*) build "illumos" "${target}" ;;
-  *-windows-gnu*) build "windows-gnu" "${target}" ;;
   various)
     targets=(
       aarch64-none-elf

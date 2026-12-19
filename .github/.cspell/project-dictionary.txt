@@ -4,7 +4,6 @@ armeabi
 BAREMETAL
 bsdtar
 BUILDKIT
-buildpackage
 buildroot
 buildx
 cmodel
@@ -43,7 +42,6 @@ libada
 libbacktrace
 libcilkrts
 libexec
-libgcc
 libgmp
 libgomp
 libhello

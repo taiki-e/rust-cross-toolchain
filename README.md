@@ -319,11 +319,11 @@ clang version and wasi-libc hash can be found here: https://github.com/WebAssemb
 
 | libc | GCC | Clang | C++ | test | host |
 | ---- | --- | ----- | --- | ---- | ---- |
-| Mingw-w64 8.0.0 | 10.3.0 | host | ✓ (libstdc++) | ✓ (wine) | x86_64/aarch64 Linux (glibc 2.35+) |
+| Mingw-w64 11.0.1 | 13.2.0 | host | ✓ (libstdc++) | ✓ (wine) | x86_64/aarch64 Linux (glibc 2.39+) |
 
 <!--
-Mingw-w64 version: https://packages.ubuntu.com/en/jammy/mingw-w64-common
-GCC version: https://packages.ubuntu.com/en/jammy/gcc-mingw-w64-base
+Mingw-w64 version: https://packages.ubuntu.com/en/noble/mingw-w64-common
+GCC version: https://packages.ubuntu.com/en/noble/gcc-mingw-w64-base
 -->
 
 ([Dockerfile](docker/windows-gnu.Dockerfile))

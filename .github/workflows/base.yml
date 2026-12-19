@@ -120,14 +120,6 @@ jobs:
           # illumos
           - target: x86_64-unknown-illumos
 
-          # Windows (MinGW)
-          - target: i686-pc-windows-gnu
-          - target: i686-pc-windows-gnu
-            os: ubuntu-24.04-arm
-          - target: x86_64-pc-windows-gnu
-          - target: x86_64-pc-windows-gnu
-            os: ubuntu-24.04-arm
-
           # Misc
           - target: various
           - target: various
