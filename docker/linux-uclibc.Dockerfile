@@ -61,9 +61,9 @@ cc_target=$(</CC_TARGET)
 orig_sysroot_dir="${cc_target}/sysroot"
 dest_sysroot_dir="${cc_target}"
 mkdir -p -- "${dest_sysroot_dir}"/usr/{include,lib} "${dest_sysroot_dir}"/lib
-cp -r -- "${orig_sysroot_dir}"/usr/include/. "${dest_sysroot_dir}"/usr/include/
-cp -r -- "${orig_sysroot_dir}"/usr/lib/. "${dest_sysroot_dir}"/usr/lib/
-cp -r -- "${orig_sysroot_dir}"/lib/. "${dest_sysroot_dir}"/lib/
+cp -R -- "${orig_sysroot_dir}"/usr/include/. "${dest_sysroot_dir}"/usr/include/
+cp -R -- "${orig_sysroot_dir}"/usr/lib/. "${dest_sysroot_dir}"/usr/lib/
+cp -R -- "${orig_sysroot_dir}"/lib/. "${dest_sysroot_dir}"/lib/
 EOF
 
 RUN --mount=type=bind,source=./base/common.sh,target=/tmp/common.sh \

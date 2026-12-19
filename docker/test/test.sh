@@ -34,7 +34,7 @@ assert_file_info() {
   shift
   for bin in "$@"; do
     printf 'info: %s' "checking file info pattern '${pat}' in ${bin} ..."
-    if ! { file "${bin}" || true; } | grep -Eq "(\\s|\\(|,|^)${pat}(\\s|\\)|,|$)"; then
+    if ! grep -Eq "(\\s|\\(|,|^)${pat}(\\s|\\)|,|$)" < <(file "${bin}" || true); then
       printf 'failed\n'
       printf 'error: %s\n' "expected '${pat}' in ${bin}, actually:"
       printf '=======================================\n'
@@ -50,7 +50,7 @@ assert_not_file_info() {
   shift
   for bin in "$@"; do
     printf 'info: %s' "checking file info pattern (not) '${pat}' in ${bin} ..."
-    if ! { file "${bin}" || true; } | grep -Eqv "${pat}"; then
+    if ! grep -Eqv "${pat}" < <(file "${bin}" || true); then
       printf 'failed\n'
       printf 'error: %s\n' "unexpected '${pat}' in ${bin}:"
       printf '=======================================\n'
@@ -66,7 +66,7 @@ assert_file_header() {
   shift
   for bin in "$@"; do
     printf 'info: %s' "checking file header pattern '${pat}' in ${bin} ..."
-    if ! { readelf --file-header "${bin}" || true; } | grep -Eq "(\\s|\\(|,|^)${pat}(\\s|\\)|,|$)"; then
+    if ! grep -Eq "(\\s|\\(|,|^)${pat}(\\s|\\)|,|$)" < <(readelf --file-header "${bin}" || true); then
       printf 'failed\n'
       printf 'error: %s\n' "expected '${pat}' in ${bin}, actually:"
       printf '=======================================\n'
@@ -82,7 +82,7 @@ assert_not_file_header() {
   shift
   for bin in "$@"; do
     printf 'info: %s' "checking file header pattern (not) '${pat}' in ${bin} ..."
-    if ! { readelf --file-header "${bin}" || true; } | grep -Eqv "${pat}"; then
+    if ! grep -Eqv "${pat}" < <(readelf --file-header "${bin}" || true); then
       printf 'failed\n'
       printf 'error: %s\n' "unexpected '${pat}' in ${bin}:"
       printf '=======================================\n'
@@ -98,7 +98,7 @@ assert_arch_specific() {
   shift
   for bin in "$@"; do
     printf 'info: %s' "checking arch specific pattern '${pat}' in ${bin} ..."
-    if ! { readelf --arch-specific "${bin}" || true; } | grep -Eq "(\\s|\\(|,|^)${pat}(\\s|\\)|,|$)"; then
+    if ! grep -Eq "(\\s|\\(|,|^)${pat}(\\s|\\)|,|$)" < <(readelf --arch-specific "${bin}" || true); then
       printf 'failed\n'
       printf 'error: %s\n' "expected '${pat}' in ${bin}, actually:"
       printf '=======================================\n'
@@ -114,7 +114,7 @@ assert_not_arch_specific() {
   shift
   for bin in "$@"; do
     printf 'info: %s' "checking arch specific pattern (not) '${pat}' in ${bin} ..."
-    if ! { readelf --arch-specific "${bin}" || true; } | grep -Eqv "${pat}"; then
+    if ! grep -Eqv "${pat}" < <(readelf --arch-specific "${bin}" || true); then
       printf 'failed\n'
       printf 'error: %s\n' "unexpected '${pat}' in ${bin}:"
       printf '=======================================\n'
@@ -134,7 +134,7 @@ test_dir="/tmp/test-${cc}"
 out_dir="${test_dir}/out"
 mkdir -p -- "${out_dir}"
 cd -- "${test_dir}"
-cp -r -- /test/fixtures/. ./
+cp -R -- /test/fixtures/. ./
 
 case "${cc}" in
   gcc) cxx=g++ ;;
@@ -292,7 +292,7 @@ build_std=()
 if [[ -f /BUILD_STD ]]; then
   if [[ -n "${no_std}" ]]; then
     build_std=(-Z build-std="core,alloc")
-  elif rustc --print cfg --target "${RUST_TARGET}" | grep -Fxq 'panic="abort"'; then
+  elif grep -Fxq 'panic="abort"' < <(rustc --print cfg --target "${RUST_TARGET}"); then
     build_std=(-Z build-std="std,panic_abort")
   else
     build_std=(-Z build-std)
@@ -1113,7 +1113,7 @@ for bin in "${out_dir}"/*; do
       *) assert_file_info "statically linked" "${bin}" ;;
     esac
     assert_not_file_info "interpreter" "${bin}"
-    if { readelf -d "${bin}" || true; } | grep -Fq NEEDED; then
+    if grep -Fq NEEDED < <(readelf -d "${bin}" || true); then
       bail
     fi
   fi
