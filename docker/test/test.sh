@@ -29,6 +29,11 @@ run_cargo() {
   shift
   x cargo "${subcmd}" ${build_std[@]+"${build_std[@]}"} --target "${RUST_TARGET}" ${cargo_flags[@]+"${cargo_flags[@]}"} "$@"
 }
+cargo_out_dir() {
+  jq -nRer --arg id "$(cargo pkgid)" '
+    inputs | fromjson? | select(.reason == "build-script-executed" and .package_id == $id).out_dir
+  ' cargo-messages.jsonl
+}
 assert_file_info() {
   local pat="$1"
   shift
@@ -380,9 +385,13 @@ EOF
               *) gcc_version=$("${RUST_TARGET}-gcc" --version | sed -En '1 s/^.*\) //p') ;;
             esac
             RUSTFLAGS="${RUSTFLAGS:-} -C debuginfo=1 -L ${toolchain_dir}/${RUST_TARGET}/lib -L ${toolchain_dir}/lib/gcc/${RUST_TARGET}/${gcc_version:-}" \
-              x cargo build "${build_std[@]}" --target "${RUST_TARGET}" --all-targets --release
-            rm -- target/"${RUST_TARGET}"/release/deps/*build_std-*
-            cp -- target/"${RUST_TARGET}"/release/deps/lib*.rlib "${target_libdir}"
+              x cargo build "${build_std[@]}" --target "${RUST_TARGET}" --all-targets --release \
+              --message-format=json-render-diagnostics | tee -- cargo-messages.jsonl
+            # Install target libraries, excluding host dependencies and the throwaway package.
+            jq -nRer --arg id "$(cargo pkgid)" --arg dir "${PWD}/target/${RUST_TARGET}/" '
+              inputs | fromjson? | select(.reason == "compiler-artifact" and .package_id != $id)
+              | .filenames[] | select(startswith($dir) and (endswith(".rlib") or endswith(".rmeta")))
+            ' cargo-messages.jsonl | xargs -d '\n' cp --target-directory="${target_libdir}" --
             popd >/dev/null
 
             # https://github.com/rust-lang/rust/blob/1.84.0/src/bootstrap/src/core/build_steps/compile.rs#L363-L395
@@ -500,23 +509,27 @@ EOF
       export RUSTFLAGS="${RUSTFLAGS:-} -C target-feature=-crt-static"
       ;;
   esac
-  run_cargo build || (tail -n +1 "target/${RUST_TARGET}/${build_mode}"/build/rust-test-*/out/build/CMakeFiles/*.log && exit 1)
+  run_cargo build --message-format=json-render-diagnostics | tee -- cargo-messages.jsonl || {
+    find "target/${RUST_TARGET}/${build_mode}" -type f -path '*/build/CMakeFiles/*.log' -exec tail -n +1 {} +
+    exit 1
+  }
   x ls -- "${PWD}/target/${RUST_TARGET}/${build_mode}"
   if [[ -z "${no_rust_c}" ]]; then
-    x ls -- "${PWD}/target/${RUST_TARGET}/${build_mode}"/build/rust-test-*/out
+    build_out=$(cargo_out_dir)
+    x ls -- "${build_out}"
     if [[ -z "${no_cmake}" ]]; then
-      x ls -- "${PWD}/target/${RUST_TARGET}/${build_mode}"/build/rust-test-*/out/build/CMakeFiles/hello_cmake.dir
+      x ls -- "${build_out}/build/CMakeFiles/hello_cmake.dir"
     fi
   fi
   cp -- "${PWD}/target/${RUST_TARGET}/${build_mode}"/rust*test"${exe}" "${out_dir}"
   if [[ -z "${no_rust_c}" ]]; then
-    cp -- "${PWD}/target/${RUST_TARGET}/${build_mode}"/build/rust-test-*/out/hello_c.o "${out_dir}"
+    cp -- "${build_out}/hello_c.o" "${out_dir}"
     if [[ -z "${no_rust_cpp}" ]]; then
-      cp -- "${PWD}/target/${RUST_TARGET}/${build_mode}"/build/rust-test-*/out/hello_cpp.o "${out_dir}"
+      cp -- "${build_out}/hello_cpp.o" "${out_dir}"
     fi
     if [[ -z "${no_cmake}" ]]; then
-      cp -- "${PWD}/target/${RUST_TARGET}/${build_mode}"/build/rust-test-*/out/build/CMakeFiles/hello_cmake.dir/hello_cmake.obj "${out_dir}" \
-        || cp -- "${PWD}/target/${RUST_TARGET}/${build_mode}"/build/rust-test-*/out/build/CMakeFiles/hello_cmake.dir/hello_cmake.o "${out_dir}"
+      cp -- "${build_out}/build/CMakeFiles/hello_cmake.dir/hello_cmake.obj" "${out_dir}" \
+        || cp -- "${build_out}/build/CMakeFiles/hello_cmake.dir/hello_cmake.o" "${out_dir}"
     fi
   fi
   bin="${PWD}/target/${RUST_TARGET}/${build_mode}/rust${rust_bin_separator}test${exe}"
@@ -629,9 +642,10 @@ else
           run_cargo "${cargo_args[@]}"
       else
         RUSTFLAGS="${target_rustflags}" \
-          run_cargo "${cargo_args[@]}" --features cpp
-        [[ -e "${out_dir}/no-std-qemu-test-${linker}-c.o" ]] || cp -- "${PWD}/target/${RUST_TARGET}/${build_mode}"/build/no-std-qemu-test-*/out/int_c.o "${out_dir}/no-std-qemu-test-${linker}-c.o"
-        [[ -e "${out_dir}/no-std-qemu-test-${linker}-cpp.o" ]] || cp -- "${PWD}/target/${RUST_TARGET}/${build_mode}"/build/no-std-qemu-test-*/out/int_cpp.o "${out_dir}/no-std-qemu-test-${linker}-cpp.o"
+          run_cargo "${cargo_args[@]}" --features cpp --message-format=json-render-diagnostics | tee -- cargo-messages.jsonl
+        build_out=$(cargo_out_dir)
+        [[ -e "${out_dir}/no-std-qemu-test-${linker}-c.o" ]] || cp -- "${build_out}/int_c.o" "${out_dir}/no-std-qemu-test-${linker}-c.o"
+        [[ -e "${out_dir}/no-std-qemu-test-${linker}-cpp.o" ]] || cp -- "${build_out}/int_cpp.o" "${out_dir}/no-std-qemu-test-${linker}-cpp.o"
       fi
       bin="${PWD}/target/${RUST_TARGET}/${build_mode}"/no-std-qemu-test
       cp -- "${bin}" "${out_dir}/no-std-qemu-test-${linker}-${_runner}"
