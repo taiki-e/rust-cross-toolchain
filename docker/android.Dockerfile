@@ -10,7 +10,7 @@
 # - https://github.com/rust-lang/rust/blob/1.84.0/src/ci/docker/scripts/android-ndk.sh
 
 ARG RUST_TARGET
-ARG UBUNTU_VERSION=20.04
+ARG UBUNTU_VERSION=24.04
 ARG TOOLCHAIN_TAG=dev
 
 ARG NDK_VERSION
@@ -22,7 +22,7 @@ RUN <<EOF
 mkdir -p -- /ndk
 cd -- /ndk
 ndk_file="android-ndk-${NDK_VERSION}-linux.zip"
-curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused -O "https://dl.google.com/android/repository/${ndk_file}"
+curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors -O "https://dl.google.com/android/repository/${ndk_file}"
 unzip -q "${ndk_file}"
 rm -- "${ndk_file}"
 mv -- android-ndk-* ndk
@@ -101,7 +101,7 @@ prefix=''
 case "${RUST_TARGET}" in
     x86_64* | aarch64* | arm64*) prefix='64' ;;
 esac
-curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused -O "https://dl.google.com/android/repository/sys-img/android/${file}"
+curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors -O "https://dl.google.com/android/repository/sys-img/android/${file}"
 unzip -q "${file}" "${arch}/system.img"
 e2cp -p "${arch}/system.img:/bin/linker${prefix}" "/system/bin/"
 for lib in "ndk-sysroot/usr/lib/${lib_target}/${img_api_level}"/*.so; do

@@ -4,16 +4,16 @@
 # Refs:
 # - https://github.com/rust-lang/rust/blob/1.84.0/src/ci/docker/host-x86_64/dist-various-1/install-x86_64-redox.sh
 
-ARG UBUNTU_VERSION=22.04
+ARG UBUNTU_VERSION=24.04
 
 FROM ghcr.io/taiki-e/downloader AS toolchain
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
 ARG RUST_TARGET
 RUN mkdir -p -- /toolchain
 # Use mirror: https://github.com/rust-lang/rust/commit/abd265ed0ed4fff89f87772150da1f66c863d7e1
-RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://ci-mirrors.rust-lang.org/rustc/2022-11-27-relibc-install.tar.gz" \
+RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://ci-mirrors.rust-lang.org/rustc/2022-11-27-relibc-install.tar.gz" \
         | tar xzf - -C /toolchain
-# RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://static.redox-os.org/toolchain/${RUST_TARGET}/relibc-install.tar.gz" \
+# RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://static.redox-os.org/toolchain/${RUST_TARGET}/relibc-install.tar.gz" \
 #         | tar xzf - -C /toolchain
 
 FROM ghcr.io/taiki-e/build-base:ubuntu-"${UBUNTU_VERSION}" AS builder

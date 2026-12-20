@@ -5,7 +5,7 @@
 # - https://github.com/rust-lang/rust/blob/1.84.0/src/ci/docker/scripts/illumos-toolchain.sh
 # - https://github.com/illumos/sysroot
 
-ARG UBUNTU_VERSION=20.04
+ARG UBUNTU_VERSION=24.04
 
 # https://github.com/illumos/sysroot/releases
 ARG SYSROOT_VERSION=20181213-de6af22ae73b-v1
@@ -24,13 +24,13 @@ FROM ghcr.io/taiki-e/downloader AS binutils-src
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
 ARG BINUTILS_VERSION
 RUN mkdir -p -- /binutils-src
-RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://ftp.gnu.org/gnu/binutils/binutils-${BINUTILS_VERSION}.tar.xz" \
+RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://ftp.gnu.org/gnu/binutils/binutils-${BINUTILS_VERSION}.tar.xz" \
         | tar xJf - --strip-components 1 -C /binutils-src
 FROM ghcr.io/taiki-e/downloader AS gcc-src
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
 ARG GCC_VERSION
 RUN mkdir -p -- /gcc-src
-RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://ftp.gnu.org/gnu/gcc/gcc-${GCC_VERSION}/gcc-${GCC_VERSION}.tar.xz" \
+RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://ftp.gnu.org/gnu/gcc/gcc-${GCC_VERSION}/gcc-${GCC_VERSION}.tar.xz" \
         | tar xJf - --strip-components 1 -C /gcc-src
 
 FROM ghcr.io/taiki-e/downloader AS sysroot
@@ -38,7 +38,7 @@ SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
 ARG SYSROOT_VERSION
 RUN mkdir -p -- /sysroot
 RUN <<EOF
-curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://github.com/illumos/sysroot/releases/download/${SYSROOT_VERSION}/illumos-sysroot-i386-${SYSROOT_VERSION}.tar.gz" \
+curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://github.com/illumos/sysroot/releases/download/${SYSROOT_VERSION}/illumos-sysroot-i386-${SYSROOT_VERSION}.tar.gz" \
     | tar xzf - -C /sysroot
 EOF
 

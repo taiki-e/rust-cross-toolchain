@@ -19,7 +19,7 @@ case "${dpkg_arch##*-}" in
     arm64) host_arch=aarch64 ;;
     *) printf >&2 'unsupported architecture %s\n' "'${dpkg_arch}'" && exit 1 ;;
 esac
-curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://developer.arm.com/-/media/Files/downloads/gnu-a/${ARM_GCC_VERSION}/binrel/gcc-arm-${ARM_GCC_VERSION}-${host_arch}-${cc_target}.tar.xz" \
+curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://developer.arm.com/-/media/Files/downloads/gnu-a/${ARM_GCC_VERSION}/binrel/gcc-arm-${ARM_GCC_VERSION}-${host_arch}-${cc_target}.tar.xz" \
     | tar xJf - --strip-components 1 -C /toolchain
 EOF
 
@@ -39,7 +39,7 @@ case "${dpkg_arch##*-}" in
     arm64) host_arch=aarch64 ;;
     *) printf >&2 'unsupported architecture %s\n' "'${dpkg_arch}'" && exit 1 ;;
 esac
-curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://developer.arm.com/-/media/Files/downloads/gnu-rm/${ARM_GCC_VERSION}/gcc-${cc_target}-${ARM_GCC_VERSION}-${host_arch}-linux.tar.bz2" \
+curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://developer.arm.com/-/media/Files/downloads/gnu-rm/${ARM_GCC_VERSION}/gcc-${cc_target}-${ARM_GCC_VERSION}-${host_arch}-linux.tar.bz2" \
     | tar xjf - --strip-components 1 -C /toolchain
 EOF
 
@@ -50,7 +50,7 @@ ARG RISCV_GCC_VERSION=2021.09.21
 RUN mkdir -p -- /toolchain
 # https://github.com/riscv-collab/riscv-gnu-toolchain/releases
 # GCC 11.1.0, newlib 4.1.0, binutils 2.37, GDB 10.1
-RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://github.com/riscv-collab/riscv-gnu-toolchain/releases/download/${RISCV_GCC_VERSION}/riscv32-elf-ubuntu-18.04-nightly-${RISCV_GCC_VERSION}-nightly.tar.gz" \
+RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://github.com/riscv-collab/riscv-gnu-toolchain/releases/download/${RISCV_GCC_VERSION}/riscv32-elf-ubuntu-18.04-nightly-${RISCV_GCC_VERSION}-nightly.tar.gz" \
         | tar xzf - --strip-components 1 -C /toolchain
 
 FROM ghcr.io/taiki-e/downloader AS riscv64-unknown-elf
@@ -60,7 +60,7 @@ ARG RISCV_GCC_VERSION=2021.09.21
 RUN mkdir -p -- /toolchain
 # https://github.com/riscv-collab/riscv-gnu-toolchain/releases
 # The same GCC, newlib, binutils, GDB versions as riscv32-toolchain.
-RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://github.com/riscv-collab/riscv-gnu-toolchain/releases/download/${RISCV_GCC_VERSION}/riscv64-elf-ubuntu-18.04-nightly-${RISCV_GCC_VERSION}-nightly.tar.gz" \
+RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://github.com/riscv-collab/riscv-gnu-toolchain/releases/download/${RISCV_GCC_VERSION}/riscv64-elf-ubuntu-18.04-nightly-${RISCV_GCC_VERSION}-nightly.tar.gz" \
         | tar xzf - --strip-components 1 -C /toolchain
 
 FROM "${TARGET}" AS toolchain

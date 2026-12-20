@@ -26,10 +26,10 @@ case "${NETBSD_VERSION}" in
     [1-8].*) base_url=https://archive.netbsd.org/pub/NetBSD-archive ;;
     *) base_url=https://ftp.netbsd.org/pub/NetBSD ;;
 esac
-curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "${base_url}/NetBSD-${NETBSD_VERSION}/source/sets/src.tgz" | tar xzf -
-curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "${base_url}/NetBSD-${NETBSD_VERSION}/source/sets/gnusrc.tgz" | tar xzf -
-curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "${base_url}/NetBSD-${NETBSD_VERSION}/source/sets/sharesrc.tgz" | tar xzf -
-curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "${base_url}/NetBSD-${NETBSD_VERSION}/source/sets/syssrc.tgz" | tar xzf -
+curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "${base_url}/NetBSD-${NETBSD_VERSION}/source/sets/src.tgz" | tar xzf -
+curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "${base_url}/NetBSD-${NETBSD_VERSION}/source/sets/gnusrc.tgz" | tar xzf -
+curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "${base_url}/NetBSD-${NETBSD_VERSION}/source/sets/sharesrc.tgz" | tar xzf -
+curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "${base_url}/NetBSD-${NETBSD_VERSION}/source/sets/syssrc.tgz" | tar xzf -
 EOF
 WORKDIR /
 
@@ -83,9 +83,9 @@ case "${NETBSD_VERSION}" in
     [1-8].*) base_url=https://archive.netbsd.org/pub/NetBSD-archive ;;
     *) base_url=https://ftp.netbsd.org/pub/NetBSD ;;
 esac
-curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "${base_url}/NetBSD-${NETBSD_VERSION}/${netbsd_arch}/binary/sets/base.${ext}" \
+curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "${base_url}/NetBSD-${NETBSD_VERSION}/${netbsd_arch}/binary/sets/base.${ext}" \
     | tar "${cmd}" - -C /sysroot ./lib ./usr/include ./usr/lib
-curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "${base_url}/NetBSD-${NETBSD_VERSION}/${netbsd_arch}/binary/sets/comp.${ext}" \
+curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "${base_url}/NetBSD-${NETBSD_VERSION}/${netbsd_arch}/binary/sets/comp.${ext}" \
     | tar "${cmd}" - -C /sysroot ./usr/include ./usr/lib
 EOF
 

@@ -51,7 +51,7 @@ case "${RUST_TARGET}" in
     printf '%s\n' "${cc_target}" >/CC_TARGET
     printf '%s\n' "${cc_target}" >/APT_TARGET
     printf '%s\n' "${gcc_version}" >/GCC_VERSION
-    curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://developer.arm.com/-/media/Files/downloads/gnu/${arm_gcc_version}/binrel/arm-gnu-toolchain-${arm_gcc_version}-x86_64-aarch64_be-none-linux-gnu.tar.xz" \
+    curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://developer.arm.com/-/media/Files/downloads/gnu/${arm_gcc_version}/binrel/arm-gnu-toolchain-${arm_gcc_version}-x86_64-aarch64_be-none-linux-gnu.tar.xz" \
       | tar xJf - --strip-components 1 -C "${TOOLCHAIN_DIR}"
     exit 0
     ;;
@@ -64,7 +64,7 @@ case "${RUST_TARGET}" in
     printf '%s\n' "${cc_target}" >/CC_TARGET
     printf '%s\n' "${cc_target}" >/APT_TARGET
     printf '%s\n' "${gcc_version}" >/GCC_VERSION
-    curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://developer.arm.com/-/cdn-downloads/permalink/legacy-linaro-gnu-toolchains/${gcc_version%.*}-${toolchain_date}/gcc-linaro-${gcc_version}-${toolchain_date}-x86_64_${cc_target}.tar.xz" \
+    curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://developer.arm.com/-/cdn-downloads/permalink/legacy-linaro-gnu-toolchains/${gcc_version%.*}-${toolchain_date}/gcc-linaro-${gcc_version}-${toolchain_date}-x86_64_${cc_target}.tar.xz" \
       | tar xJf - --strip-components 1 -C "${TOOLCHAIN_DIR}"
     exit 0
     ;;
@@ -78,42 +78,8 @@ case "${RUST_TARGET}" in
     printf '%s\n' "${cc_target}" >/CC_TARGET
     printf '%s\n' "${cc_target}" >/APT_TARGET
     printf '%s\n' "${gcc_version}" >/GCC_VERSION
-    curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://sourceforge.net/projects/raspberry-pi-cross-compilers/files/Raspberry%20Pi%20GCC%20Cross-Compiler%20Toolchains/${codename}/GCC%20${gcc_version}/Raspberry%20Pi%201%2C%20Zero/cross-gcc-${gcc_version}-pi_0-1.tar.gz/download" \
+    curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://sourceforge.net/projects/raspberry-pi-cross-compilers/files/Raspberry%20Pi%20GCC%20Cross-Compiler%20Toolchains/${codename}/GCC%20${gcc_version}/Raspberry%20Pi%201%2C%20Zero/cross-gcc-${gcc_version}-pi_0-1.tar.gz/download" \
       | tar xzf - --strip-components 1 -C "${TOOLCHAIN_DIR}"
-    exit 0
-    ;;
-  riscv32gc-unknown-linux-gnu)
-    # Toolchains for riscv32-linux-gnu is not available in APT.
-    # https://github.com/riscv-collab/riscv-gnu-toolchain/releases
-    # GCC 11.1.0, Linux header 5.10.5, glibc 2.33, binutils 2.37
-    riscv_toolchain_version=2021.09.21
-    cc_target=riscv32-unknown-linux-gnu
-    gcc_version=11.1.0
-    printf '%s\n' "${cc_target}" >/CC_TARGET
-    printf '%s\n' "${cc_target}" >/APT_TARGET
-    printf '%s\n' "${gcc_version}" >/GCC_VERSION
-    curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://github.com/riscv-collab/riscv-gnu-toolchain/releases/download/${riscv_toolchain_version}/riscv32-glibc-ubuntu-18.04-nightly-${riscv_toolchain_version}-nightly.tar.gz" \
-      | tar xzf - --strip-components 1 -C "${TOOLCHAIN_DIR}"
-    exit 0
-    ;;
-  loongarch64-unknown-linux-gnu)
-    # Toolchains for loongarch64-linux-gnu is not available in APT.
-    # https://github.com/loongson/build-tools/releases
-    toolchain_date=2024.08.08
-    cc_target="${RUST_TARGET}"
-    binutils_version=2.43
-    gcc_version=14.2.0
-    glibc_version=2.40
-    printf '%s\n' "${cc_target}" >/CC_TARGET
-    printf '%s\n' "${cc_target}" >/APT_TARGET
-    printf '%s\n' "${gcc_version}" >/GCC_VERSION
-    curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://github.com/loongson/build-tools/releases/download/${toolchain_date}/x86_64-cross-tools-loongarch64-binutils_${binutils_version}-gcc_${gcc_version}-glibc_${glibc_version}.tar.xz" \
-      | tar xJf - --strip-components 1 -C "${TOOLCHAIN_DIR}"
-    (
-      cd -- "${TOOLCHAIN_DIR}/${RUST_TARGET}"
-      # for compatibility with old toolchain
-      ln -s -- lib lib64
-    )
     exit 0
     ;;
   csky-unknown-linux-gnuabiv2*)
@@ -127,10 +93,44 @@ case "${RUST_TARGET}" in
     echo "${cc_target}" >/CC_TARGET
     echo "${cc_target}" >/APT_TARGET
     echo "${gcc_version}" >/GCC_VERSION
-    curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://occ-oss-prod.oss-cn-hangzhou.aliyuncs.com/resource/${toolchain_source_id}/csky-linux-gnuabiv2-tools-x86_64-glibc-linux-4.9.56-${toolchain_date}.tar.gz" \
+    curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://occ-oss-prod.oss-cn-hangzhou.aliyuncs.com/resource/${toolchain_source_id}/csky-linux-gnuabiv2-tools-x86_64-glibc-linux-4.9.56-${toolchain_date}.tar.gz" \
       | tar xzf - -C "${TOOLCHAIN_DIR}"
-    curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://occ-oss-prod.oss-cn-hangzhou.aliyuncs.com/resource//${qemu_source_id}/xuantie-qemu-x86_64-Ubuntu-18.04-${qemu_date}.tar.gz" \
+    curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://occ-oss-prod.oss-cn-hangzhou.aliyuncs.com/resource//${qemu_source_id}/xuantie-qemu-x86_64-Ubuntu-18.04-${qemu_date}.tar.gz" \
       | tar xzf - -C "${TOOLCHAIN_DIR}"
+    exit 0
+    ;;
+  loongarch64-unknown-linux-gnu)
+    # Toolchains for loongarch64-linux-gnu is not available in APT.
+    # https://github.com/loongson/build-tools/releases
+    toolchain_date=2024.08.08
+    cc_target="${RUST_TARGET}"
+    binutils_version=2.43
+    gcc_version=14.2.0
+    glibc_version=2.40
+    printf '%s\n' "${cc_target}" >/CC_TARGET
+    printf '%s\n' "${cc_target}" >/APT_TARGET
+    printf '%s\n' "${gcc_version}" >/GCC_VERSION
+    curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://github.com/loongson/build-tools/releases/download/${toolchain_date}/x86_64-cross-tools-loongarch64-binutils_${binutils_version}-gcc_${gcc_version}-glibc_${glibc_version}.tar.xz" \
+      | tar xJf - --strip-components 1 -C "${TOOLCHAIN_DIR}"
+    (
+      cd -- "${TOOLCHAIN_DIR}/${RUST_TARGET}"
+      # for compatibility with old toolchain
+      ln -s -- lib lib64
+    )
+    exit 0
+    ;;
+  riscv32gc-unknown-linux-gnu)
+    # Toolchains for riscv32-linux-gnu is not available in APT.
+    # https://github.com/riscv-collab/riscv-gnu-toolchain/releases
+    # GCC 11.1.0, Linux header 5.10.5, glibc 2.33, binutils 2.37
+    riscv_toolchain_version=2021.09.21
+    cc_target=riscv32-unknown-linux-gnu
+    gcc_version=11.1.0
+    printf '%s\n' "${cc_target}" >/CC_TARGET
+    printf '%s\n' "${cc_target}" >/APT_TARGET
+    printf '%s\n' "${gcc_version}" >/GCC_VERSION
+    curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://github.com/riscv-collab/riscv-gnu-toolchain/releases/download/${riscv_toolchain_version}/riscv32-glibc-ubuntu-18.04-nightly-${riscv_toolchain_version}-nightly.tar.gz" \
+      | tar xzf - --strip-components 1 -C "${TOOLCHAIN_DIR}"
     exit 0
     ;;
 esac

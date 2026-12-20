@@ -4,7 +4,7 @@
 # Refs:
 # - https://github.com/rust-lang/rust/blob/1.84.0/src/doc/rustc/src/platform-support/openbsd.md
 
-ARG UBUNTU_VERSION=20.04
+ARG UBUNTU_VERSION=24.04
 
 # See tools/build-docker.sh
 ARG OPENBSD_VERSION
@@ -15,7 +15,7 @@ FROM ghcr.io/taiki-e/downloader AS binutils-src
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
 ARG BINUTILS_VERSION
 RUN mkdir -p -- /binutils-src
-RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://ftp.gnu.org/gnu/binutils/binutils-${BINUTILS_VERSION}.tar.xz" \
+RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://ftp.gnu.org/gnu/binutils/binutils-${BINUTILS_VERSION}.tar.xz" \
         | tar xJf - --strip-components 1 -C /binutils-src
 
 FROM ghcr.io/taiki-e/downloader AS sysroot
@@ -39,9 +39,9 @@ case "${RUST_TARGET}" in
     x86_64*) openbsd_arch=amd64 ;;
     *) printf >&2 'unrecognized target %s\n' "'${RUST_TARGET}'" && exit 1 ;;
 esac
-curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://cdn.openbsd.org/pub/OpenBSD/${OPENBSD_VERSION}/${openbsd_arch}/base${OPENBSD_VERSION/./}.tgz" \
+curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://cdn.openbsd.org/pub/OpenBSD/${OPENBSD_VERSION}/${openbsd_arch}/base${OPENBSD_VERSION/./}.tgz" \
     | tar xzf - -C /sysroot ./usr/include ./usr/lib
-curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://cdn.openbsd.org/pub/OpenBSD/${OPENBSD_VERSION}/${openbsd_arch}/comp${OPENBSD_VERSION/./}.tgz" \
+curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://cdn.openbsd.org/pub/OpenBSD/${OPENBSD_VERSION}/${openbsd_arch}/comp${OPENBSD_VERSION/./}.tgz" \
     | tar xzf - -C /sysroot ./usr/include ./usr/lib
 EOF
 

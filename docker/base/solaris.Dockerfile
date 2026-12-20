@@ -4,7 +4,7 @@
 # Refs:
 # - https://github.com/rust-lang/rust/blob/1.84.0/src/ci/docker/host-x86_64/dist-various-2/build-solaris-toolchain.sh
 
-ARG UBUNTU_VERSION=20.04
+ARG UBUNTU_VERSION=24.04
 
 ARG SOLARIS_VERSION=2.10
 # https://ftp.gnu.org/gnu/binutils
@@ -16,13 +16,13 @@ FROM ghcr.io/taiki-e/downloader AS binutils-src
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
 ARG BINUTILS_VERSION
 RUN mkdir -p -- /binutils-src
-RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://ftp.gnu.org/gnu/binutils/binutils-${BINUTILS_VERSION}.tar.xz" \
+RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://ftp.gnu.org/gnu/binutils/binutils-${BINUTILS_VERSION}.tar.xz" \
         | tar xJf - --strip-components 1 -C /binutils-src
 FROM ghcr.io/taiki-e/downloader AS gcc-src
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
 ARG GCC_VERSION
 RUN mkdir -p -- /gcc-src
-RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://ftp.gnu.org/gnu/gcc/gcc-${GCC_VERSION}/gcc-${GCC_VERSION}.tar.xz" \
+RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://ftp.gnu.org/gnu/gcc/gcc-${GCC_VERSION}/gcc-${GCC_VERSION}.tar.xz" \
         | tar xJf - --strip-components 1 -C /gcc-src
 
 FROM ghcr.io/taiki-e/build-base:ubuntu-"${UBUNTU_VERSION}"-slim AS sysroot

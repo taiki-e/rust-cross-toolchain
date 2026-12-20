@@ -183,6 +183,10 @@ for target in "${targets[@]}"; do
             x86_64) ;;
             *) continue ;;
           esac
+          case "${target}" in
+            powerpc*) ;;
+            *) ubuntu_version=24.04 ;;
+          esac
           ;;
       esac
       case "${target}" in

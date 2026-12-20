@@ -7,7 +7,7 @@
 # - https://github.com/rust-lang/rust/blob/1.84.0/src/ci/docker/scripts/musl-toolchain.sh
 
 ARG RUST_TARGET
-ARG UBUNTU_VERSION=20.04
+ARG UBUNTU_VERSION=24.04
 ARG TOOLCHAIN_TAG=dev
 ARG HOST_ARCH=amd64
 

@@ -4,7 +4,7 @@
 # Refs:
 # - https://github.com/rust-lang/rust/blob/1.84.0/src/ci/docker/scripts/freebsd-toolchain.sh
 
-ARG UBUNTU_VERSION=20.04
+ARG UBUNTU_VERSION=24.04
 
 # See tools/build-docker.sh
 ARG FREEBSD_VERSION
@@ -17,7 +17,7 @@ FROM ghcr.io/taiki-e/downloader AS binutils-src
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
 ARG BINUTILS_VERSION
 RUN mkdir -p -- /binutils-src
-RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://ftp.gnu.org/gnu/binutils/binutils-${BINUTILS_VERSION}.tar.xz" \
+RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://ftp.gnu.org/gnu/binutils/binutils-${BINUTILS_VERSION}.tar.xz" \
         | tar xJf - --strip-components 1 -C /binutils-src
 
 FROM ghcr.io/taiki-e/downloader AS sysroot
@@ -38,7 +38,7 @@ case "${RUST_TARGET}" in
     x86_64*) freebsd_arch=amd64/amd64 ;;
     *) printf >&2 'unrecognized target %s\n' "'${RUST_TARGET}'" && exit 1 ;;
 esac
-curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://download.freebsd.org/ftp/releases/${freebsd_arch}/${FREEBSD_VERSION}-RELEASE/base.txz" \
+curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://download.freebsd.org/ftp/releases/${freebsd_arch}/${FREEBSD_VERSION}-RELEASE/base.txz" \
     | tar xJf - -C /sysroot ./lib ./usr/include ./usr/lib ./bin/freebsd-version
 EOF
 

@@ -7,6 +7,7 @@ BUILDKIT
 buildroot
 buildx
 cmodel
+connrefused
 crtbegin
 crtend
 crti

@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 
-ARG UBUNTU_VERSION=20.04
+ARG UBUNTU_VERSION=24.04
 
 # See tools/build-docker.sh
 ARG DRAGONFLY_VERSION
@@ -14,7 +14,7 @@ ARG DRAGONFLY_VERSION
 RUN mkdir -p -- /sysroot
 # https://mirror-master.dragonflybsd.org/iso-images's certificate has expired...
 # https://cdimage.debian.org/mirror/dragonflybsd.org/iso-images
-RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://cdimage.debian.org/mirror/dragonflybsd.org/iso-images/dfly-x86_64-${DRAGONFLY_VERSION}_REL.iso.bz2" \
+RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://cdimage.debian.org/mirror/dragonflybsd.org/iso-images/dfly-x86_64-${DRAGONFLY_VERSION}_REL.iso.bz2" \
         | bsdtar xjf - -C /sysroot ./lib ./usr/include ./usr/lib
 
 FROM ghcr.io/taiki-e/build-base:ubuntu-"${UBUNTU_VERSION}" AS builder

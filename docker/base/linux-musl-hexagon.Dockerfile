@@ -7,7 +7,7 @@
 # - https://github.com/rust-lang/rust/blob/1.84.0/src/doc/rustc/src/platform-support/hexagon-unknown-linux-musl.md
 # - https://github.com/qemu/qemu/blob/v9.2.0/tests/docker/dockerfiles/debian-hexagon-cross.docker
 
-ARG UBUNTU_VERSION=20.04
+ARG UBUNTU_VERSION=24.04
 
 FROM ghcr.io/taiki-e/build-base:ubuntu-"${UBUNTU_VERSION}"-slim AS builder
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
@@ -24,7 +24,7 @@ case "${dpkg_arch##*-}" in
     arm64) host=aarch64-linux-gnu ;;
     *) printf >&2 'unsupported architecture %s\n' "'${dpkg_arch}'" && exit 1 ;;
 esac
-curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://artifacts.codelinaro.org/artifactory/codelinaro-toolchain-for-hexagon/${LLVM_VERSION}/clang+llvm-${LLVM_VERSION}-cross-hexagon-unknown-linux-musl_${host}.tar.zst" \
+curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://artifacts.codelinaro.org/artifactory/codelinaro-toolchain-for-hexagon/${LLVM_VERSION}/clang+llvm-${LLVM_VERSION}-cross-hexagon-unknown-linux-musl_${host}.tar.zst" \
     | tar xf - --zstd --strip-components 1 -C /tmp/toolchain
 mv -- /tmp/toolchain/"${host}" "${TOOLCHAIN_DIR}"
 cd -- "${TOOLCHAIN_DIR}"

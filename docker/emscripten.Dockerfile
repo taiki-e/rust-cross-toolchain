@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 
-ARG UBUNTU_VERSION=20.04
+ARG UBUNTU_VERSION=24.04
 
 # https://github.com/rust-lang/rust/blob/1.84.0/src/ci/docker/scripts/emscripten.sh
 # NB: When updating this, the reminder to update emscripten version in README.md.

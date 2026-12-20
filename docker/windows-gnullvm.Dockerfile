@@ -6,7 +6,7 @@
 # - https://github.com/rust-lang/rust/blob/1.84.0/src/doc/rustc/src/platform-support/pc-windows-gnullvm.md
 
 ARG RUST_TARGET
-ARG UBUNTU_VERSION=22.04
+ARG UBUNTU_VERSION=24.04
 ARG TOOLCHAIN_TAG=dev
 
 # https://github.com/mstorsjo/llvm-mingw/releases
@@ -24,7 +24,7 @@ case "${dpkg_arch##*-}" in
     arm64) arch=aarch64 ;;
     *) printf >&2 'unsupported architecture %s\n' "'${dpkg_arch}'" && exit 1 ;;
 esac
-curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://github.com/mstorsjo/llvm-mingw/releases/download/${TOOLCHAIN_VERSION}/llvm-mingw-${TOOLCHAIN_VERSION}-ucrt-ubuntu-20.04-${arch}.tar.xz" \
+curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://github.com/mstorsjo/llvm-mingw/releases/download/${TOOLCHAIN_VERSION}/llvm-mingw-${TOOLCHAIN_VERSION}-ucrt-ubuntu-20.04-${arch}.tar.xz" \
     | tar xJf - --strip-components 1 -C /toolchain
 EOF
 
@@ -73,9 +73,9 @@ esac
 codename=$(grep -E '^VERSION_CODENAME=' /etc/os-release | cut -d= -f2)
 # shellcheck disable=SC2174
 mkdir -pm755 -- /etc/apt/keyrings
-curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused https://dl.winehq.org/wine-builds/winehq.key \
+curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors https://dl.winehq.org/wine-builds/winehq.key \
     | tee -- /etc/apt/keyrings/winehq-archive.key >/dev/null
-curl --proto '=https' --tlsv1.2 -fsSLR --retry 10 --retry-connrefused "https://dl.winehq.org/wine-builds/ubuntu/dists/${codename}/winehq-${codename}.sources" \
+curl --proto '=https' --tlsv1.2 -fsSLR --retry 10 --retry-all-errors "https://dl.winehq.org/wine-builds/ubuntu/dists/${codename}/winehq-${codename}.sources" \
     | tee -- "/etc/apt/sources.list.d/winehq-${codename}.sources" >/dev/null
 apt-get -o Acquire::Retries=10 -qq update && apt-get -o Acquire::Retries=10 -o Dpkg::Use-Pty=0 install -y --no-install-recommends \
     winehq-stable

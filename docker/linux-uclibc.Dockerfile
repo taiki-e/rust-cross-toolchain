@@ -6,7 +6,7 @@
 # - https://github.com/rust-lang/rust/blob/1.84.0/src/doc/rustc/src/platform-support/armv7-unknown-linux-uclibceabihf.md
 # - https://github.com/rust-lang/rust/blob/1.84.0/src/doc/rustc/src/platform-support/armv7-unknown-linux-uclibceabi.md
 
-ARG UBUNTU_VERSION=20.04
+ARG UBUNTU_VERSION=24.04
 
 # TODO: update to 2021.11-1 or 2022.08-1
 # https://toolchains.bootlin.com/toolchains.html
@@ -30,7 +30,7 @@ case "${RUST_TARGET}" in
     mipsel-*) arch=mips32el ;;
     *) printf >&2 'unrecognized target %s\n' "'${RUST_TARGET}'" && exit 1 ;;
 esac
-curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://toolchains.bootlin.com/downloads/releases/toolchains/${arch}/tarballs/${arch}--uclibc--bleeding-edge-${TOOLCHAIN_VERSION}.tar.bz2" \
+curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://toolchains.bootlin.com/downloads/releases/toolchains/${arch}/tarballs/${arch}--uclibc--bleeding-edge-${TOOLCHAIN_VERSION}.tar.bz2" \
     | tar xjf - --strip-components 1 -C /toolchain
 EOF
 
