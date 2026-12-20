@@ -131,31 +131,14 @@ RUN --mount=type=bind,source=./base/common.sh,target=/tmp/common.sh \
 FROM ghcr.io/taiki-e/build-base:ubuntu-"${UBUNTU_VERSION}" AS test-base
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
 ARG DEBIAN_FRONTEND=noninteractive
-# https://launchpad.net/~canonical-server/+archive/ubuntu/server-backports/+packages
-RUN <<EOF
-apt-key adv --batch --yes --keyserver keyserver.ubuntu.com --recv-keys 94E187AD53A59D1847E4880F8A295C4FB8B190B7
-codename=$(grep -E '^VERSION_CODENAME=' /etc/os-release | cut -d= -f2)
-printf '%s\n' "deb http://ppa.launchpad.net/canonical-server/server-backports/ubuntu ${codename} main" >/etc/apt/sources.list.d/server-backports.list
-apt-get -o Acquire::Retries=10 -qq update
-apt-get -o Acquire::Retries=10 -o Dpkg::Use-Pty=0 install -y --no-install-recommends \
-    qemu-system-arm \
-    qemu-system-misc
-# APT's qemu package doesn't provide firmware for riscv32: https://packages.ubuntu.com/en/jammy/all/qemu-system-data/filelist
-opensbi_version=1.7 # https://github.com/riscv-software-src/opensbi/releases
-curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-connrefused "https://github.com/riscv-software-src/opensbi/releases/download/v${opensbi_version}/opensbi-${opensbi_version}-rv-bin.tar.xz" \
-| tar xJf -
-mv -- "opensbi-${opensbi_version}-rv-bin/share/opensbi/ilp32/generic/firmware/fw_dynamic.bin" /usr/share/qemu/opensbi-riscv32-generic-fw_dynamic.bin
-mv -- "opensbi-${opensbi_version}-rv-bin/share/opensbi/ilp32/generic/firmware/fw_dynamic.elf" /usr/share/qemu/opensbi-riscv32-generic-fw_dynamic.elf
-rm -rf -- "opensbi-${opensbi_version}-rv-bin"
-EOF
 RUN --mount=type=bind,source=./test-base.sh,target=/tmp/test-base.sh \
     /tmp/test-base.sh none
 ARG RUST_TARGET
 RUN --mount=type=bind,source=./test-base,target=/test-base \
     /test-base/target.sh
 COPY /test /test
-# TODO: "qemu-armeb: Error mapping file: Operation not permitted" error in 8.2
-COPY --from=ghcr.io/taiki-e/qemu-user:8.1 /usr/bin/qemu-* /usr/bin/
+RUN --mount=type=bind,source=./qemu.sh,target=/tmp/qemu.sh \
+    SYSTEM=1 USER=1 /tmp/qemu.sh
 
 FROM test-base AS test-relocated
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]

@@ -359,11 +359,7 @@ case "${RUST_TARGET}" in
       loongarch64-*) qemu_arch=loongarch64 ;;
       m68k-*) qemu_arch=m68k ;;
       mips-* | mipsel-*) qemu_arch="${RUST_TARGET%%-*}" ;;
-      mips64-* | mips64el-*)
-        qemu_arch="${RUST_TARGET%%-*}"
-        # As of QEMU 6.1, only Loongson-3A4000 supports MSA instructions with mips64r5.
-        qemu_cpu=Loongson-3A4000
-        ;;
+      mips64-* | mips64el-*) qemu_arch="${RUST_TARGET%%-*}" ;;
       mipsisa32r6-* | mipsisa32r6el-*)
         qemu_arch="${RUST_TARGET%%-*}"
         qemu_arch="${qemu_arch/isa32r6/}"
@@ -481,7 +477,7 @@ EOF
           # Cortex-M3 (Armv7-M): https://github.com/rust-lang/rust/blob/1.84.0/compiler/rustc_target/src/spec/targets/thumbv7m_none_eabi.rs
           thumbv7m-none-eabi) qemu_cpu=cortex-m3 ;;
           # Cortex-M23 (Armv8-M Baseline): https://github.com/rust-lang/rust/blob/1.84.0/compiler/rustc_target/src/spec/targets/thumbv8m_base_none_eabi.rs
-          # TODO: As of QEMU 9.2, QEMU doesn't support -cpu cortex-m23
+          # TODO: As of QEMU 11.2, QEMU doesn't support -cpu cortex-m23
           thumbv8m.base-none-eabi) qemu_cpu=cortex-m33 ;;
           # Cortex-M33 (ArmV8-M Mainline):
           # https://github.com/rust-lang/rust/blob/1.84.0/compiler/rustc_target/src/spec/targets/thumbv8m_main_none_eabi.rs
@@ -491,9 +487,15 @@ EOF
         esac
         case "${RUST_TARGET}" in
           armv5te* | thumbv5te*) qemu_machine=versatilepb ;;
-          # Cortex-m
+          # Cortex-M
+          # QEMU 11.2 rejects 64 external interrupts of lm3s6965evb on Cortex-M0.
+          # Use 64 KiB RAM to match semihosting-no-std-test-rt.
+          thumbv6m*)
+            qemu_machine=microbit
+            qemu_system_extra_args=' -global nrf51-soc.sram-size=65536'
+            ;;
           thumb*) qemu_machine=lm3s6965evb ;;
-          # Cortex-a
+          # Cortex-A
           armv7a-*) qemu_machine=xilinx-zynq-a9 ;;
           # TODO: As of QEMU 8.2, qemu-system-arm doesn't support Cortex-R machine.
           # TODO: mps3-an536 added in QEMU 9.0 is Cortex-R52 board (Armv8-R AArch32)
@@ -565,7 +567,7 @@ EOF
 set -eu
 toolchain_dir="\$(cd -- "\$(dirname -- "\$0")"/.. && pwd)"
 export QEMU_AUDIO_DRV="${QEMU_AUDIO_DRV:-none}"
-exec qemu-system-${qemu_system_arch} -M ${qemu_machine}${qemu_cpu:-} -display none -semihosting -kernel "\$@"
+exec qemu-system-${qemu_system_arch} -M ${qemu_machine}${qemu_cpu:-}${qemu_system_extra_args:-} -display none -semihosting -kernel "\$@"
 EOF
         chmod +x "${toolchain_dir}/bin/${runner_qemu_system}"
         cat -- "${toolchain_dir}/bin/${runner_qemu_system}"

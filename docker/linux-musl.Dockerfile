@@ -90,7 +90,8 @@ ARG RUST_TARGET
 RUN --mount=type=bind,source=./test-base,target=/test-base \
     /test-base/target.sh
 COPY /test /test
-COPY --from=ghcr.io/taiki-e/qemu-user /usr/bin/qemu-* /usr/bin/
+RUN --mount=type=bind,source=./qemu.sh,target=/tmp/qemu.sh \
+    USER=1 /tmp/qemu.sh
 COPY --from=build-libunwind /usr/local/bin/build-libunwind /usr/local/bin/
 
 FROM test-base AS test-relocated

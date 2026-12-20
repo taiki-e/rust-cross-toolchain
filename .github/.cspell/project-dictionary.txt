@@ -75,6 +75,7 @@ medany
 mfloat
 mfpu
 mhard
+microbit
 Microcontroller
 mipsn
 MKDOC
@@ -102,7 +103,6 @@ nostdinc
 objcopy
 octeon
 opencontainers
-opensbi
 PCREL
 pkgid
 powerpcspe

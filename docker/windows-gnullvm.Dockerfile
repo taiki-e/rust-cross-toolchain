@@ -85,7 +85,8 @@ apt-get -o Acquire::Retries=10 -qq update && apt-get -o Acquire::Retries=10 -o D
 #     wine64
 wine --version
 EOF
-COPY --from=ghcr.io/taiki-e/qemu-user /usr/bin/qemu-aarch64 /usr/bin/
+RUN --mount=type=bind,source=./qemu.sh,target=/tmp/qemu.sh \
+    USER=1 /tmp/qemu.sh
 # https://www.linaro.org/blog/emulate-windows-on-arm
 COPY --from=linaro/wine-arm64 /opt/wine-arm64 /opt/wine-arm64
 RUN <<EOF
