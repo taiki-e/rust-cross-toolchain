@@ -27,6 +27,7 @@ ffreestanding
 fstrict
 funwind
 fvisibility
+getexecpath
 gfortran
 gnusrc
 groff
@@ -66,7 +67,6 @@ libvtv
 libx
 linaro
 lintian
-lstdc
 mabi
 macppc
 marm

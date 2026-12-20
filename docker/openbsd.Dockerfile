@@ -64,36 +64,14 @@ mkdir -p -- "${cc_target}"
 ln -s -- "${cc_target}" "${RUST_TARGET}"
 EOF
 
-# sparc64: ld.lld: error: relocation R_SPARC_64 cannot be used against local symbol; recompile with -fPIC
-#          maybe https://bugs.llvm.org/show_bug.cgi?id=42446
-RUN --mount=type=bind,from=binutils-src,source=/binutils-src,target=/tmp/binutils-src \
-    --mount=type=bind,source=./base/build-binutils.sh,target=/tmp/build-binutils.sh <<EOF
-case "${RUST_TARGET}" in
-    sparc64-*) CC_TARGET="$(</CC_TARGET)" /tmp/build-binutils.sh ;;
-esac
-EOF
-
 COPY --from=sysroot /sysroot/. "${SYSROOT_DIR}"
 
 RUN --mount=type=bind,source=./clang-cross.sh,target=/tmp/clang-cross.sh <<EOF
-case "${RUST_TARGET}" in
-    sparc64-*)
-        # sparc64-unknown-openbsd uses libstdc++ and libgcc (https://github.com/rust-lang/rust/pull/63595)
-        gcc_version=4.2.1
-        # export CFLAGS_LAST="-stdlib=libstdc++"
-        # export CXXFLAGS="-I\"\${toolchain_dir}\"/${RUST_TARGET}/usr/include/g++ -I\"\${toolchain_dir}\"/${RUST_TARGET}/usr/include/g++/${RUST_TARGET}${OPENBSD_VERSION}"
-        # export CXXFLAGS_LAST="-stdlib=libstdc++ -lstdc++ -lgcc"
-        COMMON_FLAGS="--ld-path=\"\${toolchain_dir}\"/bin/$(</CC_TARGET)-ld -L\"\${toolchain_dir}\"/${RUST_TARGET}/usr/lib -L\"\${toolchain_dir}\"/${RUST_TARGET}/usr/lib/gcc-lib/${RUST_TARGET}${OPENBSD_VERSION}/${gcc_version} -B\"\${toolchain_dir}\"/${RUST_TARGET}/usr/lib/gcc-lib/${RUST_TARGET}${OPENBSD_VERSION}/${gcc_version}" \
-            /tmp/clang-cross.sh
-        ;;
-    *)
-        COMMON_FLAGS="-fuse-ld=lld -L\"\${toolchain_dir}\"/${RUST_TARGET}/usr/lib" \
-            /tmp/clang-cross.sh
-        ;;
-esac
+COMMON_FLAGS="-fuse-ld=lld -L\"\${toolchain_dir}\"/${RUST_TARGET}/usr/lib" \
+    /tmp/clang-cross.sh
 EOF
 
-FROM ghcr.io/taiki-e/build-base:ubuntu-"${UBUNTU_VERSION}" AS test-base
+FROM ghcr.io/taiki-e/build-base:ubuntu-26.04 AS test-base
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
 ARG DEBIAN_FRONTEND=noninteractive
 RUN --mount=type=bind,source=./test-base.sh,target=/tmp/test-base.sh \

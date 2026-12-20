@@ -215,7 +215,7 @@ See also [setup-cross-toolchain-action](https://github.com/taiki-e/setup-cross-t
 | openbsd [1] | N/A | host | ✓ (libc++) [2] | | [1] |
 
 [1] See target list below for details<br>
-[2] Except for aarch64-unknown-openbsd and sparc64-unknown-openbsd<br>
+[2] OpenBSD 8.0's libc++ requires Clang 20+<br>
 
 ([Dockerfile](docker/openbsd.Dockerfile))
 
@@ -223,13 +223,13 @@ See also [setup-cross-toolchain-action](https://github.com/taiki-e/setup-cross-t
 
 | target | version | host |
 | ------ | ------- | ---- |
-| `aarch64-unknown-openbsd` (tier3) | 7.6 (default), 7.7 | Linux (any arch, any libc) |
-| `i686-unknown-openbsd` (tier3) | 7.6 (default), 7.7 | Linux (any arch, any libc) |
-| `powerpc-unknown-openbsd` (tier3) | 7.6 (default), 7.7 | Linux (any arch, any libc) |
-| `powerpc64-unknown-openbsd` (tier3) | 7.6 (default), 7.7 | Linux (any arch, any libc) |
-| `riscv64gc-unknown-openbsd` (tier3) | 7.6 (default), 7.7 | Linux (any arch, any libc) |
-| `sparc64-unknown-openbsd` (tier3) | 7.6 (default), 7.7 | x86_64/aarch64 Linux (any libc) |
-| `x86_64-unknown-openbsd` (tier3) | 7.6 (default), 7.7 | Linux (any arch, any libc) |
+| `aarch64-unknown-openbsd` (tier3) | 8.0 | Linux (any arch, any libc) |
+| `i686-unknown-openbsd` (tier3) | 8.0 | Linux (any arch, any libc) |
+| `powerpc-unknown-openbsd` (tier3) | 8.0 | Linux (any arch, any libc) |
+| `powerpc64-unknown-openbsd` (tier3) | 8.0 | Linux (any arch, any libc) |
+| `riscv64gc-unknown-openbsd` (tier3) | 8.0 | Linux (any arch, any libc) |
+| `sparc64-unknown-openbsd` (tier3) | 8.0 | x86_64/aarch64 Linux (any libc) |
+| `x86_64-unknown-openbsd` (tier3) | 8.0 | Linux (any arch, any libc) |
 
 ### DragonFly BSD
 

@@ -196,9 +196,9 @@ for target in "${targets[@]}"; do
         openbsd_versions=("${OPENBSD_VERSION}")
       else
         # NB: When updating this, the reminder to update tools/build-docker.sh.
-        openbsd_versions=("7.6" "7.7")
+        openbsd_versions=("8.0")
       fi
-      default_openbsd_version="7.6"
+      default_openbsd_version="8.0"
       for openbsd_version in "${openbsd_versions[@]}"; do
         docker_manifest "${target}" "${openbsd_version}" "${default_openbsd_version}"
       done

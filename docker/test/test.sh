@@ -234,10 +234,8 @@ esac
 no_cpp=''
 case "${RUST_TARGET}" in
   # TODO(android):
-  # TODO(aarch64-unknown-openbsd): Clang segfault
-  # TODO(sparc64-unknown-openbsd): error: undefined symbol: main
   # TODO(wasm32-wasip1-threads): not output # This mode of WASI does not have threads enabled
-  arm*-android* | thumb*-android* | i686-*-android* | aarch64-unknown-openbsd | sparc64-unknown-openbsd | wasm32-wasip1-threads) no_cpp=1 ;;
+  arm*-android* | thumb*-android* | i686-*-android* | wasm32-wasip1-threads) no_cpp=1 ;;
   # TODO(redox): /x86_64-unknown-redox/x86_64-unknown-redox/include/bits/wchar.h:12:28: error: cannot combine with previous 'int' declaration specifier
   *-redox*)
     case "${cc}" in
@@ -259,12 +257,6 @@ case "${RUST_TARGET}" in
 esac
 # Whether or not to build the test.
 no_build_test=''
-case "${RUST_TARGET}" in
-  # TODO(sparc64-unknown-openbsd):
-  #     /sparc64-unknown-openbsd/bin/sparc64-unknown-openbsd7.0-ld: /sparc64-unknown-openbsd/sparc64-unknown-openbsd/usr/lib/libm.a(s_fmin.o): in function `*_libm_fmin':
-  #         /usr/src/lib/libm/src/s_fmin.c:35: undefined reference to `__isnan'
-  sparc64-unknown-openbsd) no_build_test=1 ;;
-esac
 # Whether or not to run the compiled binaries.
 no_run=1
 case "${RUST_TARGET}" in
@@ -312,6 +304,9 @@ if [[ -f /BUILD_STD ]]; then
       ;;
     # LLVM 23's MipsAsmPrinter traps on f64 to i64 casts at opt-level 0.
     mipsisa32r6-unknown-linux-gnu | mipsisa32r6el-unknown-linux-gnu) export CARGO_PROFILE_DEV_OPT_LEVEL=1 ;;
+    # LLD before 24 cannot link R_SPARC_64 relocations in PIEs.
+    # https://github.com/llvm/llvm-project/pull/212155
+    sparc64-unknown-openbsd) export RUSTFLAGS="${RUSTFLAGS} -C link-arg=-Wl,-no-pie" ;;
   esac
 fi
 
@@ -956,6 +951,10 @@ case "${RUST_TARGET}" in
         file_info_pat+=('(SYSV|GNU/Linux)')
         file_header_pat+=('OS/ABI:\s+UNIX - (System V|GNU)')
         ;;
+      *-openbsd*)
+        file_info_pat+=('OpenBSD')
+        file_header_pat+=('OS/ABI:\s+UNIX - OpenBSD')
+        ;;
       *)
         file_info_pat+=('SYSV')
         file_header_pat+=('OS/ABI:\s+UNIX - System V')
@@ -1056,16 +1055,7 @@ case "${RUST_TARGET}" in
       *-openbsd*)
         for bin in "${out_dir}"/*; do
           if [[ -x "${bin}" ]]; then
-            case "${RUST_TARGET}" in
-              sparc64-*)
-                if [[ "${bin}" == *".out" ]]; then
-                  assert_file_info 'statically linked' "${bin}"
-                else
-                  assert_file_info 'interpreter /usr/libexec/ld\.so' "${bin}"
-                fi
-                ;;
-              *) assert_file_info 'interpreter /usr/libexec/ld\.so' "${bin}" ;;
-            esac
+            assert_file_info 'interpreter /usr/libexec/ld\.so' "${bin}"
             # version info is not included
             assert_file_info "for OpenBSD" "${bin}"
           fi
