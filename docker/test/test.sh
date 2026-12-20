@@ -305,6 +305,8 @@ if [[ -f /BUILD_STD ]]; then
       export RUSTFLAGS="${RUSTFLAGS:-} -C link-args=-lclang_rt.builtins-hexagon"
       build_std+=(-Z build-std-features="panic-unwind,llvm-libunwind")
       ;;
+    # LLVM 23's MipsAsmPrinter traps on f64 to i64 casts at opt-level 0.
+    mipsisa32r6-unknown-linux-gnu | mipsisa32r6el-unknown-linux-gnu) export CARGO_PROFILE_DEV_OPT_LEVEL=1 ;;
   esac
 fi
 
