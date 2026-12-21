@@ -206,6 +206,7 @@ See also [setup-cross-toolchain-action](https://github.com/taiki-e/setup-cross-t
 | `i686-unknown-netbsd` (tier3) | 10.2 (default), 11.1 |
 | `mipsel-unknown-netbsd` (tier3) | 10.2 (default), 11.1 |
 | `powerpc-unknown-netbsd` (tier3) | 10.2 (default), 11.1 |
+| `riscv64gc-unknown-netbsd` (tier3) | 11.1 (default) |
 | `sparc64-unknown-netbsd` (tier3) | 10.2 (default), 11.1 |
 | `x86_64-unknown-netbsd` | 10.2 (default), 11.1 |
 

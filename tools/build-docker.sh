@@ -301,6 +301,8 @@ for target in "${targets[@]}"; do
     *-netbsd*)
       if [[ -n "${NETBSD_VERSION:-}" ]]; then
         netbsd_versions=("${NETBSD_VERSION}")
+      elif [[ "${target}" == riscv64* ]]; then
+        netbsd_versions=("11")
       else
         # NetBSD have binary compatibility with previous releases.
         # Therefore, the default is the minimum supported version.
@@ -317,7 +319,10 @@ for target in "${targets[@]}"; do
         # NB: When updating this, the reminder to update docker/base/build-docker.sh, tools/docker-manifest.sh, and README.md.
         netbsd_versions=("10" "11")
       fi
-      default_netbsd_version=10
+      case "${target}" in
+        riscv64*) default_netbsd_version=11 ;;
+        *) default_netbsd_version=10 ;;
+      esac
       for netbsd_version in "${netbsd_versions[@]}"; do
         build "netbsd" "${target}" "${netbsd_version%%.*}" "${default_netbsd_version}" \
           --build-arg "NETBSD_VERSION=${netbsd_version}"

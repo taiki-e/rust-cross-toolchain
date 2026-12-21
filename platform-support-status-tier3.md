@@ -166,7 +166,7 @@ See [platform-support-status.md](platform-support-status.md) for Tier 1 & Tier 2
 - [ ] riscv64gc-unknown-fuchsia
 - [ ] riscv64gc-unknown-hermit
 - [ ] riscv64gc-unknown-managarm-mlibc
-- [ ] riscv64gc-unknown-netbsd
+- [x] riscv64gc-unknown-netbsd
 - [ ] riscv64gc-unknown-nuttx-elf
 - [x] riscv64gc-unknown-openbsd
 - [ ] riscv64gc-unknown-redox

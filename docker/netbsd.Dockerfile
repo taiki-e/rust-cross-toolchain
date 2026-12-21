@@ -47,6 +47,13 @@ if [[ "${NETBSD_VERSION}" == "8"* ]]; then
     export CXXFLAGS="-std=c++14 ${CXXFLAGS}"
 fi
 export COMMON_FLAGS="-L\"\${toolchain_dir}\"/${RUST_TARGET}/lib -L\"\${toolchain_dir}\"/${RUST_TARGET}/usr/lib"
+if [[ "${RUST_TARGET}" == riscv64* ]]; then
+    COMMON_FLAGS+=" -march=rv64gc -mabi=lp64d --ld-path=\"\${toolchain_dir}\"/bin/riscv64--netbsd-ld"
+    # Clang omits the values required by <sys/common_wchar_limits.h>
+    # and uses unsigned wint_t on RISC-V. Match NetBSD GCC's signed int.
+    COMMON_FLAGS+=" -U__WINT_TYPE__ -D__WINT_TYPE__=int -U__WINT_UNSIGNED__ -U__WINT_MAX__ -D__WINT_MAX__=__INT_MAX__"
+    COMMON_FLAGS+=" -U__WCHAR_MIN__ '-D__WCHAR_MIN__=(-__WCHAR_MAX__-1)' -U__WINT_MIN__ '-D__WINT_MIN__=(-__WINT_MAX__-1)'"
+fi
 /tmp/clang-cross.sh
 EOF
 

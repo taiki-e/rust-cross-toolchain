@@ -181,11 +181,16 @@ for target in "${targets[@]}"; do
     *-netbsd*)
       if [[ -n "${NETBSD_VERSION:-}" ]]; then
         netbsd_versions=("${NETBSD_VERSION}")
+      elif [[ "${target}" == riscv64gc* ]]; then
+        netbsd_versions=("11")
       else
         # NB: When updating this, the reminder to update tools/build-docker.sh.
         netbsd_versions=("10" "11")
       fi
-      default_netbsd_version=10
+      case "${target}" in
+        riscv64*) default_netbsd_version=11 ;;
+        *) default_netbsd_version=10 ;;
+      esac
       for netbsd_version in "${netbsd_versions[@]}"; do
         docker_manifest "${target}" "${netbsd_version%%.*}" "${default_netbsd_version}"
       done

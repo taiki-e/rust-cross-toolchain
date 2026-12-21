@@ -181,8 +181,8 @@ netbsd_targets=(
   i686-unknown-netbsd         # tier3
   mipsel-unknown-netbsd       # tier3
   powerpc-unknown-netbsd      # tier3
-  # riscv64gc-unknown-netbsd # tier3 # TODO: not found in NetBSD 8/9/10
-  sparc64-unknown-netbsd # tier3
+  riscv64gc-unknown-netbsd    # tier3
+  sparc64-unknown-netbsd      # tier3
   x86_64-unknown-netbsd
 )
 # OpenBSD
