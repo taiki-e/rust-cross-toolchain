@@ -2,13 +2,13 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 
 # Refs:
-# - https://github.com/rust-lang/rust/blob/1.84.0/src/ci/docker/host-x86_64/dist-various-2/build-solaris-toolchain.sh
+# - https://github.com/rust-lang/rust/blob/8ae7ca0a51be90c1cd330b90fb331f7c77538d80/src/ci/docker/scripts/solaris-toolchain.sh
 
 ARG UBUNTU_VERSION=24.04
 
-ARG SOLARIS_VERSION=2.10
+ARG SOLARIS_VERSION=2.11
 # https://ftp.gnu.org/gnu/binutils
-ARG BINUTILS_VERSION=2.33.1
+ARG BINUTILS_VERSION=2.44
 # https://ftp.gnu.org/gnu/gcc
 ARG GCC_VERSION=8.5.0
 
@@ -16,8 +16,14 @@ FROM ghcr.io/taiki-e/downloader AS binutils-src
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
 ARG BINUTILS_VERSION
 RUN mkdir -p -- /binutils-src
-RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://ftp.gnu.org/gnu/binutils/binutils-${BINUTILS_VERSION}.tar.xz" \
-        | tar xJf - --strip-components 1 -C /binutils-src
+RUN <<EOF
+curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://ci-mirrors.rust-lang.org/rustc/binutils-${BINUTILS_VERSION}.tar.xz" -o /binutils.tar.xz
+sha256sum -c - <<<"ce2017e059d63e67ddb9240e9d4ec49c2893605035cd60e92ad53177f4377237  /binutils.tar.xz"
+tar xf /binutils.tar.xz --strip-components 1 -C /binutils-src
+# Apply Rust's workaround for https://github.com/rust-lang/rust/issues/137997.
+sed -i 's/|| (vernum > 1$/|| (vernum > 1 \&\& strcmp(name, "logb") != 0/' /binutils-src/bfd/elflink.c
+grep -Fq '|| (vernum > 1 && strcmp(name, "logb") != 0' /binutils-src/bfd/elflink.c
+EOF
 FROM ghcr.io/taiki-e/downloader AS gcc-src
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
 ARG GCC_VERSION
@@ -25,77 +31,26 @@ RUN mkdir -p -- /gcc-src
 RUN curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://ftp.gnu.org/gnu/gcc/gcc-${GCC_VERSION}/gcc-${GCC_VERSION}.tar.xz" \
         | tar xJf - --strip-components 1 -C /gcc-src
 
-FROM ghcr.io/taiki-e/build-base:ubuntu-"${UBUNTU_VERSION}"-slim AS sysroot
+FROM ghcr.io/taiki-e/downloader AS sysroot
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
-ARG DEBIAN_FRONTEND=noninteractive
 ARG RUST_TARGET
-RUN mkdir -p -- /tmp/sysroot
-WORKDIR /tmp/sysroot
+RUN mkdir -p -- /sysroot
 RUN <<EOF
 case "${RUST_TARGET}" in
-    x86_64*) dpkg_arch=solaris-i386 ;;
-    sparcv9-*) dpkg_arch=solaris-sparc ;;
+    x86_64-pc-solaris)
+        mach=i386
+        sha256=e82b78c14464cc2dc71f3cdab312df3dd63441d7c23eeeaf34d41d8b947688d3
+        ;;
+    sparcv9-sun-solaris)
+        mach=sparc
+        sha256=e249a7ef781b9b3297419bd014fa0574800703981d84e113d6af3a897a8b4ffc
+        ;;
     *) printf >&2 'unrecognized target %s\n' "'${RUST_TARGET}'" && exit 1 ;;
 esac
-apt-key adv --batch --yes --keyserver keyserver.ubuntu.com --recv-keys 74DA7924C5513486
-printf 'deb https://apt.dilos.org/dilos dilos2 main\n' >/etc/apt/sources.list.d/dilos.list
-dpkg --add-architecture "${dpkg_arch}"
-apt-get -o Acquire::Retries=10 -qq update
-apt-get -o Acquire::Retries=10 -o Dpkg::Use-Pty=0 install -y --download-only --no-install-recommends \
-    "libc:${dpkg_arch}" \
-    "liblgrp:${dpkg_arch}" \
-    "libm-dev:${dpkg_arch}" \
-    "libpthread:${dpkg_arch}" \
-    "libresolv:${dpkg_arch}" \
-    "librt:${dpkg_arch}" \
-    "libsendfile:${dpkg_arch}" \
-    "libsocket:${dpkg_arch}" \
-    "system-crt:${dpkg_arch}" \
-    "system-header:${dpkg_arch}"
-ls -- /var/cache/apt/archives/
-set +x
-for deb in /var/cache/apt/archives/*"${dpkg_arch}.deb"; do
-    dpkg -x "${deb}" .
-    rm -- "${deb}"
-done
-apt-get clean
+curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://ci-mirrors.rust-lang.org/rustc/solaris-11.4.42.111.0-${mach}-sysroot-v2025-02-21.tar.bz2" -o /sysroot.tar.bz2
+sha256sum -c - <<<"${sha256}  /sysroot.tar.bz2"
+tar xf /sysroot.tar.bz2 -C /sysroot
 EOF
-# The -dev packages are not available from the apt repository we're using.
-# However, those packages are just symlinks from *.so to *.so.<version>.
-# This makes all those symlinks.
-RUN <<EOF
-set +x
-# shellcheck disable=SC2044
-for lib in $(find . -name '*.so.*'); do
-    target="${lib%.so.*}.so"
-    ln -s -- "${lib##*/}" "${target}" || printf 'warning: silenced error symlinking %s\n' "${lib}"
-done
-EOF
-# Remove Solaris 11 functions that are optionally used by libbacktrace.
-# This is for Solaris 10 compatibility.
-RUN <<EOF
-rm -- usr/include/link.h
-patch -p0 <<'EOF2'
---- usr/include/string.h
-+++ usr/include/string10.h
-@@ -93 +92,0 @@
--extern size_t strnlen(const char *, size_t);
-EOF2
-EOF
-RUN <<EOF
-case "${RUST_TARGET}" in
-    x86_64*) lib_arch=amd64 ;;
-    sparcv9-*) lib_arch=sparcv9 ;;
-    *) printf >&2 'unrecognized target %s\n' "'${RUST_TARGET}'" && exit 1 ;;
-esac
-mkdir -p -- /sysroot/{usr,lib}
-mv -- usr/include /sysroot/usr/include
-mv -- usr/lib/"${lib_arch}"/* /sysroot/lib
-mv -- lib/"${lib_arch}"/* /sysroot/lib
-ln -s -- usr/include /sysroot/sys-include
-ln -s -- usr/include /sysroot/include
-EOF
-WORKDIR /
 
 FROM ghcr.io/taiki-e/build-base:ubuntu-"${UBUNTU_VERSION}"-slim AS builder
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
@@ -111,7 +66,7 @@ ARG SYSROOT_DIR="${TOOLCHAIN_DIR}/${RUST_TARGET}"
 RUN mkdir -p -- "${TOOLCHAIN_DIR}"
 ARG SOLARIS_VERSION
 RUN <<EOF
-cc_target="${RUST_TARGET}${SOLARIS_VERSION}"
+cc_target="${RUST_TARGET%%-*}-pc-solaris${SOLARIS_VERSION}"
 printf '%s\n' "${cc_target}" >/CC_TARGET
 CDPATH='' cd -P -- "${TOOLCHAIN_DIR}"
 mkdir -p -- "${cc_target}"
@@ -156,10 +111,11 @@ set +C
     --disable-lto \
     --disable-multilib \
     --disable-nls \
+    --disable-shared \
     --enable-languages=c,c++,fortran \
+    --enable-tls \
     &>build.log || (tail <build.log -5000 && exit 1)
 make -j"$(nproc)" &>build.log || (tail <build.log -5000 && exit 1)
-make -p "${TOOLCHAIN_DIR}" &>build.log || (tail <build.log -5000 && exit 1)
 make install &>build.log || (tail <build.log -5000 && exit 1)
 EOF
 

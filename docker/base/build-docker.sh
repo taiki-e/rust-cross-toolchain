@@ -130,11 +130,16 @@ case "${target}" in
   *-netbsd*)
     if [[ -n "${NETBSD_VERSION:-}" ]]; then
       netbsd_versions=("${NETBSD_VERSION}")
+    elif [[ "${target}" == riscv64gc-unknown-netbsd ]]; then
+      netbsd_versions=("11.1")
     else
       # NB: When updating this, the reminder to update tools/build-docker.sh.
       netbsd_versions=("10.2" "11.1")
     fi
     for netbsd_version in "${netbsd_versions[@]}"; do
+      if [[ "${target}" == riscv64gc-unknown-netbsd && "${netbsd_version%%.*}" -lt 11 ]]; then
+        bail "${target} requires NetBSD 11 or later"
+      fi
       build "netbsd" "${target}" "${netbsd_version%%.*}" \
         --build-arg "NETBSD_VERSION=${netbsd_version}"
     done

@@ -2,18 +2,14 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 
 # Refs:
-# - https://github.com/rust-lang/rust/blob/1.84.0/src/ci/docker/scripts/illumos-toolchain.sh
+# - https://github.com/rust-lang/rust/blob/57dc51ee0d820dddb830ae2d56aab10c847a2388/src/ci/docker/scripts/illumos-toolchain.sh
 # - https://github.com/illumos/sysroot
 
 ARG UBUNTU_VERSION=24.04
 
 # https://github.com/illumos/sysroot/releases
-ARG SYSROOT_VERSION=20181213-de6af22ae73b-v1
-# I guess illumos was originally based on solaris10, but it looks like they
-# didn't against when gcc9 obsoleted solaris10. So using solaris11 here is
-# probably ok, but for now, use the same as rust-lang/rust.
-# https://gcc.gnu.org/legacy-ml/gcc/2018-10/msg00139.html
-# https://github.com/rust-lang/rust/blob/1.84.0/src/ci/docker/scripts/illumos-toolchain.sh#L21
+ARG SYSROOT_VERSION=20210501-e0b4275f34-v0
+# Match the GCC target used by rust-lang/rust for illumos.
 ARG SOLARIS_VERSION=2.10
 # https://ftp.gnu.org/gnu/binutils
 ARG BINUTILS_VERSION=2.40
@@ -38,8 +34,9 @@ SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
 ARG SYSROOT_VERSION
 RUN mkdir -p -- /sysroot
 RUN <<EOF
-curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://github.com/illumos/sysroot/releases/download/${SYSROOT_VERSION}/illumos-sysroot-i386-${SYSROOT_VERSION}.tar.gz" \
-    | tar xzf - -C /sysroot
+curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://ci-mirrors.rust-lang.org/rustc/illumos-sysroot-i386-${SYSROOT_VERSION}.tar.gz" -o /sysroot.tar.gz
+sha256sum -c - <<<"28d8f4f6d84331ff1e99ac3d68b917cf8174897a5c00171c5e493253eb1587f6  /sysroot.tar.gz"
+tar xf /sysroot.tar.gz -C /sysroot
 EOF
 
 FROM ghcr.io/taiki-e/build-base:ubuntu-"${UBUNTU_VERSION}"-slim AS builder
