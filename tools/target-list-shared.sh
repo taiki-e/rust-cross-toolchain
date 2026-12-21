@@ -241,7 +241,7 @@ wasi_targets=(
   wasm32-wasip1
   wasm32-wasip1-threads
   wasm32-wasip2
-  # wasm32-wasip3 # TODO
+  wasm32-wasip3
 )
 web_targets=(
   # wasm32-webp2 # tier3, TODO

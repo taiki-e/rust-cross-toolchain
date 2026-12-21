@@ -101,7 +101,7 @@ See [platform-support-status-tier3.md](platform-support-status-tier3.md) for Tie
 - [x] wasm32-wasip1
 - [x] wasm32-wasip1-threads
 - [x] wasm32-wasip2
-- [ ] wasm32-wasip3
+- [x] wasm32-wasip3
 - [ ] wasm32v1-none
 - [ ] x86_64-apple-darwin
 - [ ] x86_64-apple-ios

@@ -34,6 +34,11 @@ cargo_out_dir() {
     inputs | fromjson? | select(.reason == "build-script-executed" and .package_id == $id).out_dir
   ' cargo-messages.jsonl
 }
+can_run_binary() {
+  # wasm-component-ld writes WASIp3 components without the executable bit.
+  [[ -n "${runner}" ]] && [[ -x "$1" || "${RUST_TARGET}" == wasm32-wasip3 ]] || return 1
+}
+
 assert_file_info() {
   local pat="$1"
   shift
@@ -431,7 +436,7 @@ EOF
       arm* | thumb* | mips-unknown-linux-uclibc | mipsel-unknown-linux-uclibc) ;;
       *) cp -- "${bin}" "${out_dir}" ;;
     esac
-    if [[ -n "${runner}" ]] && [[ -x "${bin}" ]]; then
+    if can_run_binary "${bin}"; then
       x "${runner}" "${bin}" | grep -E "^Hello C!"
     fi
   fi
@@ -448,7 +453,7 @@ EOF
         arm* | thumb* | mips-unknown-linux-uclibc | mipsel-unknown-linux-uclibc) ;;
         *) cp -- "${bin}" "${out_dir}" ;;
       esac
-      if [[ -n "${runner}" ]] && [[ -x "${bin}" ]]; then
+      if can_run_binary "${bin}"; then
         x "${runner}" "${bin}" | grep -E "^Hello C\+\+!"
       fi
     fi
@@ -528,7 +533,7 @@ EOF
     fi
   fi
   bin="${PWD}/target/${RUST_TARGET}/${build_mode}/rust${rust_bin_separator}test${exe}"
-  if [[ -n "${runner}" ]] && [[ -x "${bin}" ]]; then
+  if can_run_binary "${bin}"; then
     x "${runner}" "${bin}" | tee -- run.log
     if ! grep -Eq '^Hello Rust!' run.log; then
       bail

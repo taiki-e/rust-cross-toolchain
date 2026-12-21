@@ -146,7 +146,7 @@ EOF
     ;;
 esac
 case "${RUST_TARGET}" in
-  *-emscripten* | *-none*) ;;
+  *-emscripten* | *-none* | wasm32-wasip3) ;;
   *)
     cat >>"${env_path}" <<EOF
 export CARGO_TARGET_${rust_target_upper}_LINKER=${target_linker}
@@ -581,6 +581,7 @@ EOF
     runner="${RUST_TARGET}-runner"
     wasi_options=''
     case "${RUST_TARGET}" in
+      wasm32-wasip3) wasi_options+=' -S p3' ;;
       *-threads) wasi_options+=' -S threads' ;;
     esac
     # stack-switching is not supported on non-x64: https://github.com/bytecodealliance/wasmtime/issues/10248
