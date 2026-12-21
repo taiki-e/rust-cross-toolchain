@@ -131,8 +131,8 @@ jobs:
       packages: write # for pushing to ghcr
     steps:
       - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1.4.2
-      - uses: taiki-e/github-actions/free-device-space@d5f44f5388e7b81733e9d2117de735eba19057d0 # 2026.12.19
-      - uses: taiki-e/github-actions/setup-docker@d5f44f5388e7b81733e9d2117de735eba19057d0 # 2026.12.19
+      - uses: taiki-e/github-actions/free-device-space@a9c52336cfa695d0d15adbfbbcf38f6cd28f5de2 # 2026.12.21
+      - uses: taiki-e/github-actions/setup-docker@a9c52336cfa695d0d15adbfbbcf38f6cd28f5de2 # 2026.12.21
         with:
           qemu: false
       - run: |
