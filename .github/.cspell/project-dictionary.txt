@@ -113,7 +113,6 @@ solarish
 startswith
 stdarch
 stdlib
-sysconf
 syssrc
 SYSV
 TOOLDIR

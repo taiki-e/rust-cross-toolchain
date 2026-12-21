@@ -248,7 +248,7 @@ See also [setup-cross-toolchain-action](https://github.com/taiki-e/setup-cross-t
 
 | libc | GCC | Clang | C++ | test | host |
 | ---- | --- | ----- | --- | ---- | ---- |
-| solaris 2.10 | 8.5.0 | | ✓ (libstdc++) | | x86_64 Linux (any libc) |
+| Solaris 11.4.42.111.0 | 8.5.0 | | ✓ (libstdc++) | | x86_64 Linux (any libc) |
 
 ([Dockerfile](docker/solaris.Dockerfile))
 
@@ -261,7 +261,7 @@ See also [setup-cross-toolchain-action](https://github.com/taiki-e/setup-cross-t
 
 | libc | GCC | Clang | C++ | test | host |
 | ---- | --- | ----- | --- | ---- | ---- |
-| solaris 2.10 | 8.5.0 | host | ✓ (libstdc++) | | x86_64 Linux (any libc) |
+| illumos 20210501 | 8.5.0 | host | ✓ (libstdc++) | | x86_64 Linux (any libc) |
 
 ([Dockerfile](docker/illumos.Dockerfile))
 

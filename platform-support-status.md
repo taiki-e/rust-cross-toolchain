@@ -81,7 +81,7 @@ See [platform-support-status-tier3.md](platform-support-status-tier3.md) for Tie
 - [x] riscv64imac-unknown-none-elf
 - [x] s390x-unknown-linux-gnu
 - [x] sparc64-unknown-linux-gnu
-- [ ] sparcv9-sun-solaris
+- [x] sparcv9-sun-solaris
 - [x] thumbv6m-none-eabi
 - [ ] thumbv7a-none-eabi
 - [ ] thumbv7a-none-eabihf
@@ -108,7 +108,7 @@ See [platform-support-status-tier3.md](platform-support-status-tier3.md) for Tie
 - [ ] x86_64-apple-ios-macabi
 - [ ] x86_64-fortanix-unknown-sgx
 - [x] x86_64-linux-android
-- [ ] x86_64-pc-solaris
+- [x] x86_64-pc-solaris
 - [x] x86_64-pc-windows-gnu
 - [x] x86_64-pc-windows-gnullvm
 - [ ] x86_64-pc-windows-msvc

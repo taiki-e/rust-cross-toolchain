@@ -52,8 +52,7 @@ jobs:
           - target: dragonfly
           - target: dragonfly
             os: ubuntu-24.04-arm
-          # TODO: undefined reference to `__sysconf_xpg7'/'__xnet7_socket'
-          # - target: solaris
+          - target: solaris
           - target: illumos
           # TODO: undefined reference to `setsid'
           # - target: redox

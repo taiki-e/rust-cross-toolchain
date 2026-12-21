@@ -201,9 +201,8 @@ dragonfly_targets=(
 )
 # Solaris
 solaris_targets=(
-  # TODO: undefined reference to `__sysconf_xpg7'/'__xnet7_socket'
-  # sparcv9-sun-solaris
-  # x86_64-pc-solaris
+  sparcv9-sun-solaris
+  x86_64-pc-solaris
 )
 # illumos
 illumos_targets=(
