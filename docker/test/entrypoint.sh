@@ -624,6 +624,11 @@ EOF
             for bin in wine wineserver wine-preloader; do
               sed -Ei "s/qemu-${qemu_arch}-static/qemu-${qemu_arch}/g" "${wine_root}/bin/${bin}"
             done
+            # Wine's MAP_FIXED reservation at 0x7ffffe000000 can overwrite QEMU's
+            # own mappings. Reserve a separate guest address space so this
+            # optional mapping fails, which Wine already handles on ARM64.
+            # https://github.com/wine-mirror/wine/blob/wine-10.2/loader/preloader.c#L1445-L1457
+            sed -Ei "2i export QEMU_RESERVED_VA=\"\${QEMU_RESERVED_VA:-1024G}\"" "${wine_root}/bin/wine-preloader"
             cp -- "${wine_root}"/lib/ld-linux-aarch64.so.1 /lib/
             [[ -f "${toolchain_dir}/bin/qemu-${qemu_arch}" ]] || cp -- "$(type -P "qemu-${qemu_arch}")" "${toolchain_dir}/bin"
             "qemu-${qemu_arch}" --version
