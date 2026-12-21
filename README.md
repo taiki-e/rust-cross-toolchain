@@ -2,7 +2,7 @@
 
 Toolchains for cross compilation and cross testing for Rust.
 
-See also [setup-cross-toolchain-action](https://github.com/taiki-e/setup-cross-toolchain-action) created based on this project.
+See also [setup-cross-toolchain-action](https://github.com/taiki-e/setup-cross-toolchain-action), which is created based on this project and provides a stable, easy-to-use interface.
 
 - [Platform Support](#platform-support)
   - [Linux (GNU)](#linux-gnu)
