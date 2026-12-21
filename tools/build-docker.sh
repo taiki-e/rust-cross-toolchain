@@ -126,6 +126,26 @@ __build() {
   fi
 }
 
+host_libc() {
+  awk -F ' *[|] *' -v target="$1" -v arch="${arch}" '
+    /^### / { platform = "" }
+    $2 == "libc" || $2 == "target" { column = $(NF - 1) == "host" ? NF - 1 : 0; next }
+    column && /^\| / && $2 !~ /^[-`]/ { platform = $column }
+    index($2, "`" target "`") == 1 || index($0, "- `" target "`") == 1 {
+      host = column && /^\|/ ? $column : platform
+      n = split(host, entries, " / ")
+      for (i = 1; i <= n; i++) {
+        if (entries[i] == "Linux (any arch, any libc)") {
+          print "any libc"
+        } else if (split(entries[i], parts, / Linux \(/) == 2 &&
+                   index("/" parts[1] "/", "/" arch "/") && sub(/\)$/, "", parts[2])) {
+          print parts[2]
+        }
+      }
+    }
+  ' README.md
+}
+
 build() {
   local base="$1"
   local target="$2"
@@ -133,6 +153,11 @@ build() {
   shift
 
   local dockerfile="docker/${base}.Dockerfile"
+  local libc
+  libc=$(host_libc "${target}")
+  if [[ -z "${libc}" || "${libc}" == *$'\n'* ]]; then
+    bail "expected one host libc requirement in README.md for ${target} on ${arch}"
+  fi
   local build_args=(
     # https://specs.opencontainers.org/image-spec/annotations/
     --label "org.opencontainers.image.source=https://github.com/${owner}/rust-cross-toolchain"
@@ -142,6 +167,7 @@ build() {
     --platform "${platform}"
     --build-arg "RUST_TARGET=${target}"
     --build-arg "HOST_ARCH=${docker_arch}"
+    --build-arg "HOST_LIBC=${libc}"
   )
   local tag="${repository}:${target}"
   log_dir="tmp/log/${base}/${target}"

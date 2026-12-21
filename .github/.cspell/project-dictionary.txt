@@ -109,6 +109,7 @@ pkgid
 powerpcspe
 raspi
 rcrt
+RELR
 rmeta
 rtti
 Scrt

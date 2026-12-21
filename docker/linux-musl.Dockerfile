@@ -114,6 +114,7 @@ ARG DEBIAN_FRONTEND=noninteractive
 ARG RUST_TARGET
 COPY --from=builder /"${RUST_TARGET}" /"${RUST_TARGET}"
 ENV PATH="/${RUST_TARGET}/bin:$PATH"
+ARG HOST_LIBC
 RUN /test/check.sh
 RUN <<EOF
 case "${RUST_TARGET}" in

@@ -56,6 +56,7 @@ ENV EM_CACHE="${EMSDK}/upstream/emscripten/cache"
 ENV EMSDK_NODE="${EMSDK}/node/${NODE_VERSION}_64bit/bin/node"
 ENV PATH="${EMSDK}:${EMSDK}/upstream/emscripten:${EMSDK}/node/${NODE_VERSION}_64bit/bin:$PATH"
 COPY --from=builder /"${RUST_TARGET}" /"${RUST_TARGET}"
+ARG HOST_LIBC
 RUN /test/check.sh
 RUN /test/test.sh emcc
 RUN node --version

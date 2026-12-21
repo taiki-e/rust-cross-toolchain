@@ -12,6 +12,44 @@ bail() {
   exit 1
 }
 
+# shellcheck disable=SC2016 # Match literal Markdown backticks.
+glibc_re='^glibc ([0-9]+\.[0-9]+)\+(, ([0-9]+\.[0-9]+)\+ for (`[^`]+`( and `[^`]+`)*))?$'
+if [[ -z "${HOST_LIBC:-}" ]]; then
+  bail 'missing HOST_LIBC build argument (see tools/build-docker.sh)'
+elif [[ "${HOST_LIBC}" == 'any libc' ]]; then
+  host_glibc=''
+elif [[ "${HOST_LIBC}" =~ ${glibc_re} ]]; then
+  host_glibc="${BASH_REMATCH[1]}"
+  tool_glibc="${BASH_REMATCH[3]:-}"
+  tools="${BASH_REMATCH[4]:-}"
+else
+  bail "invalid host libc requirement in README.md: ${HOST_LIBC}"
+fi
+
+check_glibc() {
+  local path="$1" required limit="${host_glibc}"
+  # Read version needs. GLIBC_ABI_DT_RELR was introduced in glibc 2.36.
+  required=$(LC_ALL=C readelf -VW "${path}" \
+    | awk '
+      $2 == "Name:" && $3 ~ /^GLIBC_[0-9.]+$/ { print substr($3, 7) }
+      $2 == "Name:" && $3 == "GLIBC_ABI_DT_RELR" { print "2.36" }
+    ' \
+    | LC_ALL=C sort -Vu | tail -n 1)
+  printf '%s: %s\n' "${path}" "${required}"
+  if [[ -z "${required}" ]]; then
+    return 0
+  fi
+  if [[ -z "${limit}" ]]; then
+    bail "${path} requires glibc ${required}, but README.md specifies any libc"
+  fi
+  if [[ "${tools}" == *"\`${path##*/}\`"* ]]; then
+    limit="${tool_glibc}"
+  fi
+  if ! dpkg --compare-versions "${required}" le "${limit}"; then
+    bail "${path} requires glibc ${required}, but README.md specifies glibc ${limit}+"
+  fi
+}
+
 set -x
 
 toolchain_dir="/${RUST_TARGET}"
@@ -56,9 +94,7 @@ for bin_dir in "${toolchain_dir}/bin" "${toolchain_dir}/${RUST_TARGET}/bin"; do
             esac
             ;;
         esac
-        printf '%s' "${path}: "
-        # https://stackoverflow.com/questions/3436008/how-to-determine-version-of-glibc-glibcxx-binary-will-depend-on
-        objdump -T "${path}" | { grep -F GLIBC_ || true; } | sed -E 's/.*GLIBC_([.0-9]*).*/\1/g' | LC_ALL=C sort -Vu | { tail -1 || true; }
+        check_glibc "${path}"
       fi
     done
     set -x
