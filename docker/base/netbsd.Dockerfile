@@ -111,7 +111,7 @@ case "${RUST_TARGET}" in
     *) cc_target="${RUST_TARGET/-unknown-/--}" ;;
 esac
 printf '%s\n' "${cc_target}" >/CC_TARGET
-cd -- "${TOOLCHAIN_DIR}"
+CDPATH='' cd -P -- "${TOOLCHAIN_DIR}"
 mkdir -p -- "${cc_target}"
 ln -s -- "${cc_target}" "${RUST_TARGET}"
 EOF
@@ -119,7 +119,7 @@ EOF
 COPY --from=sysroot /sysroot/. "${SYSROOT_DIR}"
 # https://www.netbsd.org/docs/guide/en/chap-build.html
 RUN --mount=type=bind,from=build-src,source=/build-src,target=/tmp/build-src,rw <<EOF
-cd -- /tmp/build-src/usr/src
+CDPATH='' cd -P -- /tmp/build-src/usr/src
 ./build.sh list-arch
 case "${RUST_TARGET}" in
     aarch64-*) args=(-m evbarm -a aarch64) ;;
@@ -151,13 +151,13 @@ cc_target=$(</CC_TARGET)
 cat >"${TOOLCHAIN_DIR}/bin/${RUST_TARGET}-gcc" <<EOF2
 #!/bin/sh
 set -eu
-toolchain_dir="\$(cd -- "\$(dirname -- "\$0")"/.. && pwd)"
+toolchain_dir="\$(CDPATH='' cd -P -- "\$(dirname -- "\$0")"/.. && pwd)"
 exec "\${toolchain_dir}"/bin/${cc_target}-gcc${common_flags:-} --sysroot="\${toolchain_dir}"/${RUST_TARGET} "\$@"
 EOF2
 cat >"${TOOLCHAIN_DIR}/bin/${RUST_TARGET}-g++" <<EOF2
 #!/bin/sh
 set -eu
-toolchain_dir="\$(cd -- "\$(dirname -- "\$0")"/.. && pwd)"
+toolchain_dir="\$(CDPATH='' cd -P -- "\$(dirname -- "\$0")"/.. && pwd)"
 exec "\${toolchain_dir}"/bin/${cc_target}-g++${common_flags:-} --sysroot="\${toolchain_dir}"/${RUST_TARGET} "\$@"
 EOF2
 chmod +x "${TOOLCHAIN_DIR}/bin/${RUST_TARGET}-gcc" "${TOOLCHAIN_DIR}/bin/${RUST_TARGET}-g++"

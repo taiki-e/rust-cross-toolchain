@@ -72,7 +72,7 @@ printf '' >"${env_path}"
 cat >"${entrypoint_path}" <<EOF
 #!/bin/sh
 set -eu
-toolchain_dir="\$(cd -- "\$(dirname -- "\$0")"/../../../.. && pwd)"
+toolchain_dir="\$(CDPATH='' cd -P -- "\$(dirname -- "\$0")"/../../../.. && pwd)"
 EOF
 chmod +x "${entrypoint_path}"
 
@@ -426,7 +426,7 @@ case "${RUST_TARGET}" in
     cat >|"${toolchain_dir}/bin/${runner}" <<EOF
 #!/bin/sh
 set -eu
-toolchain_dir="\$(cd -- "\$(dirname -- "\$0")"/.. && pwd)"
+toolchain_dir="\$(CDPATH='' cd -P -- "\$(dirname -- "\$0")"/.. && pwd)"
 exec qemu-${qemu_arch}${qemu_cpu:-}${qemu_ld_prefix:-} "\$@"
 EOF
     chmod +x "${toolchain_dir}/bin/${runner}"
@@ -565,7 +565,7 @@ EOF
         cat >"${toolchain_dir}/bin/${runner_qemu_system}" <<EOF
 #!/bin/sh
 set -eu
-toolchain_dir="\$(cd -- "\$(dirname -- "\$0")"/.. && pwd)"
+toolchain_dir="\$(CDPATH='' cd -P -- "\$(dirname -- "\$0")"/.. && pwd)"
 export QEMU_AUDIO_DRV="${QEMU_AUDIO_DRV:-none}"
 exec qemu-system-${qemu_system_arch} -M ${qemu_machine}${qemu_cpu:-}${qemu_system_extra_args:-} -display none -semihosting -kernel "\$@"
 EOF
@@ -597,7 +597,7 @@ EOF
     cat >"${toolchain_dir}/${runner}" <<EOF
 #!/bin/sh
 set -eu
-toolchain_dir="\$(cd -- "\$(dirname -- "\$0")" && pwd)"
+toolchain_dir="\$(CDPATH='' cd -P -- "\$(dirname -- "\$0")" && pwd)"
 exec "\${toolchain_dir}"/node/${NODE_VERSION}_64bit/bin/node "\$@"
 EOF
     chmod +x "${toolchain_dir}/${runner}"
@@ -640,7 +640,7 @@ EOF
     cat >|"${toolchain_dir}/bin/${runner}" <<EOF
 #!/bin/sh
 set -eu
-toolchain_dir="\$(cd -- "\$(dirname -- "\$0")"/.. && pwd)"
+toolchain_dir="\$(CDPATH='' cd -P -- "\$(dirname -- "\$0")"/.. && pwd)"
 export WINEPATH="${winepath};\${WINEPATH:-}"
 exec ${wine_exe} "\$@"
 EOF

@@ -113,7 +113,7 @@ ARG SOLARIS_VERSION
 RUN <<EOF
 cc_target="${RUST_TARGET}${SOLARIS_VERSION}"
 printf '%s\n' "${cc_target}" >/CC_TARGET
-cd -- "${TOOLCHAIN_DIR}"
+CDPATH='' cd -P -- "${TOOLCHAIN_DIR}"
 mkdir -p -- "${cc_target}"
 ln -s -- "${cc_target}" "${RUST_TARGET}"
 EOF
@@ -135,7 +135,7 @@ export CC="gcc -static --static"
 export CXX="g++ -static --static"
 export LDFLAGS="-s -static --static"
 mkdir -p -- /tmp/gcc-build
-cd -- /tmp/gcc-build
+CDPATH='' cd -P -- /tmp/gcc-build
 set +C
 /tmp/gcc-src/configure \
     --prefix="${TOOLCHAIN_DIR}" \

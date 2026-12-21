@@ -113,7 +113,7 @@ case "${RUST_TARGET}" in
     curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://github.com/loongson/build-tools/releases/download/${toolchain_date}/x86_64-cross-tools-loongarch64-binutils_${binutils_version}-gcc_${gcc_version}-glibc_${glibc_version}.tar.xz" \
       | tar xJf - --strip-components 1 -C "${TOOLCHAIN_DIR}"
     (
-      cd -- "${TOOLCHAIN_DIR}/${RUST_TARGET}"
+      CDPATH='' cd -P -- "${TOOLCHAIN_DIR}/${RUST_TARGET}"
       # for compatibility with old toolchain
       ln -s -- lib lib64
     )
@@ -173,7 +173,7 @@ printf '%s\n' "${apt_target}" >/APT_TARGET
 gcc_version=$(gcc --version | sed -n '1 s/^.*) //p')
 printf '%s\n' "${gcc_version}" >/GCC_VERSION
 mkdir -p -- /tmp/toolchain
-cd -- /tmp/toolchain
+CDPATH='' cd -P -- /tmp/toolchain
 apt-get -o Acquire::Retries=10 -qq update
 packages=("g++-${multilib:+multilib-}${apt_target/_/-}")
 if [[ -z "${multilib:-}" ]]; then

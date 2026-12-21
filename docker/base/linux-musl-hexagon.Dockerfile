@@ -27,7 +27,7 @@ esac
 curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://artifacts.codelinaro.org/artifactory/codelinaro-toolchain-for-hexagon/${LLVM_VERSION}/clang+llvm-${LLVM_VERSION}-cross-hexagon-unknown-linux-musl_${host}.tar.zst" \
     | tar xf - --zstd --strip-components 1 -C /tmp/toolchain
 mv -- /tmp/toolchain/"${host}" "${TOOLCHAIN_DIR}"
-cd -- "${TOOLCHAIN_DIR}"
+CDPATH='' cd -P -- "${TOOLCHAIN_DIR}"
 ln -s -- "target/${RUST_TARGET}" "${RUST_TARGET}"
 EOF
 

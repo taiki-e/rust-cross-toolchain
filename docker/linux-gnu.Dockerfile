@@ -55,13 +55,13 @@ esac
 cat >"${TOOLCHAIN_DIR}/bin/${RUST_TARGET}-gcc" <<EOF2
 #!/bin/sh
 set -eu
-toolchain_dir="\$(cd -- "\$(dirname -- "\$0")"/.. && pwd)"
+toolchain_dir="\$(CDPATH='' cd -P -- "\$(dirname -- "\$0")"/.. && pwd)"
 exec "\${toolchain_dir}"/bin/${apt_target}-gcc ${common_flags} "\$@"
 EOF2
 cat >"${TOOLCHAIN_DIR}/bin/${RUST_TARGET}-g++" <<EOF2
 #!/bin/sh
 set -eu
-toolchain_dir="\$(cd -- "\$(dirname -- "\$0")"/.. && pwd)"
+toolchain_dir="\$(CDPATH='' cd -P -- "\$(dirname -- "\$0")"/.. && pwd)"
 exec "\${toolchain_dir}"/bin/${apt_target}-g++ ${common_flags} "\$@"
 EOF2
 chmod +x "${TOOLCHAIN_DIR}/bin/${RUST_TARGET}-gcc" "${TOOLCHAIN_DIR}/bin/${RUST_TARGET}-g++"

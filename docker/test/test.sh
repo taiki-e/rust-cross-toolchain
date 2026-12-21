@@ -138,7 +138,7 @@ cc="$1"
 test_dir="/tmp/test-${cc}"
 out_dir="${test_dir}/out"
 mkdir -p -- "${out_dir}"
-cd -- "${test_dir}"
+CDPATH='' cd -P -- "${test_dir}"
 cp -R -- /test/fixtures/. ./
 
 case "${cc}" in

@@ -74,7 +74,7 @@ case "${RUST_TARGET}" in
         ;;
 esac
 export CFLAGS="-fPIC -g1 ${CFLAGS:-}"
-cd -- musl-cross-make
+CDPATH='' cd -P -- musl-cross-make
 cat >./config.mak <<EOF2
 OUTPUT = ${TOOLCHAIN_DIR}
 TARGET = ${cc_target}
@@ -143,7 +143,7 @@ case "${RUST_TARGET}" in
     x86_64*) ldso_arch=x86_64 ;;
     *) printf >&2 'unrecognized target %s\n' "'${RUST_TARGET}'" && exit 1 ;;
 esac
-cd -- "${SYSROOT_DIR}/lib"
+CDPATH='' cd -P -- "${SYSROOT_DIR}/lib"
 # shellcheck disable=SC2010
 ls | grep -F '.so'
 ln -sf -- libc.so "ld-musl-${ldso_arch}.so.1"

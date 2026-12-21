@@ -53,7 +53,7 @@ ARG FREEBSD_VERSION
 RUN <<EOF
 cc_target="${RUST_TARGET/riscv64gc/riscv64}${FREEBSD_VERSION%%.*}"
 printf '%s\n' "${cc_target}" >/CC_TARGET
-cd -- "${TOOLCHAIN_DIR}"
+CDPATH='' cd -P -- "${TOOLCHAIN_DIR}"
 mkdir -p -- "${cc_target}"
 ln -s -- "${cc_target}" "${RUST_TARGET}"
 EOF

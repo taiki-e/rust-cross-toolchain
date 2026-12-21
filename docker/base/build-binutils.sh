@@ -14,7 +14,7 @@ export CFLAGS="-g0 -O2 -fPIC ${CFLAGS:-}"
 export CXXFLAGS="-g0 -O2 -fPIC ${CXXFLAGS:-}"
 
 mkdir -p -- /tmp/binutils-build
-cd -- /tmp/binutils-build
+CDPATH='' cd -P -- /tmp/binutils-build
 set +C
 /tmp/binutils-src/configure \
   --prefix="${TOOLCHAIN_DIR}" \

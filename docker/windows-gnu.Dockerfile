@@ -13,7 +13,7 @@ ARG TOOLCHAIN_DIR="/${RUST_TARGET}"
 RUN <<EOF
 arch="${RUST_TARGET%%-*}"
 mkdir -p -- "${TOOLCHAIN_DIR}" "${TOOLCHAIN_DIR}-deb"
-cd -- "${TOOLCHAIN_DIR}-deb"
+CDPATH='' cd -P -- "${TOOLCHAIN_DIR}-deb"
 apt-get -o Acquire::Retries=10 -qq update
 # shellcheck disable=SC2046
 apt-get -o Acquire::Retries=10 -o Dpkg::Use-Pty=0 download $(apt-cache depends --recurse --no-recommends --no-suggests --no-conflicts --no-breaks --no-replaces --no-enhances \
@@ -33,7 +33,7 @@ RUN --mount=type=bind,source=./base/common.sh,target=/tmp/common.sh \
 
 RUN <<EOF
 set +x
-cd -- "${TOOLCHAIN_DIR}/bin"
+CDPATH='' cd -P -- "${TOOLCHAIN_DIR}/bin"
 for tool in "${RUST_TARGET}"-*-posix "$(</CC_TARGET)"-*-posix; do
     link="${tool%-posix}"
     [[ -e "${link}" ]] || ln -s -- "${tool}" "${link}"

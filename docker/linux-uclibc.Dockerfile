@@ -56,7 +56,7 @@ printf '%s\n' "${cc_target}" >/CC_TARGET
 EOF
 
 RUN <<EOF
-cd -- "${TOOLCHAIN_DIR}"
+CDPATH='' cd -P -- "${TOOLCHAIN_DIR}"
 cc_target=$(</CC_TARGET)
 orig_sysroot_dir="${cc_target}/sysroot"
 dest_sysroot_dir="${cc_target}"

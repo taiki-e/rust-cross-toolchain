@@ -93,7 +93,7 @@ esac
 # Get the directory of the toolchain dynamically so that it does not depend on
 # the installation location of the toolchain.
 if [[ "${cflags}${cflags_last}" == *"{toolchain_dir}"* ]] || [[ "${cxxflags}${cxxflags_last}" == *"{toolchain_dir}"* ]]; then
-  get_toolchain_dir="toolchain_dir=\"\$(cd -- \"\$(dirname -- \"\$0\")\"/.. && pwd)\"
+  get_toolchain_dir="toolchain_dir=\"\$(CDPATH='' cd -P -- \"\$(dirname -- \"\$0\")\"/.. && pwd)\"
 "
 fi
 

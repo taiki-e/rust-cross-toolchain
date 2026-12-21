@@ -59,7 +59,7 @@ case "${RUST_TARGET}" in
     *) cc_target="${RUST_TARGET}${OPENBSD_VERSION}" ;;
 esac
 printf '%s\n' "${cc_target}" >/CC_TARGET
-cd -- "${TOOLCHAIN_DIR}"
+CDPATH='' cd -P -- "${TOOLCHAIN_DIR}"
 mkdir -p -- "${cc_target}"
 ln -s -- "${cc_target}" "${RUST_TARGET}"
 EOF

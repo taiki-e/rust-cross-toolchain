@@ -20,7 +20,7 @@ SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
 ARG NDK_VERSION
 RUN <<EOF
 mkdir -p -- /ndk
-cd -- /ndk
+CDPATH='' cd -P -- /ndk
 ndk_file="android-ndk-${NDK_VERSION}-linux.zip"
 curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors -O "https://dl.google.com/android/repository/${ndk_file}"
 unzip -q "${ndk_file}"

@@ -30,7 +30,7 @@ ARG RUST_TARGET
 RUN <<EOF
 cc_target=$(</CC_TARGET)
 gcc_version=$(</GCC_VERSION)
-cd -- "/${cc_target}"
+CDPATH='' cd -P -- "/${cc_target}"
 case "${RUST_TARGET}" in
     *v5te*) ;;
     *)

@@ -30,7 +30,7 @@ curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors "https://git
     | tar xzf - --strip-components 1 -C /wasi-sdk
 EOF
 RUN <<EOF
-cd -- /wasi-sdk
+CDPATH='' cd -P -- /wasi-sdk
 ln -s -- share/wasi-sysroot "${RUST_TARGET}"
 EOF
 
