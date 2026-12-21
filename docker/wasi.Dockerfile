@@ -10,9 +10,9 @@ ARG UBUNTU_VERSION=24.04
 # NB: When updating this, the reminder to update wasi-sdk version in README.md.
 ARG WASI_SDK_VERSION=34.0
 # https://github.com/bytecodealliance/wasmtime/releases
-ARG WASMTIME_VERSION=51.0.2
+ARG WASMTIME_VERSION=52.0.0
 # Use maintained pre-47 version on wasi-threads: https://github.com/bytecodealliance/wasmtime/pull/13558
-ARG WASI_THREADS_WASMTIME_VERSION=36.0.24
+ARG WASI_THREADS_WASMTIME_VERSION=36.0.25
 
 FROM ghcr.io/taiki-e/downloader AS wasi-sdk
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
