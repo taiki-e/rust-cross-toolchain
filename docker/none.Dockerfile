@@ -128,6 +128,9 @@ COPY --from=toolchain /CC_TARGET /
 RUN --mount=type=bind,source=./base/common.sh,target=/tmp/common.sh \
     /tmp/common.sh
 
+RUN --mount=type=bind,source=./qemu.sh,target=/tmp/qemu.sh \
+    USER=1 /tmp/qemu.sh
+
 FROM ghcr.io/taiki-e/build-base:ubuntu-"${UBUNTU_VERSION}" AS test-base
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
 ARG DEBIAN_FRONTEND=noninteractive
@@ -138,7 +141,7 @@ RUN --mount=type=bind,source=./test-base,target=/test-base \
     /test-base/target.sh
 COPY /test /test
 RUN --mount=type=bind,source=./qemu.sh,target=/tmp/qemu.sh \
-    SYSTEM=1 USER=1 /tmp/qemu.sh
+    SYSTEM=1 /tmp/qemu.sh
 
 FROM test-base AS test-relocated
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]

@@ -81,6 +81,9 @@ case "${RUST_TARGET}" in
 esac
 EOF
 
+RUN --mount=type=bind,source=./qemu.sh,target=/tmp/qemu.sh \
+    USER=1 /tmp/qemu.sh
+
 FROM ghcr.io/taiki-e/build-base:ubuntu-"${UBUNTU_VERSION}" AS test-base
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
 ARG DEBIAN_FRONTEND=noninteractive
@@ -90,8 +93,6 @@ ARG RUST_TARGET
 RUN --mount=type=bind,source=./test-base,target=/test-base \
     /test-base/target.sh
 COPY /test /test
-RUN --mount=type=bind,source=./qemu.sh,target=/tmp/qemu.sh \
-    USER=1 /tmp/qemu.sh
 COPY --from=build-libunwind /usr/local/bin/build-libunwind /usr/local/bin/
 
 FROM test-base AS test-relocated

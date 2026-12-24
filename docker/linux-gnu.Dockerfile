@@ -101,6 +101,12 @@ case "${RUST_TARGET}" in
 esac
 EOF
 
+RUN --mount=type=bind,source=./qemu.sh,target=/tmp/qemu.sh <<EOF
+if [[ "${RUST_TARGET}" != x86_64-unknown-linux-gnux32 ]]; then
+    USER=1 /tmp/qemu.sh
+fi
+EOF
+
 FROM ghcr.io/taiki-e/build-base:"${DISTRO}-${DISTRO_VERSION}" AS test-base
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
 ARG DEBIAN_FRONTEND=noninteractive
@@ -111,8 +117,6 @@ ARG RUST_TARGET
 RUN --mount=type=bind,source=./test-base,target=/test-base \
     /test-base/target.sh
 COPY /test /test
-RUN --mount=type=bind,source=./qemu.sh,target=/tmp/qemu.sh \
-    USER=1 /tmp/qemu.sh
 
 FROM test-base AS test-relocated
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]

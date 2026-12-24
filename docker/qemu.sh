@@ -52,6 +52,8 @@ if [[ -n "${USER:-}" ]]; then
     "https://github.com/taiki-e/qemu/releases/download/v${qemu_version}/qemu-user-${host_arch}-linux.tar.zst"
   sha256sum -c - >/dev/null <<<"${qemu_user_hash} *qemu-user.tar.zst"
   zstd -dc qemu-user.tar.zst | tar xf -
-  mv -- qemu-user/bin/qemu-* /usr/bin/
+  mkdir -p -- "${TOOLCHAIN_DIR}"/{bin,share/doc}
+  mv -- qemu-user/bin/qemu-* "${TOOLCHAIN_DIR}"/bin/
+  mv -- qemu-user/share/doc/qemu "${TOOLCHAIN_DIR}/share/doc/qemu-user"
   rm -rf -- ./qemu-user ./qemu-user.tar.zst
 fi

@@ -319,6 +319,7 @@ case "${dpkg_arch##*-}" in
   *) bail "unsupported host architecture '${dpkg_arch}'" ;;
 esac
 case "${RUST_TARGET}" in
+  x86_64-unknown-linux-gnux32) ;;
   *-linux-* | *-android*)
     case "${RUST_TARGET}" in
       aarch64* | arm64*)
@@ -419,8 +420,10 @@ case "${RUST_TARGET}" in
       *-android*) ;;
       *) qemu_ld_prefix=" -L \"\${toolchain_dir}\"/${sysroot_suffix}" ;;
     esac
-    # Include qemu-user in the toolchain, regardless of whether it is actually used by runner.
-    [[ -f "${toolchain_dir}/bin/qemu-${qemu_arch}" ]] || cp -- "$(type -P "qemu-${qemu_arch}")" "${toolchain_dir}/bin"
+    # Remove needless qemu-user binaries.
+    for q in "${toolchain_dir}"/bin/qemu-*; do
+      [[ "${q}" == "${toolchain_dir}/bin/qemu-${qemu_arch}" ]] || rm -- "${q}"
+    done
     "qemu-${qemu_arch}" --version
     runner="${RUST_TARGET}-runner"
     cat >|"${toolchain_dir}/bin/${runner}" <<EOF
@@ -547,8 +550,10 @@ EOF
       # test for a specific CPU, so we allow overrides by user-set QEMU_CPU.
       qemu_cpu=" -cpu \${QEMU_CPU:-${qemu_cpu}}"
     fi
-    # Include qemu-user in the toolchain, regardless of whether it is actually used by runner.
-    [[ -f "${toolchain_dir}/bin/qemu-${qemu_user_arch}" ]] || cp -- "$(type -P "qemu-${qemu_user_arch}")" "${toolchain_dir}/bin"
+    # Remove needless qemu-user binaries.
+    for q in "${toolchain_dir}"/bin/qemu-*; do
+      [[ "${q}" == "${toolchain_dir}/bin/qemu-${qemu_user_arch}" ]] || rm -- "${q}"
+    done
     "qemu-${qemu_user_arch}" --version
     runner_qemu_user="${RUST_TARGET}-runner-qemu-user"
     cat >"${toolchain_dir}/bin/${runner_qemu_user}" <<EOF

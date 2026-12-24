@@ -47,6 +47,9 @@ EOF
 RUN --mount=type=bind,source=./base/common.sh,target=/tmp/common.sh \
     /tmp/common.sh
 
+RUN --mount=type=bind,source=./qemu.sh,target=/tmp/qemu.sh \
+    USER=1 /tmp/qemu.sh
+
 FROM ghcr.io/taiki-e/build-base:ubuntu-"${UBUNTU_VERSION}" AS test-base
 SHELL ["/bin/bash", "-CeEuxo", "pipefail", "-c"]
 ARG DEBIAN_FRONTEND=noninteractive
@@ -84,8 +87,6 @@ apt-get -o Acquire::Retries=10 -qq update && apt-get -o Acquire::Retries=10 -o D
 #     wine64
 wine --version
 EOF
-RUN --mount=type=bind,source=./qemu.sh,target=/tmp/qemu.sh \
-    USER=1 /tmp/qemu.sh
 # https://www.linaro.org/blog/emulate-windows-on-arm
 COPY --from=linaro/wine-arm64 /opt/wine-arm64 /opt/wine-arm64
 RUN <<EOF
