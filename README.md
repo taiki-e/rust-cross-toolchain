@@ -141,7 +141,7 @@ See also [setup-cross-toolchain-action](https://github.com/taiki-e/setup-cross-t
 
 | libc | GCC | Clang | C++ | test | host |
 | ---- | --- | ----- | --- | ---- | ---- |
-| [1] | N/A | 14.0.6 [2] | ? (libc++) | ✓ (qemu) [3] | x86_64 Linux (glibc 2.15+) |
+| [1] | N/A | 17.0.2 [2] | ? (libc++) | ✓ (qemu) [3] | x86_64 Linux (glibc 2.17+) |
 
 [1] See target list below for details<br>
 [2] 18.0.1 for riscv64-linux-android<br>

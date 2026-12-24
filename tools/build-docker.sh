@@ -256,13 +256,12 @@ for target in "${targets[@]}"; do
       ;;
     *-linux-uclibc*) build "linux-uclibc" "${target}" ;;
     *-android*)
-      # https://github.com/rust-lang/rust/blob/1.81.0/src/ci/docker/host-x86_64/dist-android/Dockerfile#L9
-      # TODO: updated in Rust 1.82 https://github.com/rust-lang/rust/commit/8bf9aeaa80fcb9d30fa2dfab85f323d38ea9c6f2
+      # https://github.com/rust-lang/rust/blob/1.100.0/src/ci/docker/host-x86_64/dist-android/Dockerfile#L9
       # NB: When updating this, the reminder to update tools/docker-manifest.sh and README.md.
-      default_ndk_version="r25b"
+      default_ndk_version="r26d"
       case "${target}" in
         # https://github.com/google/android-riscv64/commit/304c0c5ba6a2552fe17f6460ab27aaf4fabfe1aa
-        riscv64*) default_ndk_version="r27-beta1" ;;
+        riscv64*) default_ndk_version="r27d" ;;
       esac
       ndk_version="${NDK_VERSION:-"${default_ndk_version}"}"
       build "android" "${target}" "${ndk_version}" "${default_ndk_version}" \
