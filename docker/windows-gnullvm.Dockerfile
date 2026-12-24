@@ -7,7 +7,6 @@
 
 ARG RUST_TARGET
 ARG UBUNTU_VERSION=24.04
-ARG TOOLCHAIN_TAG=dev
 
 # https://github.com/mstorsjo/llvm-mingw/releases
 # NB: When updating this, the reminder to update Clang/Mingw version in README.md.
