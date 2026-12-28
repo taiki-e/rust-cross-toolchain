@@ -67,6 +67,11 @@ EOF
 COPY --from=sysroot /sysroot/. "${SYSROOT_DIR}"
 
 RUN --mount=type=bind,source=./clang-cross.sh,target=/tmp/clang-cross.sh <<EOF
+# OpenBSD ships only versioned shared libraries. Without .so links,
+# LLD picks libc.a even when building a dynamic executable.
+for lib in "${SYSROOT_DIR}"/usr/lib/lib*.so.[0-9]*; do
+    ln -s -- "${lib##*/}" "${lib%.so.*}.so"
+done
 COMMON_FLAGS="-fuse-ld=lld -L\"\${toolchain_dir}\"/${RUST_TARGET}/usr/lib" \
     /tmp/clang-cross.sh
 EOF

@@ -533,6 +533,12 @@ EOF
     fi
   fi
   bin="${PWD}/target/${RUST_TARGET}/${build_mode}/rust${rust_bin_separator}test${exe}"
+  case "${RUST_TARGET}" in
+    *-openbsd*)
+      dynamic=$(readelf --dynamic "${bin}")
+      [[ "${dynamic}" == *'(NEEDED)'*'[libc.so.'* ]] || bail "missing shared libc dependency: ${bin}"
+      ;;
+  esac
   if can_run_binary "${bin}"; then
     x "${runner}" "${bin}" | tee -- run.log
     if ! grep -Eq '^Hello Rust!' run.log; then
