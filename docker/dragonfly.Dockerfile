@@ -27,6 +27,15 @@ RUN mkdir -p -- "${SYSROOT_DIR}"
 COPY --from=sysroot /sysroot/. "${SYSROOT_DIR}"
 
 RUN --mount=type=bind,source=./clang-cross.sh,target=/tmp/clang-cross.sh <<EOF
+# The release CD has absolute links.
+for lib in "${SYSROOT_DIR}"/usr/lib/{,priv/}*.so; do
+    if [[ -L "${lib}" ]]; then
+        dest=$(readlink -- "${lib}")
+        if [[ "${dest}" == /* ]]; then
+            ln -sfnr -- "${SYSROOT_DIR}${dest}" "${lib}"
+        fi
+    fi
+done
 gcc_version=8.0
 COMMON_FLAGS="-fuse-ld=lld -B\"\${toolchain_dir}\"/${RUST_TARGET}/usr/lib/gcc${gcc_version/./} -B\"\${toolchain_dir}\"/${RUST_TARGET}/usr/lib -L\"\${toolchain_dir}\"/${RUST_TARGET}/lib -L\"\${toolchain_dir}\"/${RUST_TARGET}/usr/lib -L\"\${toolchain_dir}\"/${RUST_TARGET}/usr/lib/gcc${gcc_version/./}" \
     CXXFLAGS="-I\"\${toolchain_dir}\"/${RUST_TARGET}/usr/include/c++/${gcc_version} -I\"\${toolchain_dir}\"/${RUST_TARGET}/usr/include/g++" \

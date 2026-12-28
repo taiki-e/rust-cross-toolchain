@@ -106,6 +106,7 @@ rtti
 Scrt
 secureplt
 setsid
+sfnr
 sharesrc
 sjlj
 softfp

@@ -534,7 +534,7 @@ EOF
   fi
   bin="${PWD}/target/${RUST_TARGET}/${build_mode}/rust${rust_bin_separator}test${exe}"
   case "${RUST_TARGET}" in
-    *-openbsd*)
+    *-openbsd* | *-dragonfly*)
       dynamic=$(readelf --dynamic "${bin}")
       [[ "${dynamic}" == *'(NEEDED)'*'[libc.so.'* ]] || bail "missing shared libc dependency: ${bin}"
       ;;
