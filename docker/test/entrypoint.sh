@@ -72,7 +72,7 @@ printf '' >"${env_path}"
 cat >"${entrypoint_path}" <<EOF
 #!/bin/sh
 set -eu
-toolchain_dir="\$(CDPATH='' cd -P -- "\$(dirname -- "\$0")"/../../../.. && pwd)"
+toolchain_dir="\$(CDPATH='' cd -P -- "\$(dirname -- "\$0")"/../../.. && pwd)"
 EOF
 chmod +x "${entrypoint_path}"
 
